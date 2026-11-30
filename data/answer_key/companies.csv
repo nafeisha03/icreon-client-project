@@ -1,0 +1,124 @@
+account_id,account_name,journey,outcome,relationship,tier,on_target_list,progressed,story
+ACC-001,ABC Corp,marketing,open_proposal,new,Strategic,1,1,abc
+ACC-002,Ivenbrook Energy,marketing,open_verbal,new,Strategic,1,1,ivenbrook
+ACC-003,Alcott Insurance,marketing,lost_proposal,new,Priority,1,1,alcott
+ACC-004,Pellam Industries,marketing,lost_early,current,Strategic,1,1,pellam
+ACC-005,Hart & Voss Logistics,marketing,open_discovery,new,Priority,1,1,hart
+ACC-006,Sable Harbor Bank,marketing,open_verbal,new,Strategic,1,1,sable
+ACC-007,Quarry Health System,marketing,open_verbal,new,Strategic,1,1,quarry
+ACC-008,Redcedar Municipal,marketing,lost_proposal,new,Priority,1,1,redcedar
+ACC-009,Brightspan Utilities,tech_referral,signed,new,Strategic,1,1,brightspan
+ACC-010,Marrow Street Holdings,marketing,open_verbal,current,Priority,1,1,marrow
+ACC-011,Oldwick Mutual,none,target,former,Watch,1,0,oldwick
+ACC-012,Vesper Analytics,marketing,aware,new,Watch,1,0,vesper
+ACC-013,Drumlin Foods,marketing,stalled,new,Priority,1,1,drumlin
+ACC-014,Keswick Retail Group,marketing,stalled,new,Priority,1,1,keswick
+ACC-015,Hollisby Transit,marketing,lost_early,new,Priority,1,1,hollisby
+ACC-016,Yarrow Chemicals,marketing,stalled,new,Watch,1,1,yarrow
+ACC-017,Bramble Payments,marketing,interested,new,Priority,1,0,bramble
+ACC-018,Cinder Peak Mining,marketing,interested,new,Watch,1,0,cinder
+ACC-019,Lowland Textiles,marketing,aware,new,Watch,1,0,lowland
+ACC-020,Ostler Packaging,marketing,stalled,new,Priority,1,1,ostler
+ACC-021,Nimblepath Software,marketing,open_qualified,new,Priority,1,1,nimblepath
+ACC-022,Greycote Mutual,none,target,new,Watch,1,0,greycote
+ACC-031,Latefile Industries,roundtable,signed,new,Priority,1,1,latefile
+ACC-032,Botopen Retail,none,target,new,Watch,1,0,botopen
+ACC-033,Plover Remarks,marketing,interested,new,Watch,1,0,plover
+ACC-034,Reasonless Logistics,marketing,lost_proposal,new,Priority,1,1,reasonless
+ACC-036,Umber Transit Authority,marketing,lost_proposal,new,Priority,1,1,umber
+ACC-040,Elm & Darrow,conference,signed,current,Strategic,1,1,elm
+ACC-041,Exposure Only Metals,marketing,aware,new,Watch,1,0,exposure
+ACC-116,Fenwick Goods,marketing,interested,new,Priority,1,0,fenwick
+ACC-023,North Harbor Mills,roundtable,signed,current,Strategic,1,1,
+ACC-024,North Field Systems,roundtable,signed,current,Strategic,1,1,
+ACC-025,North Peak Health,roundtable,signed,current,Strategic,1,1,
+ACC-026,North Line Bank,roundtable,signed,current,Strategic,1,1,
+ACC-027,North Road Logistics,roundtable,signed,current,Strategic,1,1,
+ACC-028,North Bay Energy,roundtable,signed,current,Strategic,1,1,
+ACC-029,North Park Foods,roundtable,signed,current,Strategic,1,1,
+ACC-030,North Gate Retail,roundtable,signed,current,Strategic,1,1,
+ACC-035,North Hill Mining,roundtable,signed,current,Strategic,1,1,
+ACC-037,North Wood Holdings,roundtable,lost_proposal,current,Strategic,1,1,
+ACC-038,North Shore Software,roundtable,lost_proposal,current,Strategic,1,1,
+ACC-039,North Glen Clinics,roundtable,open_proposal,current,Strategic,1,1,
+ACC-042,South Harbor Mills,roundtable,open_verbal,current,Strategic,1,1,
+ACC-043,South Field Systems,roundtable,open_verbal,current,Strategic,1,1,
+ACC-044,South Peak Health,roundtable,open_discovery,current,Strategic,1,1,
+ACC-045,South Line Bank,roundtable,open_discovery,current,Strategic,1,1,
+ACC-046,South Road Logistics,roundtable,open_discovery,current,Strategic,1,1,
+ACC-047,South Bay Energy,roundtable,open_qualified,current,Strategic,1,1,
+ACC-048,South Park Foods,roundtable,open_qualified,current,Priority,1,1,
+ACC-049,South Gate Retail,roundtable,interested,current,Priority,1,0,
+ACC-050,South Hill Mining,roundtable,interested,current,Priority,1,0,
+ACC-051,South Wood Holdings,tech_referral,signed,new,Priority,1,1,
+ACC-052,South Shore Software,tech_referral,signed,new,Priority,1,1,
+ACC-053,South Glen Clinics,tech_referral,signed,new,Priority,1,1,
+ACC-054,Silver Harbor Mills,tech_referral,signed,new,Priority,1,1,
+ACC-055,Silver Field Systems,tech_referral,lost_proposal,new,Priority,1,1,
+ACC-056,Silver Peak Health,tech_referral,lost_proposal,new,Priority,1,1,
+ACC-057,Silver Line Bank,tech_referral,never,new,Priority,1,1,
+ACC-058,Silver Road Logistics,tech_referral,never,new,Priority,1,1,
+ACC-059,Silver Bay Energy,tech_referral,open_proposal,new,Priority,1,1,
+ACC-060,Silver Park Foods,tech_referral,open_proposal,new,Priority,1,1,
+ACC-061,Silver Gate Retail,tech_referral,open_proposal,new,Priority,1,1,
+ACC-062,Silver Hill Mining,tech_referral,open_verbal,new,Priority,1,1,
+ACC-063,Silver Wood Holdings,tech_referral,open_verbal,new,Priority,1,1,
+ACC-064,Silver Shore Software,partner_intro,signed,current,Priority,1,1,
+ACC-065,Silver Glen Clinics,partner_intro,lost_proposal,current,Priority,1,1,
+ACC-066,Golden Harbor Mills,partner_intro,lost_proposal,current,Priority,1,1,
+ACC-067,Golden Field Systems,partner_intro,open_qualified,current,Priority,1,1,
+ACC-068,Golden Peak Health,partner_intro,open_qualified,current,Priority,1,1,
+ACC-069,Golden Line Bank,partner_intro,interested,current,Priority,1,0,
+ACC-070,Golden Road Logistics,partner_intro,interested,former,Priority,1,0,
+ACC-071,Golden Bay Energy,partner_intro,interested,former,Priority,1,0,
+ACC-072,Golden Park Foods,partner_intro,interested,former,Priority,1,0,
+ACC-073,Golden Gate Retail,partner_intro,interested,former,Priority,1,0,
+ACC-074,Golden Hill Mining,rfp_led,signed,new,Priority,1,1,
+ACC-075,Golden Wood Holdings,rfp_led,lost_proposal,new,Priority,1,1,
+ACC-076,Golden Shore Software,rfp_led,lost_proposal,new,Priority,1,1,
+ACC-077,Golden Glen Clinics,rfp_led,open_proposal,new,Priority,1,1,
+ACC-078,Blue Harbor Mills,conference,signed,new,Priority,1,1,
+ACC-079,Blue Field Systems,conference,signed,new,Watch,1,1,
+ACC-080,Blue Peak Health,conference,lost_proposal,new,Watch,1,1,
+ACC-081,Blue Line Bank,conference,lost_proposal,new,Watch,1,1,
+ACC-082,Blue Road Logistics,conference,open_discovery,new,Watch,1,1,
+ACC-083,Blue Bay Energy,conference,open_discovery,new,Watch,1,1,
+ACC-084,Blue Park Foods,conference,interested,former,Watch,1,0,
+ACC-085,Blue Gate Retail,conference,interested,former,Watch,1,0,
+ACC-086,Blue Hill Mining,conference,interested,former,Watch,1,0,
+ACC-087,Blue Wood Holdings,conference,interested,former,Watch,1,0,
+ACC-088,Blue Shore Software,conference,interested,former,Watch,1,0,
+ACC-089,Blue Glen Clinics,conference,interested,new,Watch,1,0,
+ACC-090,Red Harbor Mills,conference,interested,new,Watch,1,0,
+ACC-091,Red Field Systems,conference,interested,new,Watch,1,0,
+ACC-092,Red Peak Health,conference,interested,new,Watch,1,0,
+ACC-093,Red Line Bank,marketing,lost_proposal,new,Watch,1,1,
+ACC-094,Red Road Logistics,marketing,lost_proposal,new,Watch,1,1,
+ACC-095,Red Bay Energy,marketing,interested,new,Watch,1,0,
+ACC-096,Red Park Foods,marketing,interested,new,Watch,1,0,
+ACC-097,Red Gate Retail,marketing,interested,new,Watch,1,0,
+ACC-098,Red Hill Mining,marketing,interested,new,Watch,1,0,
+ACC-099,Red Wood Holdings,marketing,interested,new,Watch,1,0,
+ACC-100,Red Shore Software,marketing,interested,new,Watch,1,0,
+ACC-101,Red Glen Clinics,marketing,interested,new,Watch,1,0,
+ACC-102,Oak Harbor Mills,marketing,interested,new,Watch,1,0,
+ACC-103,Oak Field Systems,none,aware,new,Watch,1,0,
+ACC-104,Oak Peak Health,none,aware,new,Watch,1,0,
+ACC-105,Oak Line Bank,none,aware,new,Watch,1,0,
+ACC-106,Oak Road Logistics,none,aware,new,Watch,1,0,
+ACC-107,Oak Bay Energy,none,aware,new,Watch,1,0,
+ACC-108,Oak Park Foods,none,aware,new,Watch,1,0,
+ACC-109,Oak Gate Retail,none,aware,new,Watch,1,0,
+ACC-110,Oak Hill Mining,none,aware,new,Watch,1,0,
+ACC-111,Oak Wood Holdings,none,aware,new,Watch,1,0,
+ACC-112,Oak Shore Software,none,aware,new,Watch,1,0,
+ACC-113,Oak Glen Clinics,none,aware,new,Watch,1,0,
+ACC-114,River Harbor Mills,none,aware,new,Watch,1,0,
+ACC-115,River Field Systems,none,aware,new,Watch,1,0,
+ACC-117,River Peak Health,none,aware,new,Watch,1,0,
+ACC-118,River Line Bank,none,aware,new,Watch,1,0,
+ACC-119,River Road Logistics,none,aware,new,Watch,1,0,
+ACC-120,River Bay Energy,none,aware,new,Watch,1,0,
+OFF-X1,Lantern & Coe,conference,signed,off_list,Off-list,0,1,lantern
+OFF-X2,Barrow Kiln Studios,partner_intro,interested,off_list,Off-list,0,0,barrow
+OFF-X3,Nash & Pinion,conference,interested,off_list,Off-list,0,0,nash

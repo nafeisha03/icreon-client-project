@@ -1,53 +1,348 @@
-opportunity_id,crm_account_id,opportunity_name,service_line,amount_usd,stage,lead_source,status,loss_reason,created_date,expected_close_date,closed_date
-006D00001,001A00001,ABC Corp - AI governance assessment,AI governance assessment,275000,Proposal / RFP,Marketing,Open,,2026-05-29,2027-05-13,
-006D00002,001A00002,Meridian Health - AI governance assessment,AI governance assessment,470000,Active Conversation,Marketing,Open,,2026-09-18,2027-06-27,
-006D00003,001A00005,Summit Financial Group - AI governance assessment,AI controls assurance,375000,Signed Agreement,Marketing,Won,,2025-09-18,2026-09-03,2026-02-16
-006D00004,001A00008,Hollister Therapeutics - AI governance assessment,Model risk review,240000,Signed Agreement,Executive roundtable,Won,,2026-02-14,2026-12-15,2026-06-01
-006D00005,001A00009,Quillon Retail - AI governance assessment,AI governance assessment,275000,Proposal / RFP,Executive roundtable,Open,,2026-06-03,2027-05-10,
-006D00006,001A00010,Brackenridge Freight - AI governance assessment,AI governance assessment,355000,Closed Lost,RFP,Lost,Chose another firm,2025-12-04,2026-11-15,2026-01-06
-006D00007,001A00012,Lakeshore Pharmaceuticals - AI governance assessment,AI governance assessment,180000,Signed Agreement,Partner introduction,Won,,2025-11-27,2026-11-14,2026-04-20
-006D00008,001A00014,Foxhall Asset Management - AI governance assessment,AI controls assurance,360000,Closed Lost,RFP,Lost,Chose another firm,2026-01-17,2026-12-02,2026-02-12
-006D00009,001A00017,Bexley Retail - AI governance assessment,Model risk review,415000,Closed Lost,Partner introduction,Lost,Chose another firm,2025-08-26,2026-05-25,2025-11-07
-006D00010,001A00023,Caldwell Energy - AI governance assessment,AI governance assessment,270000,Signed Agreement,Technology partner referral,Won,,2025-10-13,2026-09-26,2026-04-08
-006D00011,001A00028,Orlavale Therapeutics - AI governance assessment,Model risk review,275000,Proposal / RFP,Executive roundtable,Open,,2025-05-24,2026-04-22,
-006D00012,001A00033,Vandermeer Transport - AI governance assessment,AI governance assessment,435000,Signed Agreement,Existing client,Won,,2025-11-23,2026-09-24,2026-06-07
-006D00013,001A00034,Upton Energy - AI governance assessment,AI governance assessment,335000,Signed Agreement,Executive roundtable,Won,,2026-02-11,2026-11-08,2026-08-31
-006D00014,001A00036,Pinehaven Mutual - AI governance assessment,Model risk review,430000,Active Conversation,Executive roundtable,Open,,2025-07-31,2026-07-20,
-006D00015,001A00038,Larkspur Software - AI governance assessment,AI governance assessment,265000,Closed Lost,Technology partner referral,Lost,Chose another firm,2025-12-23,2026-09-03,2026-03-22
-006D00016,001A00040,Wexford Savings Bank - AI governance assessment,AI governance assessment,255000,Signed Agreement,Technology partner referral,Won,,2025-10-02,2026-08-13,2026-03-05
-006D00017,001A00042,Glenmore Therapeutics - AI governance assessment,AI governance assessment,330000,Active Conversation,Executive roundtable,Open,,2026-03-19,2027-01-30,
-006D00018,001A00043,Hartwell Transport - AI governance assessment,Model risk review,215000,Qualified Lead,Technology partner referral,Open,,2026-09-01,2027-08-19,
-006D00019,001A00044,Northam Manufacturing - AI governance assessment,AI governance assessment,180000,Active Conversation,Technology partner referral,Open,,2026-02-14,2026-12-15,
-006D00020,001A00045,Yewdale Investments - AI governance assessment,Model risk review,290000,Active Conversation,Executive roundtable,Open,,2026-09-18,2027-09-05,
-006D00021,001A00046,Willowbrook Logistics - AI governance assessment,Model risk review,395000,Signed Agreement,Executive roundtable,Won,,2025-08-02,2026-04-11,2025-11-14
-006D00022,001A00048,Crestview Capital - AI governance assessment,Model risk review,485000,Closed Lost,Technology partner referral,Lost,Budget cut or freeze,2025-07-21,2026-07-11,2025-11-12
-006D00023,001A00049,Corrowin Medical Center - AI governance assessment,AI governance assessment,205000,Proposal / RFP,Technology partner referral,Open,,2026-05-31,2027-03-29,
-006D00024,001A00050,Ashford Medical Center - AI governance assessment,AI governance assessment,365000,Signed Agreement,RFP,Won,,2025-08-08,2026-07-19,2025-10-14
-006D00025,001A00052,Prescott Industries - AI governance assessment,AI governance assessment,325000,Closed Lost,Technology partner referral,Lost,Budget cut or freeze,2024-12-20,2025-10-27,2025-04-29
-006D00026,001A00053,Ulverbrook Capital - AI governance assessment,AI governance assessment,290000,Qualified Lead,Partner introduction,Open,,2026-09-08,2027-08-02,
-006D00027,001A00057,Jarvis Stores - AI governance assessment,AI governance assessment,310000,Verbal Commitment,Executive roundtable,Open,,2026-04-08,2027-03-14,
-006D00028,001A00058,Westbury Savings Bank - AI governance assessment,Model risk review,300000,Signed Agreement,Executive roundtable,Won,,2026-03-07,2027-01-21,2026-08-12
-006D00029,001A00060,Southmoor Retail - AI governance assessment,AI governance assessment,435000,Active Conversation,Executive roundtable,Open,,2026-09-04,2027-08-28,
-006D00030,001A00061,Lindell Pharmaceuticals - AI governance assessment,AI governance assessment,445000,Active Conversation,Existing client,Open,,2025-08-19,2026-06-27,
-006D00031,001A00062,Oakmont Freight - AI governance assessment,Model risk review,350000,Signed Agreement,Technology partner referral,Won,,2025-12-25,2026-10-04,2026-06-24
-006D00032,001A00065,Kilbourne Health Systems - AI governance assessment,AI governance assessment,385000,Active Conversation,Existing client,Open,,2026-09-04,2027-08-01,
-006D00033,001A00066,Clearwater Utilities - AI governance assessment,AI controls assurance,245000,Qualified Lead,Executive roundtable,Open,,2026-09-03,2027-08-24,
-006D00034,001A00072,Tamarack Freight - AI governance assessment,Model risk review,460000,Verbal Commitment,RFP,Open,,2026-08-10,2027-04-19,
-006D00035,001A00073,Ivenbrook Energy - AI governance assessment,AI governance assessment,490000,Verbal Commitment,Executive roundtable,Open,,2026-04-14,2026-12-17,
-006D00036,001A00075,Hawthorne Systems - AI governance assessment,AI controls assurance,390000,Closed Lost,Executive roundtable,Lost,Priorities changed,2025-10-31,2026-09-26,2026-01-20
-006D00037,001A00080,Quinton Software - AI governance assessment,AI governance assessment,375000,Proposal / RFP,Executive roundtable,Open,,2026-05-23,2027-03-25,
-006D00038,001A00083,Thistle Mutual - AI governance assessment,Model risk review,310000,Qualified Lead,Executive roundtable,Open,,2026-09-17,2027-09-07,
-006D00039,001A00088,Clifton Retail - AI governance assessment,AI controls assurance,510000,Signed Agreement,Technology partner referral,Won,,2025-08-22,2026-06-18,2026-02-26
-006D00040,001A00090,Eastwick Stores - AI governance assessment,AI controls assurance,205000,Proposal / RFP,Existing client,Open,,2025-12-23,2026-10-24,
-006D00041,001A00091,Oakhurst Stores - AI governance assessment,AI governance assessment,445000,Proposal / RFP,Executive roundtable,Open,,2026-06-23,2027-04-25,
-006D00042,001A00095,Redstone Transport - AI governance assessment,Model risk review,370000,Signed Agreement,Existing client,Won,,2026-02-13,2026-10-14,2026-06-27
-006D00043,001A00097,Whitmore Power - AI governance assessment,AI controls assurance,260000,Closed Lost,Executive roundtable,Lost,No decision,2026-05-15,2027-04-11,2026-06-21
-006D00044,001A00102,Alcott Insurance - AI governance assessment,Model risk review,220000,Closed Lost,Partner introduction,Lost,Leadership change,2025-04-23,2026-03-02,2025-10-17
-006D00045,001A00104,Driftwood Systems - AI governance assessment,AI governance assessment,475000,Qualified Lead,Executive roundtable,Open,,2025-02-14,2026-01-25,
-006D00046,001A00107,Inwood Asset Management - AI governance assessment,Model risk review,370000,Closed Lost,Executive roundtable,Lost,Procurement stalled,2025-02-05,2025-10-28,2025-04-27
-006D00047,001A00111,Jorvale Mutual - AI governance assessment,AI governance assessment,375000,Signed Agreement,Existing client,Won,,2025-06-25,2026-02-22,2026-02-08
-006D00048,001A00112,Copperfield Freight - AI governance assessment,AI governance assessment,180000,Closed Lost,Existing client,Lost,Chose another firm,2025-08-26,2026-06-29,2025-10-03
-006D00049,001A00116,Ambergate Systems - AI governance assessment,AI controls assurance,500000,Active Conversation,Existing client,Open,,2026-09-12,2027-06-18,
-006D00050,001A00118,Norwood Bancorp - AI governance assessment,AI governance assessment,510000,Qualified Lead,Technology partner referral,Open,,2026-09-22,2027-09-11,
-006D00051,001A00119,Ivywood Stores - AI governance assessment,AI governance assessment,460000,Active Conversation,Executive roundtable,Open,,2026-09-12,2027-05-14,
-006D00052,001A00120,Eastbrook Capital - AI governance assessment,AI controls assurance,350000,Closed Lost,Executive roundtable,Lost,Priorities changed,2025-05-12,2026-02-23,2025-05-29
+opportunity_id,company_name,opportunity_name,crm_stage,occurred_at,received_at,fee,outcome,loss_reason,contract_type,practice,signal_hint
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2025-07-30,2025-07-30,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Active Conversation,2025-10-21,2025-10-21,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2025-11-26,2025-11-26,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-01-01,2026-01-01,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-02-02,2026-02-02,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-03-16,2026-03-16,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-04-21,2026-04-21,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Proposal / RFP,2026-06-01,2026-06-01,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-07-09,2026-07-09,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-08-19,2026-08-19,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-001-1,ABC Corp,AI assurance review,Qualified Lead,2026-10-20,2026-10-20,360000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2025-11-19,2025-11-19,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Active Conversation,2025-12-30,2025-12-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-01-31,2026-01-31,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-03-16,2026-03-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-04-26,2026-04-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-07-20,2026-07-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-08-31,2026-08-31,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Qualified Lead,2026-10-06,2026-10-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Proposal / RFP,2026-06-09,2026-06-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-002-1,Ivenbrook Energy,AI assurance review,Verbal Commitment,2026-10-17,2026-10-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Qualified Lead,2025-04-01,2025-04-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Active Conversation,2025-05-01,2025-05-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Qualified Lead,2025-06-13,2025-06-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Proposal / RFP,2025-07-24,2025-07-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Qualified Lead,2025-09-02,2025-09-02,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-003-1,Alcott Insurance,AI assurance review,Lost,2025-11-28,2025-11-28,340000,lost,Changed priorities after a budget freeze.,Engagement letter,AI Assurance,lost
+ACC-004-1,Pellam Industries,AI assurance review,Qualified Lead,2025-05-27,2025-05-27,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-004-1,Pellam Industries,AI assurance review,Active Conversation,2025-06-17,2025-06-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-004-1,Pellam Industries,AI assurance review,Lost,2025-07-01,2025-07-01,340000,lost,Independence: advisory work is off limits for an audit client.,Engagement letter,AI Assurance,lost
+ACC-005-1,Hart & Voss Logistics,AI assurance review,Qualified Lead,2026-05-14,2026-05-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-005-1,Hart & Voss Logistics,AI assurance review,Active Conversation,2026-06-25,2026-06-25,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-005-1,Hart & Voss Logistics,AI assurance review,Qualified Lead,2026-08-01,2026-08-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-005-1,Hart & Voss Logistics,AI assurance review,Qualified Lead,2026-09-12,2026-09-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-005-1,Hart & Voss Logistics,AI assurance review,Qualified Lead,2026-09-29,2026-09-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Qualified Lead,2026-03-26,2026-03-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Active Conversation,2026-05-01,2026-05-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Proposal / RFP,2026-07-09,2026-07-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Qualified Lead,2026-08-19,2026-08-19,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Verbal Commitment,2026-10-06,2026-10-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-006-1,Sable Harbor Bank,AI assurance review,Qualified Lead,2026-10-22,2026-10-22,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Qualified Lead,2026-02-26,2026-02-26,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Active Conversation,2026-04-03,2026-04-03,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Proposal / RFP,2026-05-14,2026-05-14,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Qualified Lead,2026-06-21,2026-06-21,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Qualified Lead,2026-07-30,2026-07-30,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Qualified Lead,2026-09-08,2026-09-08,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Qualified Lead,2026-10-27,2026-10-27,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-007-1,Quarry Health System,AI assurance review,Verbal Commitment,2026-09-21,2026-09-21,380000,,,Engagement letter,AI Assurance,crm_claim
+ACC-008-1,Redcedar Municipal,AI assurance review,Qualified Lead,2025-10-01,2025-10-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-008-1,Redcedar Municipal,AI assurance review,Active Conversation,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-008-1,Redcedar Municipal,AI assurance review,Proposal / RFP,2025-12-16,2025-12-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-008-1,Redcedar Municipal,AI assurance review,Lost,2026-03-25,2026-03-25,340000,lost,Lost at orals.,Engagement letter,AI Assurance,lost_orals
+ACC-009-1,Brightspan Utilities,AI assurance review,Qualified Lead,2025-02-25,2025-02-25,360000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-009-1,Brightspan Utilities,AI assurance review,Active Conversation,2025-04-01,2025-04-01,360000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-009-1,Brightspan Utilities,AI assurance review,Proposal / RFP,2025-05-27,2025-05-27,360000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-009-1,Brightspan Utilities,AI assurance review,Verbal Commitment,2025-08-26,2025-08-26,360000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-009-1,Brightspan Utilities,AI assurance review,Signed Agreement,2025-09-29,2025-09-29,360000,signed,,Master agreement and statement of work,AI Assurance,signed
+ACC-009-1,Brightspan Utilities,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,360000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Qualified Lead,2026-03-03,2026-03-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Active Conversation,2026-04-13,2026-04-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Proposal / RFP,2026-06-17,2026-06-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Qualified Lead,2026-07-28,2026-07-28,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Verbal Commitment,2026-08-31,2026-08-31,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-010-1,Marrow Street Holdings,AI assurance review,Qualified Lead,2026-10-14,2026-10-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-013-1,Drumlin Foods,AI assurance review,Qualified Lead,2026-04-21,2026-04-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-013-1,Drumlin Foods,AI assurance review,Active Conversation,2026-05-27,2026-05-27,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-014-1,Keswick Retail Group,AI assurance review,Qualified Lead,2026-03-24,2026-03-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-014-1,Keswick Retail Group,AI assurance review,Active Conversation,2026-05-01,2026-05-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-015-1,Hollisby Transit,AI assurance review,Qualified Lead,2025-12-24,2025-12-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-015-1,Hollisby Transit,AI assurance review,Lost,2026-02-26,2026-02-26,340000,lost,Changed priorities.,Engagement letter,AI Assurance,lost
+ACC-016-1,Yarrow Chemicals,AI assurance review,Qualified Lead,2025-11-12,2025-11-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-020-1,Ostler Packaging,AI assurance review,Qualified Lead,2026-07-13,2026-07-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-021-1,Nimblepath Software,AI assurance review,Qualified Lead,2026-06-17,2026-06-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-031-1,Latefile Industries,AI assurance review,Qualified Lead,2025-06-21,2025-06-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-031-1,Latefile Industries,AI assurance review,Active Conversation,2025-08-01,2025-08-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-031-1,Latefile Industries,AI assurance review,Proposal / RFP,2025-09-12,2025-09-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-031-1,Latefile Industries,AI assurance review,Verbal Commitment,2025-10-13,2025-10-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-031-1,Latefile Industries,AI assurance review,Signed Agreement,2025-11-09,2025-11-09,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-034-1,Reasonless Logistics,AI assurance review,Qualified Lead,2025-12-16,2025-12-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-034-1,Reasonless Logistics,AI assurance review,Active Conversation,2026-01-21,2026-01-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-034-1,Reasonless Logistics,AI assurance review,Proposal / RFP,2026-03-03,2026-03-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-034-1,Reasonless Logistics,AI assurance review,Lost,2026-04-13,2026-04-13,340000,lost,,Engagement letter,AI Assurance,lost
+ACC-036-1,Umber Transit Authority,AI assurance review,Qualified Lead,2025-09-15,2025-09-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-036-1,Umber Transit Authority,AI assurance review,Active Conversation,2025-10-22,2025-10-22,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-036-1,Umber Transit Authority,AI assurance review,Proposal / RFP,2025-12-03,2025-12-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-036-1,Umber Transit Authority,AI assurance review,Lost,2026-01-16,2026-01-16,340000,lost,Lost at the shortlist.,Engagement letter,AI Assurance,lost_shortlist
+ACC-040-1,Elm & Darrow,AI assurance review,Qualified Lead,2025-04-29,2025-04-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-040-1,Elm & Darrow,AI assurance review,Active Conversation,2025-06-13,2025-06-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-040-1,Elm & Darrow,AI assurance review,Proposal / RFP,2025-08-01,2025-08-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-040-1,Elm & Darrow,AI assurance review,Verbal Commitment,2025-09-12,2025-09-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-040-1,Elm & Darrow,AI assurance review,Signed Agreement,2025-10-20,2025-10-20,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-040-1,Elm & Darrow,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-116-1,Fenwick Goods,AI assurance review,Active Conversation,2026-07-13,2026-07-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-023-1,North Harbor Mills,AI assurance review,Qualified Lead,2025-04-01,2025-04-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-023-1,North Harbor Mills,AI assurance review,Active Conversation,2025-05-05,2025-05-05,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-023-1,North Harbor Mills,AI assurance review,Proposal / RFP,2025-06-10,2025-06-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-023-1,North Harbor Mills,AI assurance review,Verbal Commitment,2025-07-08,2025-07-08,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-023-1,North Harbor Mills,AI assurance review,Signed Agreement,2025-08-01,2025-08-01,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-023-1,North Harbor Mills,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-024-1,North Field Systems,AI assurance review,Qualified Lead,2025-04-12,2025-04-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-024-1,North Field Systems,AI assurance review,Active Conversation,2025-05-16,2025-05-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-024-1,North Field Systems,AI assurance review,Proposal / RFP,2025-06-21,2025-06-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-024-1,North Field Systems,AI assurance review,Verbal Commitment,2025-07-19,2025-07-19,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-024-1,North Field Systems,AI assurance review,Signed Agreement,2025-08-12,2025-08-12,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-024-1,North Field Systems,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-025-1,North Peak Health,AI assurance review,Qualified Lead,2025-04-23,2025-04-23,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-025-1,North Peak Health,AI assurance review,Active Conversation,2025-05-27,2025-05-27,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-025-1,North Peak Health,AI assurance review,Proposal / RFP,2025-07-02,2025-07-02,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-025-1,North Peak Health,AI assurance review,Verbal Commitment,2025-07-30,2025-07-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-025-1,North Peak Health,AI assurance review,Signed Agreement,2025-08-23,2025-08-23,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-025-1,North Peak Health,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-026-1,North Line Bank,AI assurance review,Qualified Lead,2025-05-04,2025-05-04,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-026-1,North Line Bank,AI assurance review,Active Conversation,2025-06-07,2025-06-07,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-026-1,North Line Bank,AI assurance review,Proposal / RFP,2025-07-13,2025-07-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-026-1,North Line Bank,AI assurance review,Verbal Commitment,2025-08-10,2025-08-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-026-1,North Line Bank,AI assurance review,Signed Agreement,2025-09-03,2025-09-03,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-027-1,North Road Logistics,AI assurance review,Qualified Lead,2025-05-15,2025-05-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-027-1,North Road Logistics,AI assurance review,Active Conversation,2025-06-18,2025-06-18,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-027-1,North Road Logistics,AI assurance review,Proposal / RFP,2025-07-24,2025-07-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-027-1,North Road Logistics,AI assurance review,Verbal Commitment,2025-08-21,2025-08-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-027-1,North Road Logistics,AI assurance review,Signed Agreement,2025-09-14,2025-09-14,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-028-1,North Bay Energy,AI assurance review,Qualified Lead,2025-05-26,2025-05-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-028-1,North Bay Energy,AI assurance review,Active Conversation,2025-06-29,2025-06-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-028-1,North Bay Energy,AI assurance review,Proposal / RFP,2025-08-04,2025-08-04,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-028-1,North Bay Energy,AI assurance review,Verbal Commitment,2025-09-01,2025-09-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-028-1,North Bay Energy,AI assurance review,Signed Agreement,2025-09-25,2025-09-25,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-029-1,North Park Foods,AI assurance review,Qualified Lead,2025-06-06,2025-06-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-029-1,North Park Foods,AI assurance review,Active Conversation,2025-07-10,2025-07-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-029-1,North Park Foods,AI assurance review,Proposal / RFP,2025-08-15,2025-08-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-029-1,North Park Foods,AI assurance review,Verbal Commitment,2025-09-12,2025-09-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-029-1,North Park Foods,AI assurance review,Signed Agreement,2025-10-06,2025-10-06,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-030-1,North Gate Retail,AI assurance review,Qualified Lead,2025-06-17,2025-06-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-030-1,North Gate Retail,AI assurance review,Active Conversation,2025-07-21,2025-07-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-030-1,North Gate Retail,AI assurance review,Proposal / RFP,2025-08-26,2025-08-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-030-1,North Gate Retail,AI assurance review,Verbal Commitment,2025-09-23,2025-09-23,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-030-1,North Gate Retail,AI assurance review,Signed Agreement,2025-10-17,2025-10-17,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-035-1,North Hill Mining,AI assurance review,Qualified Lead,2025-02-12,2025-02-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-035-1,North Hill Mining,AI assurance review,Active Conversation,2025-03-18,2025-03-18,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-035-1,North Hill Mining,AI assurance review,Proposal / RFP,2025-04-23,2025-04-23,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-035-1,North Hill Mining,AI assurance review,Verbal Commitment,2025-05-21,2025-05-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-035-1,North Hill Mining,AI assurance review,Signed Agreement,2025-06-14,2025-06-14,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-035-1,North Hill Mining,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-037-1,North Wood Holdings,AI assurance review,Qualified Lead,2025-03-06,2025-03-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-037-1,North Wood Holdings,AI assurance review,Active Conversation,2025-04-09,2025-04-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-037-1,North Wood Holdings,AI assurance review,Proposal / RFP,2025-05-15,2025-05-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-037-1,North Wood Holdings,AI assurance review,Lost,2025-06-14,2025-06-14,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-038-1,North Shore Software,AI assurance review,Qualified Lead,2025-03-17,2025-03-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-038-1,North Shore Software,AI assurance review,Active Conversation,2025-04-20,2025-04-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-038-1,North Shore Software,AI assurance review,Proposal / RFP,2025-05-26,2025-05-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-038-1,North Shore Software,AI assurance review,Lost,2025-06-25,2025-06-25,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-039-1,North Glen Clinics,AI assurance review,Qualified Lead,2025-03-28,2025-03-28,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-039-1,North Glen Clinics,AI assurance review,Active Conversation,2025-05-01,2025-05-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-039-1,North Glen Clinics,AI assurance review,Proposal / RFP,2025-06-06,2025-06-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-039-1,North Glen Clinics,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-039-1,North Glen Clinics,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-039-1,North Glen Clinics,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Active Conversation,2025-06-03,2025-06-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Proposal / RFP,2025-07-09,2025-07-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Verbal Commitment,2025-08-06,2025-08-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-042-1,South Harbor Mills,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Qualified Lead,2025-05-11,2025-05-11,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Active Conversation,2025-06-14,2025-06-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Proposal / RFP,2025-07-20,2025-07-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Verbal Commitment,2025-08-17,2025-08-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-043-1,South Field Systems,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-044-1,South Peak Health,AI assurance review,Qualified Lead,2025-05-22,2025-05-22,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-044-1,South Peak Health,AI assurance review,Active Conversation,2025-06-25,2025-06-25,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-044-1,South Peak Health,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-044-1,South Peak Health,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-044-1,South Peak Health,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-045-1,South Line Bank,AI assurance review,Qualified Lead,2025-06-02,2025-06-02,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-045-1,South Line Bank,AI assurance review,Active Conversation,2025-07-06,2025-07-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-045-1,South Line Bank,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-045-1,South Line Bank,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-045-1,South Line Bank,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-046-1,South Road Logistics,AI assurance review,Qualified Lead,2025-06-13,2025-06-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-046-1,South Road Logistics,AI assurance review,Active Conversation,2025-07-17,2025-07-17,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-046-1,South Road Logistics,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-046-1,South Road Logistics,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-046-1,South Road Logistics,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-047-1,South Bay Energy,AI assurance review,Qualified Lead,2025-06-24,2025-06-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-047-1,South Bay Energy,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-047-1,South Bay Energy,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-047-1,South Bay Energy,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-048-1,South Park Foods,AI assurance review,Qualified Lead,2025-07-05,2025-07-05,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-048-1,South Park Foods,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-048-1,South Park Foods,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-048-1,South Park Foods,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-051-1,South Wood Holdings,AI assurance review,Qualified Lead,2025-04-25,2025-04-25,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-051-1,South Wood Holdings,AI assurance review,Active Conversation,2025-06-04,2025-06-04,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-051-1,South Wood Holdings,AI assurance review,Proposal / RFP,2025-08-03,2025-08-03,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-051-1,South Wood Holdings,AI assurance review,Verbal Commitment,2025-10-02,2025-10-02,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-051-1,South Wood Holdings,AI assurance review,Signed Agreement,2025-11-21,2025-11-21,340000,signed,,Master agreement and statement of work,AI Assurance,signed
+ACC-051-1,South Wood Holdings,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-052-1,South Shore Software,AI assurance review,Qualified Lead,2025-05-16,2025-05-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-052-1,South Shore Software,AI assurance review,Active Conversation,2025-06-25,2025-06-25,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-052-1,South Shore Software,AI assurance review,Proposal / RFP,2025-08-24,2025-08-24,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-052-1,South Shore Software,AI assurance review,Verbal Commitment,2025-10-23,2025-10-23,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-052-1,South Shore Software,AI assurance review,Signed Agreement,2025-12-12,2025-12-12,340000,signed,,Master agreement and statement of work,AI Assurance,signed
+ACC-052-1,South Shore Software,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-053-1,South Glen Clinics,AI assurance review,Qualified Lead,2025-06-06,2025-06-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-053-1,South Glen Clinics,AI assurance review,Active Conversation,2025-07-16,2025-07-16,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-053-1,South Glen Clinics,AI assurance review,Proposal / RFP,2025-09-14,2025-09-14,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-053-1,South Glen Clinics,AI assurance review,Verbal Commitment,2025-11-13,2025-11-13,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-053-1,South Glen Clinics,AI assurance review,Signed Agreement,2026-01-02,2026-01-02,340000,signed,,Master agreement and statement of work,AI Assurance,signed
+ACC-053-1,South Glen Clinics,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-054-1,Silver Harbor Mills,AI assurance review,Qualified Lead,2024-12-20,2024-12-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-054-1,Silver Harbor Mills,AI assurance review,Active Conversation,2025-01-29,2025-01-29,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-054-1,Silver Harbor Mills,AI assurance review,Proposal / RFP,2025-03-30,2025-03-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-054-1,Silver Harbor Mills,AI assurance review,Verbal Commitment,2025-05-29,2025-05-29,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-054-1,Silver Harbor Mills,AI assurance review,Signed Agreement,2025-07-18,2025-07-18,340000,signed,,Master agreement and statement of work,AI Assurance,signed
+ACC-054-1,Silver Harbor Mills,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-055-1,Silver Field Systems,AI assurance review,Qualified Lead,2025-01-10,2025-01-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-055-1,Silver Field Systems,AI assurance review,Active Conversation,2025-02-19,2025-02-19,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-055-1,Silver Field Systems,AI assurance review,Proposal / RFP,2025-04-20,2025-04-20,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-055-1,Silver Field Systems,AI assurance review,Lost,2025-05-18,2025-05-18,340000,lost,Lost after the proposal.,Master agreement and statement of work,AI Assurance,lost
+ACC-056-1,Silver Peak Health,AI assurance review,Qualified Lead,2025-01-31,2025-01-31,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-056-1,Silver Peak Health,AI assurance review,Active Conversation,2025-03-12,2025-03-12,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-056-1,Silver Peak Health,AI assurance review,Proposal / RFP,2025-05-11,2025-05-11,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-056-1,Silver Peak Health,AI assurance review,Lost,2025-06-08,2025-06-08,340000,lost,Lost after the proposal.,Master agreement and statement of work,AI Assurance,lost
+ACC-057-1,Silver Line Bank,AI assurance review,Qualified Lead,2025-02-21,2025-02-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-057-1,Silver Line Bank,AI assurance review,Lost,2025-03-17,2025-03-17,340000,lost,Declined after the referral.,Master agreement and statement of work,AI Assurance,lost
+ACC-058-1,Silver Road Logistics,AI assurance review,Qualified Lead,2025-03-14,2025-03-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-058-1,Silver Road Logistics,AI assurance review,Lost,2025-04-07,2025-04-07,340000,lost,Declined after the referral.,Master agreement and statement of work,AI Assurance,lost
+ACC-059-1,Silver Bay Energy,AI assurance review,Qualified Lead,2025-04-04,2025-04-04,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-059-1,Silver Bay Energy,AI assurance review,Active Conversation,2025-05-14,2025-05-14,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-059-1,Silver Bay Energy,AI assurance review,Proposal / RFP,2025-07-13,2025-07-13,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-059-1,Silver Bay Energy,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-059-1,Silver Bay Energy,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-059-1,Silver Bay Energy,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Qualified Lead,2025-04-25,2025-04-25,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Active Conversation,2025-06-04,2025-06-04,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Proposal / RFP,2025-08-03,2025-08-03,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-060-1,Silver Park Foods,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Qualified Lead,2025-05-16,2025-05-16,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Active Conversation,2025-06-25,2025-06-25,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Proposal / RFP,2025-08-24,2025-08-24,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-061-1,Silver Gate Retail,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Qualified Lead,2025-06-06,2025-06-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Active Conversation,2025-07-16,2025-07-16,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Proposal / RFP,2025-09-14,2025-09-14,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Verbal Commitment,2025-11-13,2025-11-13,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-062-1,Silver Hill Mining,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Qualified Lead,2024-12-20,2024-12-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Active Conversation,2025-01-29,2025-01-29,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Proposal / RFP,2025-03-30,2025-03-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Verbal Commitment,2025-05-29,2025-05-29,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-063-1,Silver Wood Holdings,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Master agreement and statement of work,AI Assurance,crm_claim
+ACC-064-1,Silver Shore Software,AI assurance review,Qualified Lead,2025-05-26,2025-05-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-064-1,Silver Shore Software,AI assurance review,Active Conversation,2025-07-29,2025-07-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-064-1,Silver Shore Software,AI assurance review,Proposal / RFP,2025-09-03,2025-09-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-064-1,Silver Shore Software,AI assurance review,Verbal Commitment,2025-10-01,2025-10-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-064-1,Silver Shore Software,AI assurance review,Signed Agreement,2025-10-25,2025-10-25,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-065-1,Silver Glen Clinics,AI assurance review,Qualified Lead,2025-06-06,2025-06-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-065-1,Silver Glen Clinics,AI assurance review,Active Conversation,2025-08-09,2025-08-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-065-1,Silver Glen Clinics,AI assurance review,Proposal / RFP,2025-09-14,2025-09-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-065-1,Silver Glen Clinics,AI assurance review,Lost,2025-10-14,2025-10-14,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-066-1,Golden Harbor Mills,AI assurance review,Qualified Lead,2024-12-19,2024-12-19,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-066-1,Golden Harbor Mills,AI assurance review,Active Conversation,2025-02-21,2025-02-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-066-1,Golden Harbor Mills,AI assurance review,Proposal / RFP,2025-03-29,2025-03-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-066-1,Golden Harbor Mills,AI assurance review,Lost,2025-04-28,2025-04-28,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-067-1,Golden Field Systems,AI assurance review,Qualified Lead,2024-12-30,2024-12-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-067-1,Golden Field Systems,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-067-1,Golden Field Systems,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-067-1,Golden Field Systems,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-067-1,Golden Field Systems,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-068-1,Golden Peak Health,AI assurance review,Qualified Lead,2025-01-10,2025-01-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-068-1,Golden Peak Health,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-068-1,Golden Peak Health,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-068-1,Golden Peak Health,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-068-1,Golden Peak Health,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-069-1,Golden Line Bank,AI assurance review,Qualified Lead,2025-01-21,2025-01-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-070-1,Golden Road Logistics,AI assurance review,Qualified Lead,2025-02-01,2025-02-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-071-1,Golden Bay Energy,AI assurance review,Qualified Lead,2025-02-12,2025-02-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-072-1,Golden Park Foods,AI assurance review,Qualified Lead,2025-02-23,2025-02-23,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-073-1,Golden Gate Retail,AI assurance review,Qualified Lead,2025-03-06,2025-03-06,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-074-1,Golden Hill Mining,AI assurance review,Proposal / RFP,2025-04-18,2025-04-18,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-074-1,Golden Hill Mining,AI assurance review,Signed Agreement,2025-07-07,2025-07-07,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-075-1,Golden Wood Holdings,AI assurance review,Proposal / RFP,2025-04-19,2025-04-19,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-075-1,Golden Wood Holdings,AI assurance review,Lost,2025-05-29,2025-05-29,340000,lost,Lost after the RFP.,Engagement letter,AI Assurance,lost
+ACC-076-1,Golden Shore Software,AI assurance review,Proposal / RFP,2025-04-20,2025-04-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-076-1,Golden Shore Software,AI assurance review,Lost,2025-05-30,2025-05-30,340000,lost,Lost after the RFP.,Engagement letter,AI Assurance,lost
+ACC-077-1,Golden Glen Clinics,AI assurance review,Proposal / RFP,2025-04-21,2025-04-21,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-077-1,Golden Glen Clinics,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-077-1,Golden Glen Clinics,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-077-1,Golden Glen Clinics,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-077-1,Golden Glen Clinics,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-078-1,Blue Harbor Mills,AI assurance review,Qualified Lead,2025-06-09,2025-06-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-078-1,Blue Harbor Mills,AI assurance review,Active Conversation,2025-07-13,2025-07-13,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-078-1,Blue Harbor Mills,AI assurance review,Proposal / RFP,2025-08-18,2025-08-18,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-078-1,Blue Harbor Mills,AI assurance review,Verbal Commitment,2025-09-15,2025-09-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-078-1,Blue Harbor Mills,AI assurance review,Signed Agreement,2025-10-09,2025-10-09,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-079-1,Blue Field Systems,AI assurance review,Qualified Lead,2025-06-20,2025-06-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-079-1,Blue Field Systems,AI assurance review,Active Conversation,2025-07-24,2025-07-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-079-1,Blue Field Systems,AI assurance review,Proposal / RFP,2025-08-29,2025-08-29,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-079-1,Blue Field Systems,AI assurance review,Verbal Commitment,2025-09-26,2025-09-26,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-079-1,Blue Field Systems,AI assurance review,Signed Agreement,2025-10-20,2025-10-20,340000,signed,,Engagement letter,AI Assurance,signed
+ACC-080-1,Blue Peak Health,AI assurance review,Qualified Lead,2025-07-01,2025-07-01,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-080-1,Blue Peak Health,AI assurance review,Active Conversation,2025-08-04,2025-08-04,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-080-1,Blue Peak Health,AI assurance review,Proposal / RFP,2025-09-09,2025-09-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-080-1,Blue Peak Health,AI assurance review,Lost,2025-10-09,2025-10-09,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-081-1,Blue Line Bank,AI assurance review,Qualified Lead,2025-07-12,2025-07-12,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-081-1,Blue Line Bank,AI assurance review,Active Conversation,2025-08-15,2025-08-15,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-081-1,Blue Line Bank,AI assurance review,Proposal / RFP,2025-09-20,2025-09-20,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-081-1,Blue Line Bank,AI assurance review,Lost,2025-10-20,2025-10-20,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-082-1,Blue Road Logistics,AI assurance review,Qualified Lead,2025-01-24,2025-01-24,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-082-1,Blue Road Logistics,AI assurance review,Active Conversation,2025-02-27,2025-02-27,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-082-1,Blue Road Logistics,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-082-1,Blue Road Logistics,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-082-1,Blue Road Logistics,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-082-1,Blue Road Logistics,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Qualified Lead,2025-02-04,2025-02-04,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Active Conversation,2025-03-10,2025-03-10,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Qualified Lead,2025-04-30,2025-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Qualified Lead,2025-10-30,2025-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Qualified Lead,2026-04-30,2026-04-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-083-1,Blue Bay Energy,AI assurance review,Qualified Lead,2026-10-30,2026-10-30,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-093-1,Red Line Bank,AI assurance review,Qualified Lead,2025-05-25,2025-05-25,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-093-1,Red Line Bank,AI assurance review,Active Conversation,2025-06-28,2025-06-28,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-093-1,Red Line Bank,AI assurance review,Proposal / RFP,2025-08-03,2025-08-03,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-093-1,Red Line Bank,AI assurance review,Lost,2025-09-02,2025-09-02,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+ACC-094-1,Red Road Logistics,AI assurance review,Qualified Lead,2025-06-05,2025-06-05,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-094-1,Red Road Logistics,AI assurance review,Active Conversation,2025-07-09,2025-07-09,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-094-1,Red Road Logistics,AI assurance review,Proposal / RFP,2025-08-14,2025-08-14,340000,,,Engagement letter,AI Assurance,crm_claim
+ACC-094-1,Red Road Logistics,AI assurance review,Lost,2025-09-13,2025-09-13,340000,lost,Lost after the proposal.,Engagement letter,AI Assurance,lost
+LANTERN-1,Lantern & Coe,Paid discovery,Active Conversation,2025-04-03,2025-04-03,72000,,,Engagement letter,AI Assurance,crm_claim
+LANTERN-1,Lantern & Coe,Paid discovery,Proposal / RFP,2025-06-03,2025-06-03,72000,,,Engagement letter,AI Assurance,crm_claim
+LANTERN-1,Lantern & Coe,Paid discovery,Signed Agreement,2025-07-24,2025-07-24,72000,signed,,Engagement letter,AI Assurance,signed
+LANTERN-2,Lantern & Coe,Follow-on assurance review,Active Conversation,2025-09-25,2025-09-25,355000,,,Master agreement and statement of work,AI Assurance,crm_claim
+LANTERN-2,Lantern & Coe,Follow-on assurance review,Qualified Lead,2025-10-30,2025-10-30,355000,,,Master agreement and statement of work,AI Assurance,crm_claim
+LANTERN-2,Lantern & Coe,Follow-on assurance review,Proposal / RFP,2025-12-18,2025-12-18,355000,,,Master agreement and statement of work,AI Assurance,crm_claim
+LANTERN-2,Lantern & Coe,Follow-on assurance review,Verbal Commitment,2026-01-20,2026-01-20,355000,,,Master agreement and statement of work,AI Assurance,crm_claim
+LANTERN-2,Lantern & Coe,Follow-on assurance review,Signed Agreement,2026-03-03,2026-03-03,355000,signed,,Master agreement and statement of work,AI Assurance,signed
+OFF-X2-1,Barrow Kiln Studios,AI assurance review,Qualified Lead,2025-05-20,2025-05-20,340000,,,Engagement letter,AI Assurance,crm_claim

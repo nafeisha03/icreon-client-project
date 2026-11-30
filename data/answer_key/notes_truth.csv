@@ -1,0 +1,135 @@
+note_id,category,signal,account_name
+NOTE-00006,known,need_confirmed,ABC Corp
+NOTE-00017,known,budget_confirmed,ABC Corp
+NOTE-00018,known,timeline_confirmed,ABC Corp
+NOTE-00025,known,legal_review,ABC Corp
+NOTE-00028,known,need_confirmed,Ivenbrook Energy
+NOTE-00043,known,verbal_yes,Ivenbrook Energy
+NOTE-00045,known,procurement_delay,Ivenbrook Energy
+NOTE-00048,known,need_confirmed,Alcott Insurance
+NOTE-00059,known,verbal_yes,Alcott Insurance
+NOTE-00060,known,budget_freeze,Alcott Insurance
+NOTE-00064,known,need_confirmed,Pellam Industries
+NOTE-00072,known,independence_blocked,Pellam Industries
+NOTE-00075,known,need_confirmed,Hart & Voss Logistics
+NOTE-00084,known,conflict_open,Hart & Voss Logistics
+NOTE-00086,known,need_confirmed,Sable Harbor Bank
+NOTE-00096,known,verbal_yes,Sable Harbor Bank
+NOTE-00098,known,acceptance_held,Sable Harbor Bank
+NOTE-00101,known,need_confirmed,Quarry Health System
+NOTE-00113,known,verbal_yes,Quarry Health System
+NOTE-00116,known,need_confirmed,Redcedar Municipal
+NOTE-00127,known,lost_at_orals,Redcedar Municipal
+NOTE-00134,known,need_confirmed,Brightspan Utilities
+NOTE-00135,known,rfp_received,Brightspan Utilities
+NOTE-00141,known,verbal_yes,Brightspan Utilities
+NOTE-00145,known,need_confirmed,Marrow Street Holdings
+NOTE-00157,known,verbal_yes,Marrow Street Holdings
+NOTE-00159,known,contracting_delay,Marrow Street Holdings
+NOTE-00161,known,champion_left,Oldwick Mutual
+NOTE-00163,known,ai_referral_note,Vesper Analytics
+NOTE-00165,known,need_confirmed,Drumlin Foods
+NOTE-00171,known,budget_freeze,Drumlin Foods
+NOTE-00173,known,need_confirmed,Keswick Retail Group
+NOTE-00179,known,leadership_change,Keswick Retail Group
+NOTE-00181,known,need_confirmed,Hollisby Transit
+NOTE-00182,known,changed_priorities,Hollisby Transit
+NOTE-00185,known,need_confirmed,Yarrow Chemicals
+NOTE-00186,known,contact_left,Yarrow Chemicals
+NOTE-00189,known,meeting_cancelled,Bramble Payments
+NOTE-00191,known,negative_reply,Cinder Peak Mining
+NOTE-00195,known,unsubscribe,Lowland Textiles
+NOTE-00198,known,need_confirmed,Ostler Packaging
+NOTE-00200,known,need_confirmed,Nimblepath Software
+NOTE-00208,known,need_confirmed,Latefile Industries
+NOTE-00217,known,verbal_yes,Latefile Industries
+NOTE-00221,hedge,budget_confirmed,Plover Remarks
+NOTE-00222,paraphrase,,Plover Remarks
+NOTE-00224,known,need_confirmed,Reasonless Logistics
+NOTE-00234,known,need_confirmed,Umber Transit Authority
+NOTE-00242,known,lost_at_shortlist,Umber Transit Authority
+NOTE-00245,known,need_confirmed,Elm & Darrow
+NOTE-00256,known,verbal_yes,Elm & Darrow
+NOTE-00271,known,need_confirmed,North Harbor Mills
+NOTE-00282,known,verbal_yes,North Harbor Mills
+NOTE-00288,known,need_confirmed,North Field Systems
+NOTE-00299,known,verbal_yes,North Field Systems
+NOTE-00305,known,need_confirmed,North Peak Health
+NOTE-00316,known,verbal_yes,North Peak Health
+NOTE-00322,known,need_confirmed,North Line Bank
+NOTE-00333,known,verbal_yes,North Line Bank
+NOTE-00338,known,need_confirmed,North Road Logistics
+NOTE-00349,known,verbal_yes,North Road Logistics
+NOTE-00354,known,need_confirmed,North Bay Energy
+NOTE-00365,known,verbal_yes,North Bay Energy
+NOTE-00370,known,need_confirmed,North Park Foods
+NOTE-00381,known,verbal_yes,North Park Foods
+NOTE-00386,known,need_confirmed,North Gate Retail
+NOTE-00397,known,verbal_yes,North Gate Retail
+NOTE-00402,known,need_confirmed,North Hill Mining
+NOTE-00413,known,verbal_yes,North Hill Mining
+NOTE-00419,known,need_confirmed,North Wood Holdings
+NOTE-00433,known,need_confirmed,North Shore Software
+NOTE-00447,known,need_confirmed,North Glen Clinics
+NOTE-00464,known,need_confirmed,South Harbor Mills
+NOTE-00475,known,verbal_yes,South Harbor Mills
+NOTE-00483,known,need_confirmed,South Field Systems
+NOTE-00494,known,verbal_yes,South Field Systems
+NOTE-00502,known,need_confirmed,South Peak Health
+NOTE-00516,known,need_confirmed,South Line Bank
+NOTE-00530,known,need_confirmed,South Road Logistics
+NOTE-00544,known,need_confirmed,South Bay Energy
+NOTE-00557,known,need_confirmed,South Park Foods
+NOTE-00577,known,need_confirmed,South Wood Holdings
+NOTE-00581,known,verbal_yes,South Wood Holdings
+NOTE-00590,known,need_confirmed,South Shore Software
+NOTE-00594,known,verbal_yes,South Shore Software
+NOTE-00603,known,need_confirmed,South Glen Clinics
+NOTE-00607,known,verbal_yes,South Glen Clinics
+NOTE-00616,known,need_confirmed,Silver Harbor Mills
+NOTE-00620,known,verbal_yes,Silver Harbor Mills
+NOTE-00629,known,need_confirmed,Silver Field Systems
+NOTE-00639,known,need_confirmed,Silver Peak Health
+NOTE-00644,known,negative_reply,Silver Line Bank
+NOTE-00646,known,negative_reply,Silver Road Logistics
+NOTE-00653,known,need_confirmed,Silver Bay Energy
+NOTE-00666,known,need_confirmed,Silver Park Foods
+NOTE-00679,known,need_confirmed,Silver Gate Retail
+NOTE-00692,known,need_confirmed,Silver Hill Mining
+NOTE-00696,known,verbal_yes,Silver Hill Mining
+NOTE-00706,known,need_confirmed,Silver Wood Holdings
+NOTE-00710,known,verbal_yes,Silver Wood Holdings
+NOTE-00716,known,need_confirmed,Silver Shore Software
+NOTE-00727,known,verbal_yes,Silver Shore Software
+NOTE-00730,known,need_confirmed,Silver Glen Clinics
+NOTE-00742,known,need_confirmed,Golden Harbor Mills
+NOTE-00754,known,need_confirmed,Golden Field Systems
+NOTE-00766,known,need_confirmed,Golden Peak Health
+NOTE-00783,known,rfp_received,Golden Hill Mining
+NOTE-00791,known,rfp_received,Golden Wood Holdings
+NOTE-00799,known,rfp_received,Golden Shore Software
+NOTE-00807,known,rfp_received,Golden Glen Clinics
+NOTE-00820,known,need_confirmed,Blue Harbor Mills
+NOTE-00829,known,verbal_yes,Blue Harbor Mills
+NOTE-00833,known,need_confirmed,Blue Field Systems
+NOTE-00842,known,verbal_yes,Blue Field Systems
+NOTE-00846,known,need_confirmed,Blue Peak Health
+NOTE-00857,known,need_confirmed,Blue Line Bank
+NOTE-00868,known,need_confirmed,Blue Road Logistics
+NOTE-00880,known,need_confirmed,Blue Bay Energy
+NOTE-00902,known,need_confirmed,Red Line Bank
+NOTE-00914,known,need_confirmed,Red Road Logistics
+NOTE-00979,known,need_confirmed,Lantern & Coe
+NOTE-00990,known,verbal_yes,Lantern & Coe
+NOTE-01004,paraphrase,,Ivenbrook Energy
+NOTE-01009,paraphrase,,Alcott Insurance
+NOTE-01018,paraphrase,,Hart & Voss Logistics
+NOTE-01021,paraphrase,,Sable Harbor Bank
+NOTE-01026,paraphrase,,Quarry Health System
+NOTE-01029,paraphrase,,Redcedar Municipal
+NOTE-01034,paraphrase,,Brightspan Utilities
+NOTE-01038,paraphrase,,Marrow Street Holdings
+NOTE-01042,paraphrase,,Drumlin Foods
+NOTE-01045,paraphrase,,Keswick Retail Group
+NOTE-01048,paraphrase,,Hollisby Transit
+NOTE-01050,paraphrase,,Yarrow Chemicals

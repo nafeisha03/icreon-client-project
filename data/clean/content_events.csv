@@ -1,0 +1,107 @@
+content_id,company_name,person_name,email,content_type,title,occurred_at,received_at,program_id,opportunity_id
+CT-00995,ABC Corp,Elena Voss,elena.voss@abccorp.example,webinar,AI controls briefing,2025-07-15,2025-07-15,webinars,ACC-001-1
+CT-00997,ABC Corp,Elena Voss,elena.voss@abccorp.example,download,AI controls field notes,2025-07-10,2025-07-10,research_reports,ACC-001-1
+CT-00998,ABC Corp,Elena Voss,elena.voss@abccorp.example,download,Report downloaded after progress,2025-08-20,2025-08-20,research_reports,ACC-001-1
+CT-00999,ABC Corp,Elena Voss,elena.voss@abccorp.example,mailer,Printed note,2025-04-14,2025-04-14,direct_mail,ACC-001-1
+CT-01001,Ivenbrook Energy,Marcus Ellery,marcus.ellery@ivenbrookenergy.example,download,AI controls field notes,2025-10-30,2025-10-30,research_reports,ACC-002-1
+CT-01002,Ivenbrook Energy,Marcus Ellery,marcus.ellery@ivenbrookenergy.example,download,Report downloaded after progress,2025-12-10,2025-12-10,research_reports,ACC-002-1
+CT-01003,Ivenbrook Energy,Marcus Ellery,marcus.ellery@ivenbrookenergy.example,mailer,Printed note,2025-04-14,2025-04-14,direct_mail,ACC-002-1
+CT-01006,Alcott Insurance,Omar Iyer,omar.iyer@alcottinsurance.example,download,AI controls field notes,2025-03-12,2025-03-12,research_reports,ACC-003-1
+CT-01007,Alcott Insurance,Omar Iyer,omar.iyer@alcottinsurance.example,download,Report downloaded after progress,2025-04-22,2025-04-22,research_reports,ACC-003-1
+CT-01008,Alcott Insurance,Omar Iyer,omar.iyer@alcottinsurance.example,mailer,Printed note,2025-04-14,2025-04-14,direct_mail,ACC-003-1
+CT-01010,Pellam Industries,Edwin Quan,edwin.quan@pellamindustries.example,webinar,AI controls briefing,2025-05-12,2025-05-12,webinars,ACC-004-1
+CT-01011,Pellam Industries,Edwin Quan,edwin.quan@pellamindustries.example,download,AI controls field notes,2025-05-07,2025-05-07,research_reports,ACC-004-1
+CT-01012,Pellam Industries,Edwin Quan,edwin.quan@pellamindustries.example,download,Report downloaded after progress,2025-06-17,2025-06-17,research_reports,ACC-004-1
+CT-01013,Pellam Industries,Edwin Quan,edwin.quan@pellamindustries.example,mailer,Printed note,2025-04-14,2025-04-14,direct_mail,ACC-004-1
+CT-01016,Hart & Voss Logistics,Xavier Novak,xavier.novak@hartvosslogistics.example,download,AI controls field notes,2026-04-24,2026-04-24,research_reports,ACC-005-1
+CT-01017,Hart & Voss Logistics,Xavier Novak,xavier.novak@hartvosslogistics.example,download,Report downloaded after progress,2026-06-04,2026-06-04,research_reports,ACC-005-1
+CT-01019,Sable Harbor Bank,Ruth Duarte,ruth.duarte@sableharborbank.example,download,AI controls field notes,2026-03-06,2026-03-06,research_reports,ACC-006-1
+CT-01020,Sable Harbor Bank,Ruth Duarte,ruth.duarte@sableharborbank.example,download,Report downloaded after progress,2026-04-16,2026-04-16,research_reports,ACC-006-1
+CT-01023,Quarry Health System,Farah Kim,farah.kim@quarryhealthsystem.example,download,AI controls field notes,2026-02-06,2026-02-06,research_reports,ACC-007-1
+CT-01024,Quarry Health System,Farah Kim,farah.kim@quarryhealthsystem.example,download,Report downloaded after progress,2026-03-19,2026-03-19,research_reports,ACC-007-1
+CT-01027,Redcedar Municipal,Wendy Ito,wendy.ito@redcedarmunicipal.example,download,AI controls field notes,2025-09-11,2025-09-11,research_reports,ACC-008-1
+CT-01028,Redcedar Municipal,Wendy Ito,wendy.ito@redcedarmunicipal.example,download,Report downloaded after progress,2025-10-22,2025-10-22,research_reports,ACC-008-1
+CT-01030,Brightspan Utilities,Gavin Yilmaz,gavin.yilmaz@brightspanutilities.example,webinar,AI controls briefing,2025-02-10,2025-02-10,webinars,ACC-009-1
+CT-01032,Brightspan Utilities,Gavin Yilmaz,gavin.yilmaz@brightspanutilities.example,download,AI controls field notes,2025-02-05,2025-02-05,research_reports,ACC-009-1
+CT-01033,Brightspan Utilities,Gavin Yilmaz,gavin.yilmaz@brightspanutilities.example,download,Report downloaded before signature,2025-09-19,2025-09-19,research_reports,ACC-009-1
+CT-01035,Marrow Street Holdings,Owen Ward,owen.ward@marrowstreetholdings.example,webinar,AI controls briefing,2026-02-16,2026-02-16,webinars,ACC-010-1
+CT-01036,Marrow Street Holdings,Owen Ward,owen.ward@marrowstreetholdings.example,download,AI controls field notes,2026-02-11,2026-02-11,research_reports,ACC-010-1
+CT-01037,Marrow Street Holdings,Owen Ward,owen.ward@marrowstreetholdings.example,download,Report downloaded after progress,2026-03-24,2026-03-24,research_reports,ACC-010-1
+CT-01041,Drumlin Foods,Ingrid Joshi,ingrid.joshi@drumlinfoods.example,download,Report downloaded after progress,2026-05-12,2026-05-12,research_reports,ACC-013-1
+CT-01043,Keswick Retail Group,Zoe Berg,zoe.berg@keswickretailgroup.example,download,Report downloaded after progress,2026-04-14,2026-04-14,research_reports,ACC-014-1
+CT-01047,Hollisby Transit,Colin Osei,colin.osei@hollisbytransit.example,download,Report downloaded after progress,2026-01-14,2026-01-14,research_reports,ACC-015-1
+CT-01049,Yarrow Chemicals,Jamal Engel,jamal.engel@yarrowchemicals.example,download,Report downloaded after progress,2025-12-03,2025-12-03,research_reports,ACC-016-1
+CT-01051,Bramble Payments,Anton Santos,anton.santos@bramblepayments.example,download,AI controls field notes,2025-06-16,2025-06-16,research_reports,ACC-017-1
+CT-01053,Cinder Peak Mining,Irene Jensen,irene.jensen@cinderpeakmining.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-018-1
+CT-01055,Cinder Peak Mining,Irene Jensen,irene.jensen@cinderpeakmining.example,download,AI controls field notes,2025-06-16,2025-06-16,research_reports,ACC-018-1
+CT-01057,Ostler Packaging,Beatrice Ng,beatrice.ng@ostlerpackaging.example,download,Report downloaded after progress,2026-08-03,2026-08-03,research_reports,ACC-020-1
+CT-01058,Nimblepath Software,Grace Fischer,grace.fischer@nimblepathsoftware.example,download,Report downloaded after progress,2026-07-08,2026-07-08,research_reports,ACC-021-1
+CT-01061,Latefile Industries,Nora Fischer,nora.fischer@latefileindustries.example,download,Report downloaded before signature,2025-10-30,2025-10-30,research_reports,ACC-031-1
+CT-01064,Plover Remarks,Peter Lund,peter.lund@ploverremarks.example,download,AI controls field notes,2025-06-16,2025-06-16,research_reports,ACC-033-1
+CT-01065,Reasonless Logistics,Rafael Abbott,rafael.abbott@reasonlesslogistics.example,download,Report downloaded after progress,2026-01-06,2026-01-06,research_reports,ACC-034-1
+CT-01067,Umber Transit Authority,Amara Gupta,amara.gupta@umbertransitauthority.example,webinar,AI controls briefing,2025-08-31,2025-08-31,webinars,ACC-036-1
+CT-01069,Umber Transit Authority,Amara Gupta,amara.gupta@umbertransitauthority.example,download,Report downloaded after progress,2025-10-06,2025-10-06,research_reports,ACC-036-1
+CT-01070,Elm & Darrow,Tariq Brooks,tariq.brooks@elmdarrow.example,webinar,AI controls briefing,2025-04-14,2025-04-14,webinars,ACC-040-1
+CT-01071,Elm & Darrow,Tariq Brooks,tariq.brooks@elmdarrow.example,download,Report downloaded before signature,2025-10-10,2025-10-10,research_reports,ACC-040-1
+CT-01074,Fenwick Goods,Lucas Ward,lucas.ward@fenwickgoods.example,download,AI controls field notes,2025-06-16,2025-06-16,research_reports,ACC-116-1
+CT-01075,North Harbor Mills,Caleb Khan,caleb.khan@northharbormills.example,webinar,AI controls briefing,2025-03-17,2025-03-17,webinars,ACC-023-1
+CT-01077,North Harbor Mills,Caleb Khan,caleb.khan@northharbormills.example,download,Report downloaded before signature,2025-07-22,2025-07-22,research_reports,ACC-023-1
+CT-01078,North Field Systems,Grace Meyer,grace.meyer@northfieldsystems.example,webinar,AI controls briefing,2025-03-28,2025-03-28,webinars,ACC-024-1
+CT-01079,North Field Systems,Grace Meyer,grace.meyer@northfieldsystems.example,download,Report downloaded before signature,2025-08-02,2025-08-02,research_reports,ACC-024-1
+CT-01081,North Peak Health,Mei Petrov,mei.petrov@northpeakhealth.example,webinar,AI controls briefing,2025-04-08,2025-04-08,webinars,ACC-025-1
+CT-01083,North Peak Health,Mei Petrov,mei.petrov@northpeakhealth.example,download,Report downloaded before signature,2025-08-13,2025-08-13,research_reports,ACC-025-1
+CT-01084,North Line Bank,Diane Fontaine,diane.fontaine@northlinebank.example,webinar,AI controls briefing,2025-04-19,2025-04-19,webinars,ACC-026-1
+CT-01085,North Line Bank,Diane Fontaine,diane.fontaine@northlinebank.example,download,Report downloaded before signature,2025-08-24,2025-08-24,research_reports,ACC-026-1
+CT-01086,North Road Logistics,Hugh Doyle,hugh.doyle@northroadlogistics.example,webinar,AI controls briefing,2025-04-30,2025-04-30,webinars,ACC-027-1
+CT-01088,North Road Logistics,Hugh Doyle,hugh.doyle@northroadlogistics.example,download,Report downloaded before signature,2025-09-04,2025-09-04,research_reports,ACC-027-1
+CT-01090,North Bay Energy,Simon Kowalski,simon.kowalski@northbayenergy.example,webinar,AI controls briefing,2025-05-11,2025-05-11,webinars,ACC-028-1
+CT-01091,North Bay Energy,Simon Kowalski,simon.kowalski@northbayenergy.example,download,Report downloaded before signature,2025-09-15,2025-09-15,research_reports,ACC-028-1
+CT-01092,North Park Foods,Henrik Archer,henrik.archer@northparkfoods.example,webinar,AI controls briefing,2025-05-22,2025-05-22,webinars,ACC-029-1
+CT-01094,North Park Foods,Henrik Archer,henrik.archer@northparkfoods.example,download,Report downloaded before signature,2025-09-26,2025-09-26,research_reports,ACC-029-1
+CT-01095,North Gate Retail,Leah Patel,leah.patel@northgateretail.example,webinar,AI controls briefing,2025-06-02,2025-06-02,webinars,ACC-030-1
+CT-01096,North Gate Retail,Leah Patel,leah.patel@northgateretail.example,download,Report downloaded before signature,2025-10-07,2025-10-07,research_reports,ACC-030-1
+CT-01097,North Hill Mining,Kofi Qureshi,kofi.qureshi@northhillmining.example,webinar,AI controls briefing,2025-01-28,2025-01-28,webinars,ACC-035-1
+CT-01099,North Hill Mining,Kofi Qureshi,kofi.qureshi@northhillmining.example,download,Report downloaded before signature,2025-06-04,2025-06-04,research_reports,ACC-035-1
+CT-01100,North Wood Holdings,Sana Frost,sana.frost@northwoodholdings.example,webinar,AI controls briefing,2025-02-19,2025-02-19,webinars,ACC-037-1
+CT-01101,North Wood Holdings,Sana Frost,sana.frost@northwoodholdings.example,download,Report downloaded after progress,2025-03-27,2025-03-27,research_reports,ACC-037-1
+CT-01103,North Shore Software,Gloria Lambert,gloria.lambert@northshoresoftware.example,webinar,AI controls briefing,2025-03-02,2025-03-02,webinars,ACC-038-1
+CT-01105,North Shore Software,Gloria Lambert,gloria.lambert@northshoresoftware.example,download,Report downloaded after progress,2025-04-07,2025-04-07,research_reports,ACC-038-1
+CT-01106,North Glen Clinics,Seth Bell,seth.bell@northglenclinics.example,webinar,AI controls briefing,2025-03-13,2025-03-13,webinars,ACC-039-1
+CT-01107,North Glen Clinics,Seth Bell,seth.bell@northglenclinics.example,download,Report downloaded after progress,2025-04-18,2025-04-18,research_reports,ACC-039-1
+CT-01108,South Harbor Mills,Bianca Walsh,bianca.walsh@southharbormills.example,webinar,AI controls briefing,2025-04-15,2025-04-15,webinars,ACC-042-1
+CT-01110,South Harbor Mills,Bianca Walsh,bianca.walsh@southharbormills.example,download,Report downloaded after progress,2025-05-21,2025-05-21,research_reports,ACC-042-1
+CT-01111,South Field Systems,Uma Moreno,uma.moreno@southfieldsystems.example,webinar,AI controls briefing,2025-04-26,2025-04-26,webinars,ACC-043-1
+CT-01112,South Field Systems,Uma Moreno,uma.moreno@southfieldsystems.example,download,Report downloaded after progress,2025-06-01,2025-06-01,research_reports,ACC-043-1
+CT-01113,South Peak Health,Rosa Banerjee,rosa.banerjee@southpeakhealth.example,webinar,AI controls briefing,2025-05-07,2025-05-07,webinars,ACC-044-1
+CT-01115,South Peak Health,Rosa Banerjee,rosa.banerjee@southpeakhealth.example,download,Report downloaded after progress,2025-06-12,2025-06-12,research_reports,ACC-044-1
+CT-01117,South Line Bank,Carlos Rossi,carlos.rossi@southlinebank.example,webinar,AI controls briefing,2025-05-18,2025-05-18,webinars,ACC-045-1
+CT-01118,South Line Bank,Carlos Rossi,carlos.rossi@southlinebank.example,download,Report downloaded after progress,2025-06-23,2025-06-23,research_reports,ACC-045-1
+CT-01119,South Road Logistics,Felix Holt,felix.holt@southroadlogistics.example,webinar,AI controls briefing,2025-05-29,2025-05-29,webinars,ACC-046-1
+CT-01121,South Road Logistics,Felix Holt,felix.holt@southroadlogistics.example,download,Report downloaded after progress,2025-07-04,2025-07-04,research_reports,ACC-046-1
+CT-01122,South Bay Energy,Helen Ibarra,helen.ibarra@southbayenergy.example,webinar,AI controls briefing,2025-06-09,2025-06-09,webinars,ACC-047-1
+CT-01123,South Bay Energy,Helen Ibarra,helen.ibarra@southbayenergy.example,download,Report downloaded after progress,2025-07-15,2025-07-15,research_reports,ACC-047-1
+CT-01125,South Park Foods,Dalia Mbeki,dalia.mbeki@southparkfoods.example,webinar,AI controls briefing,2025-06-20,2025-06-20,webinars,ACC-048-1
+CT-01127,South Park Foods,Dalia Mbeki,dalia.mbeki@southparkfoods.example,download,Report downloaded after progress,2025-07-26,2025-07-26,research_reports,ACC-048-1
+CT-01128,South Gate Retail,Vera Clarke,vera.clarke@southgateretail.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-049-1
+CT-01129,South Gate Retail,Vera Clarke,vera.clarke@southgateretail.example,download,AI controls field notes,2025-06-16,2025-06-16,research_reports,ACC-049-1
+CT-01130,South Hill Mining,Omar Adler,omar.adler@southhillmining.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-050-1
+CT-01132,South Wood Holdings,Edwin Haddad,edwin.haddad@southwoodholdings.example,download,Report downloaded before signature,2025-11-11,2025-11-11,research_reports,ACC-051-1
+CT-01135,South Shore Software,Xavier Xu,xavier.xu@southshoresoftware.example,download,Report downloaded before signature,2025-12-02,2025-12-02,research_reports,ACC-052-1
+CT-01136,South Glen Clinics,Ruth Cho,ruth.cho@southglenclinics.example,download,Report downloaded before signature,2025-12-23,2025-12-23,research_reports,ACC-053-1
+CT-01138,Silver Harbor Mills,Farah Castillo,farah.castillo@silverharbormills.example,download,Report downloaded before signature,2025-07-08,2025-07-08,research_reports,ACC-054-1
+CT-01140,Silver Field Systems,Wendy Silva,wendy.silva@silverfieldsystems.example,webinar,AI controls briefing,2024-12-26,2024-12-26,webinars,ACC-055-1
+CT-01141,Silver Field Systems,Wendy Silva,wendy.silva@silverfieldsystems.example,download,Report downloaded after progress,2025-01-31,2025-01-31,research_reports,ACC-055-1
+CT-01143,Silver Peak Health,Gavin Iyer,gavin.iyer@silverpeakhealth.example,download,Report downloaded after progress,2025-02-21,2025-02-21,research_reports,ACC-056-1
+CT-01148,Silver Hill Mining,Colin Yilmaz,colin.yilmaz@silverhillmining.example,webinar,AI controls briefing,2025-05-22,2025-05-22,webinars,ACC-062-1
+CT-01151,Silver Shore Software,Anton Dawson,anton.dawson@silvershoresoftware.example,download,Report downloaded before signature,2025-10-15,2025-10-15,research_reports,ACC-064-1
+CT-01159,Golden Hill Mining,Hugh Eze,hugh.eze@goldenhillmining.example,download,Report downloaded before signature,2025-06-27,2025-06-27,research_reports,ACC-074-1
+CT-01161,Golden Wood Holdings,Simon Ueda,simon.ueda@goldenwoodholdings.example,webinar,AI controls briefing,2025-04-04,2025-04-04,webinars,ACC-075-1
+CT-01165,Blue Harbor Mills,Nora Petrov,nora.petrov@blueharbormills.example,download,Report downloaded before signature,2025-09-29,2025-09-29,research_reports,ACC-078-1
+CT-01167,Blue Field Systems,Esther Fontaine,esther.fontaine@bluefieldsystems.example,download,Report downloaded before signature,2025-10-10,2025-10-10,research_reports,ACC-079-1
+CT-01170,Blue Road Logistics,Kofi Archer,kofi.archer@blueroadlogistics.example,webinar,AI controls briefing,2025-01-09,2025-01-09,webinars,ACC-082-1
+CT-01177,Blue Glen Clinics,Bianca Gupta,bianca.gupta@blueglenclinics.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-089-1
+CT-01183,Red Park Foods,Vera Moreno,vera.moreno@redparkfoods.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-096-1
+CT-01190,Oak Field Systems,Gavin Adler,gavin.adler@oakfieldsystems.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-103-1
+CT-01196,Oak Hill Mining,Jamal Quan,jamal.quan@oakhillmining.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-110-1
+CT-01204,River Line Bank,Grace Tanaka,grace.tanaka@riverlinebank.example,webinar,AI controls briefing,2025-09-23,2025-09-23,webinars,ACC-118-1
+CT-01206,Lantern & Coe,Leah Petrov,leah.petrov@lanterncoe.example,download,Report downloaded before signature,2026-02-21,2026-02-21,research_reports,LANTERN-2

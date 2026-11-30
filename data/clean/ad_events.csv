@@ -1,0 +1,62 @@
+ad_id,company_name,domain,event_type,occurred_at,received_at,program_id
+AD-00260,Exposure Only Metals,exposureonlymetals.example,impression,2025-05-27,2025-05-27,linkedin_ads
+AD-00261,Exposure Only Metals,exposureonlymetals.example,click,2025-06-12,2025-06-12,linkedin_ads
+AD-00996,ABC Corp,abccorp.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01005,Alcott Insurance,alcottinsurance.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01015,Hart & Voss Logistics,hartvosslogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01022,Quarry Health System,quarryhealthsystem.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01031,Brightspan Utilities,brightspanutilities.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01039,Vesper Analytics,vesperanalytics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01040,Drumlin Foods,drumlinfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01046,Hollisby Transit,hollisbytransit.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01054,Cinder Peak Mining,cinderpeakmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01056,Ostler Packaging,ostlerpackaging.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01060,Latefile Industries,latefileindustries.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01063,Plover Remarks,ploverremarks.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01068,Umber Transit Authority,umbertransitauthority.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01073,Fenwick Goods,fenwickgoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01076,North Harbor Mills,northharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01082,North Peak Health,northpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01087,North Road Logistics,northroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01093,North Park Foods,northparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01098,North Hill Mining,northhillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01104,North Shore Software,northshoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01109,South Harbor Mills,southharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01114,South Peak Health,southpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01120,South Road Logistics,southroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01126,South Park Foods,southparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01131,South Hill Mining,southhillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01134,South Shore Software,southshoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01137,Silver Harbor Mills,silverharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01142,Silver Peak Health,silverpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01145,Silver Road Logistics,silverroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01146,Silver Park Foods,silverparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01149,Silver Hill Mining,silverhillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01150,Silver Shore Software,silvershoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01153,Golden Harbor Mills,goldenharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01155,Golden Peak Health,goldenpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01156,Golden Road Logistics,goldenroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01158,Golden Park Foods,goldenparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01162,Golden Wood Holdings,goldenwoodholdings.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01163,Golden Glen Clinics,goldenglenclinics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01166,Blue Field Systems,bluefieldsystems.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01168,Blue Line Bank,bluelinebank.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01171,Blue Bay Energy,bluebayenergy.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01172,Blue Park Foods,blueparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01174,Blue Hill Mining,bluehillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01176,Blue Shore Software,blueshoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01178,Red Harbor Mills,redharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01180,Red Peak Health,redpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01181,Red Road Logistics,redroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01184,Red Park Foods,redparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01186,Red Hill Mining,redhillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01187,Red Shore Software,redshoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01189,Oak Harbor Mills,oakharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01191,Oak Peak Health,oakpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01193,Oak Road Logistics,oakroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01195,Oak Park Foods,oakparkfoods.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01197,Oak Hill Mining,oakhillmining.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01199,Oak Shore Software,oakshoresoftware.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01200,River Harbor Mills,riverharbormills.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01202,River Peak Health,riverpeakhealth.example,impression,2025-01-13,2025-01-13,linkedin_ads
+AD-01205,River Road Logistics,riverroadlogistics.example,impression,2025-01-13,2025-01-13,linkedin_ads

@@ -1,0 +1,200 @@
+reply_id,company_name,person_name,role,occurred_at,received_at,body
+CR-00001,ABC Corp,Elena Voss,CFO,2026-06-05,2026-06-05,Thank you for the proposal. It looks strong and the committee is pleased.
+CR-00002,ABC Corp,Elena Voss,CFO,2026-08-21,2026-08-21,Thanks for the update. We are keen to move forward once legal has read the terms.
+CR-00003,ABC Corp,Elena Voss,CFO,2026-10-22,2026-10-22,Our general counsel has concerns about the indemnity wording. He would appreciate a walkthrough of the terms.
+CR-00004,Ivenbrook Energy,Marcus Ellery,CFO,2026-10-18,2026-10-18,Pleased to confirm we intend to go ahead. Thank you for a smooth process so far.
+CR-00005,Ivenbrook Energy,Marcus Ellery,CFO,2026-11-04,2026-11-04,I am frustrated to report that procurement has delayed the paperwork. I am worried about the timing and cannot commit to a date.
+CR-00006,Alcott Insurance,Omar Iyer,CFO,2025-08-01,2025-08-01,Thank you for the workshop. The team found it helpful.
+CR-00007,Alcott Insurance,Omar Iyer,CFO,2025-10-30,2025-10-30,We were disappointed with the revised fee. The committee is hesitant and I am unsure we can continue.
+CR-00008,Pellam Industries,Edwin Quan,CFO,2025-05-29,2025-05-29,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00009,Pellam Industries,Edwin Quan,CFO,2025-06-19,2025-06-19,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00010,Hart & Voss Logistics,Xavier Novak,CFO,2026-05-16,2026-05-16,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00011,Hart & Voss Logistics,Xavier Novak,CFO,2026-10-02,2026-10-02,Noted. The steering group meets on the first Tuesday of the month.
+CR-00012,Sable Harbor Bank,Ruth Duarte,CFO,2026-03-28,2026-03-28,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00013,Sable Harbor Bank,Ruth Duarte,CFO,2026-09-22,2026-09-22,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00014,Sable Harbor Bank,Ruth Duarte,CFO,2026-10-25,2026-10-25,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00015,Quarry Health System,Farah Kim,CFO,2026-02-28,2026-02-28,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00016,Quarry Health System,Farah Kim,CFO,2026-09-27,2026-09-27,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00017,Quarry Health System,Farah Kim,CFO,2026-10-30,2026-10-30,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00018,Redcedar Municipal,Wendy Ito,CFO,2025-10-03,2025-10-03,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00019,Redcedar Municipal,Wendy Ito,CFO,2026-02-08,2026-02-08,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00020,Redcedar Municipal,Wendy Ito,CFO,2026-03-13,2026-03-13,"To be direct, we were disappointed with the fee and are hesitant to continue."
+CR-00021,Brightspan Utilities,Gavin Yilmaz,CFO,2025-02-27,2025-02-27,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00022,Brightspan Utilities,Gavin Yilmaz,CFO,2025-09-09,2025-09-09,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00023,Brightspan Utilities,Gavin Yilmaz,CFO,2025-09-26,2025-09-26,Happy to go ahead. Thank you for making this smooth.
+CR-00024,Marrow Street Holdings,Owen Ward,CFO,2026-03-05,2026-03-05,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00025,Marrow Street Holdings,Owen Ward,CFO,2026-09-14,2026-09-14,Noted. The steering group meets on the first Tuesday of the month.
+CR-00026,Marrow Street Holdings,Owen Ward,CFO,2026-10-17,2026-10-17,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00027,Drumlin Foods,Ingrid Joshi,CFO,2026-04-23,2026-04-23,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00028,Drumlin Foods,Ingrid Joshi,CFO,2026-06-16,2026-06-16,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00029,Drumlin Foods,Ingrid Joshi,CFO,2026-07-26,2026-07-26,This is on hold. The budget is frozen and I have no update on when that changes.
+CR-00030,Keswick Retail Group,Zoe Berg,CFO,2026-03-26,2026-03-26,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00031,Keswick Retail Group,Zoe Berg,CFO,2026-05-21,2026-05-21,We received the documents and will review them next week.
+CR-00032,Keswick Retail Group,Zoe Berg,CFO,2026-06-30,2026-06-30,This is on hold. The budget is frozen and I have no update on when that changes.
+CR-00033,Hollisby Transit,Colin Osei,CFO,2025-12-26,2025-12-26,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00034,Hollisby Transit,Colin Osei,CFO,2026-01-12,2026-01-12,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00035,Hollisby Transit,Colin Osei,CFO,2026-02-14,2026-02-14,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00036,Yarrow Chemicals,Jamal Engel,CFO,2025-11-14,2025-11-14,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00037,Yarrow Chemicals,Jamal Engel,CFO,2025-12-02,2025-12-02,We received the documents and will review them next week.
+CR-00038,Yarrow Chemicals,Jamal Engel,CFO,2026-01-11,2026-01-11,"Apologies, this has been postponed. I cannot commit to a new date."
+CR-00039,Ostler Packaging,Beatrice Ng,CFO,2026-07-15,2026-07-15,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00040,Ostler Packaging,Beatrice Ng,CFO,2026-08-02,2026-08-02,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00041,Ostler Packaging,Beatrice Ng,CFO,2026-09-11,2026-09-11,This is on hold. The budget is frozen and I have no update on when that changes.
+CR-00042,Nimblepath Software,Grace Fischer,CFO,2026-06-19,2026-06-19,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00043,Nimblepath Software,Grace Fischer,CFO,2026-06-20,2026-06-20,We received the documents and will review them next week.
+CR-00044,Latefile Industries,Nora Fischer,CFO,2025-06-23,2025-06-23,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00045,Latefile Industries,Nora Fischer,CFO,2025-10-20,2025-10-20,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00046,Latefile Industries,Nora Fischer,CFO,2025-11-06,2025-11-06,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00047,Reasonless Logistics,Rafael Abbott,CFO,2025-12-18,2025-12-18,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00048,Reasonless Logistics,Rafael Abbott,CFO,2026-02-27,2026-02-27,The draft is helpful. Our finance team is still unsure about the fee.
+CR-00049,Reasonless Logistics,Rafael Abbott,CFO,2026-04-01,2026-04-01,"To be direct, we were disappointed with the fee and are hesitant to continue."
+CR-00050,Umber Transit Authority,Amara Gupta,CFO,2025-09-17,2025-09-17,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00051,Umber Transit Authority,Amara Gupta,CFO,2025-12-02,2025-12-02,Thanks for the proposal. We have some concerns about the timeline.
+CR-00052,Umber Transit Authority,Amara Gupta,CFO,2026-01-04,2026-01-04,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00053,Elm & Darrow,Tariq Brooks,CFO,2025-05-01,2025-05-01,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00054,Elm & Darrow,Tariq Brooks,CFO,2025-09-30,2025-09-30,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00055,Elm & Darrow,Tariq Brooks,CFO,2025-10-17,2025-10-17,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00056,North Harbor Mills,Caleb Khan,CFO,2025-04-03,2025-04-03,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00057,North Harbor Mills,Caleb Khan,CFO,2025-07-12,2025-07-12,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00058,North Harbor Mills,Caleb Khan,CFO,2025-07-29,2025-07-29,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00059,North Field Systems,Grace Meyer,CFO,2025-04-14,2025-04-14,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00060,North Field Systems,Grace Meyer,CFO,2025-07-23,2025-07-23,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00061,North Field Systems,Grace Meyer,CFO,2025-08-09,2025-08-09,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00062,North Peak Health,Mei Petrov,CFO,2025-04-25,2025-04-25,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00063,North Peak Health,Mei Petrov,CFO,2025-08-03,2025-08-03,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00064,North Peak Health,Mei Petrov,CFO,2025-08-20,2025-08-20,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00065,North Line Bank,Diane Fontaine,CFO,2025-05-06,2025-05-06,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00066,North Line Bank,Diane Fontaine,CFO,2025-08-14,2025-08-14,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00067,North Line Bank,Diane Fontaine,CFO,2025-08-31,2025-08-31,Happy to go ahead. Thank you for making this smooth.
+CR-00068,North Road Logistics,Hugh Doyle,CFO,2025-05-17,2025-05-17,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00069,North Road Logistics,Hugh Doyle,CFO,2025-08-25,2025-08-25,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00070,North Road Logistics,Hugh Doyle,CFO,2025-09-11,2025-09-11,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00071,North Bay Energy,Simon Kowalski,CFO,2025-05-28,2025-05-28,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00072,North Bay Energy,Simon Kowalski,CFO,2025-09-05,2025-09-05,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00073,North Bay Energy,Simon Kowalski,CFO,2025-09-22,2025-09-22,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00074,North Park Foods,Henrik Archer,CFO,2025-06-08,2025-06-08,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00075,North Park Foods,Henrik Archer,CFO,2025-09-16,2025-09-16,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00076,North Park Foods,Henrik Archer,CFO,2025-10-03,2025-10-03,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00077,North Gate Retail,Leah Patel,CFO,2025-06-19,2025-06-19,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00078,North Gate Retail,Leah Patel,CFO,2025-09-27,2025-09-27,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00079,North Gate Retail,Leah Patel,CFO,2025-10-14,2025-10-14,Happy to go ahead. Thank you for making this smooth.
+CR-00080,North Hill Mining,Kofi Qureshi,CFO,2025-02-14,2025-02-14,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00081,North Hill Mining,Kofi Qureshi,CFO,2025-05-25,2025-05-25,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00082,North Hill Mining,Kofi Qureshi,CFO,2025-06-11,2025-06-11,Happy to go ahead. Thank you for making this smooth.
+CR-00083,North Wood Holdings,Sana Frost,CFO,2025-03-08,2025-03-08,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00084,North Wood Holdings,Sana Frost,CFO,2025-04-30,2025-04-30,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00085,North Wood Holdings,Sana Frost,CFO,2025-06-02,2025-06-02,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00086,North Shore Software,Gloria Lambert,CFO,2025-03-19,2025-03-19,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00087,North Shore Software,Gloria Lambert,CFO,2025-05-11,2025-05-11,The draft is helpful. Our finance team is still unsure about the fee.
+CR-00088,North Shore Software,Gloria Lambert,CFO,2025-06-13,2025-06-13,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00089,North Glen Clinics,Seth Bell,CFO,2025-03-30,2025-03-30,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00090,North Glen Clinics,Seth Bell,CFO,2026-09-30,2026-09-30,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00091,North Glen Clinics,Seth Bell,CFO,2026-11-02,2026-11-02,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00092,South Harbor Mills,Bianca Walsh,CFO,2025-05-02,2025-05-02,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00093,South Harbor Mills,Bianca Walsh,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00094,South Harbor Mills,Bianca Walsh,CFO,2026-11-02,2026-11-02,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00095,South Field Systems,Uma Moreno,CFO,2025-05-13,2025-05-13,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00096,South Field Systems,Uma Moreno,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00097,South Field Systems,Uma Moreno,CFO,2026-11-02,2026-11-02,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00098,South Peak Health,Rosa Banerjee,CFO,2025-05-24,2025-05-24,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00099,South Peak Health,Rosa Banerjee,CFO,2026-11-02,2026-11-02,Noted. The steering group meets on the first Tuesday of the month.
+CR-00100,South Line Bank,Carlos Rossi,CFO,2025-06-04,2025-06-04,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00101,South Line Bank,Carlos Rossi,CFO,2026-11-02,2026-11-02,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00102,South Road Logistics,Felix Holt,CFO,2025-06-15,2025-06-15,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00103,South Road Logistics,Felix Holt,CFO,2026-11-02,2026-11-02,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00104,South Bay Energy,Helen Ibarra,CFO,2025-06-26,2025-06-26,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00105,South Bay Energy,Helen Ibarra,CFO,2026-11-02,2026-11-02,We received the documents and will review them next week.
+CR-00106,South Park Foods,Dalia Mbeki,CFO,2025-07-07,2025-07-07,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00107,South Park Foods,Dalia Mbeki,CFO,2026-11-02,2026-11-02,We received the documents and will review them next week.
+CR-00108,South Wood Holdings,Edwin Haddad,CFO,2025-04-27,2025-04-27,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00109,South Wood Holdings,Edwin Haddad,CFO,2025-11-01,2025-11-01,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00110,South Wood Holdings,Edwin Haddad,CFO,2025-11-18,2025-11-18,Happy to go ahead. Thank you for making this smooth.
+CR-00111,South Shore Software,Xavier Xu,CFO,2025-05-18,2025-05-18,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00112,South Shore Software,Xavier Xu,CFO,2025-11-22,2025-11-22,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00113,South Shore Software,Xavier Xu,CFO,2025-12-09,2025-12-09,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00114,South Glen Clinics,Ruth Cho,CFO,2025-06-08,2025-06-08,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00115,South Glen Clinics,Ruth Cho,CFO,2025-12-13,2025-12-13,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00116,South Glen Clinics,Ruth Cho,CFO,2025-12-30,2025-12-30,Happy to go ahead. Thank you for making this smooth.
+CR-00117,Silver Harbor Mills,Farah Castillo,CFO,2024-12-22,2024-12-22,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00118,Silver Harbor Mills,Farah Castillo,CFO,2025-06-28,2025-06-28,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00119,Silver Harbor Mills,Farah Castillo,CFO,2025-07-15,2025-07-15,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00120,Silver Field Systems,Wendy Silva,CFO,2025-01-12,2025-01-12,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00121,Silver Field Systems,Wendy Silva,CFO,2025-04-03,2025-04-03,The draft is helpful. Our finance team is still unsure about the fee.
+CR-00122,Silver Field Systems,Wendy Silva,CFO,2025-05-06,2025-05-06,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00123,Silver Peak Health,Gavin Iyer,CFO,2025-02-02,2025-02-02,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00124,Silver Peak Health,Gavin Iyer,CFO,2025-04-24,2025-04-24,Thanks for the proposal. We have some concerns about the timeline.
+CR-00125,Silver Peak Health,Gavin Iyer,CFO,2025-05-27,2025-05-27,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00126,Silver Line Bank,Owen Quan,CFO,2025-02-23,2025-02-23,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00127,Silver Line Bank,Owen Quan,CFO,2025-03-20,2025-03-20,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00128,Silver Road Logistics,Yusuf Novak,CFO,2025-03-16,2025-03-16,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00129,Silver Road Logistics,Yusuf Novak,CFO,2025-04-10,2025-04-10,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00130,Silver Bay Energy,Nadia Duarte,CFO,2025-04-06,2025-04-06,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00131,Silver Bay Energy,Nadia Duarte,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00132,Silver Bay Energy,Nadia Duarte,CFO,2026-11-02,2026-11-02,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00133,Silver Park Foods,Ingrid Kim,CFO,2025-04-27,2025-04-27,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00134,Silver Park Foods,Ingrid Kim,CFO,2026-09-30,2026-09-30,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00135,Silver Park Foods,Ingrid Kim,CFO,2026-11-02,2026-11-02,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00136,Silver Gate Retail,Zoe Ito,CFO,2025-05-18,2025-05-18,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00137,Silver Gate Retail,Zoe Ito,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00138,Silver Gate Retail,Zoe Ito,CFO,2026-11-02,2026-11-02,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00139,Silver Hill Mining,Colin Yilmaz,CFO,2025-06-08,2025-06-08,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00140,Silver Hill Mining,Colin Yilmaz,CFO,2026-09-30,2026-09-30,We received the documents and will review them next week.
+CR-00141,Silver Hill Mining,Colin Yilmaz,CFO,2026-11-02,2026-11-02,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00142,Silver Wood Holdings,Jamal Ward,CFO,2024-12-22,2024-12-22,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00143,Silver Wood Holdings,Jamal Ward,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00144,Silver Wood Holdings,Jamal Ward,CFO,2026-11-02,2026-11-02,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00145,Silver Shore Software,Anton Dawson,CFO,2025-05-28,2025-05-28,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00146,Silver Shore Software,Anton Dawson,CFO,2025-10-05,2025-10-05,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00147,Silver Shore Software,Anton Dawson,CFO,2025-10-22,2025-10-22,Happy to go ahead. Thank you for making this smooth.
+CR-00148,Silver Glen Clinics,Irene Tanaka,CFO,2025-06-08,2025-06-08,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00149,Silver Glen Clinics,Irene Tanaka,CFO,2025-08-30,2025-08-30,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00150,Silver Glen Clinics,Irene Tanaka,CFO,2025-10-02,2025-10-02,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00151,Golden Harbor Mills,Keiko Joshi,CFO,2024-12-21,2024-12-21,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00152,Golden Harbor Mills,Keiko Joshi,CFO,2025-03-14,2025-03-14,The draft is helpful. Our finance team is still unsure about the fee.
+CR-00153,Golden Harbor Mills,Keiko Joshi,CFO,2025-04-16,2025-04-16,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00154,Golden Field Systems,Beatrice Berg,CFO,2025-01-01,2025-01-01,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00155,Golden Field Systems,Beatrice Berg,CFO,2026-11-02,2026-11-02,Noted. The steering group meets on the first Tuesday of the month.
+CR-00156,Golden Peak Health,Victor Osei,CFO,2025-01-12,2025-01-12,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00157,Golden Peak Health,Victor Osei,CFO,2026-11-02,2026-11-02,Noted. The steering group meets on the first Tuesday of the month.
+CR-00158,Golden Line Bank,Lucas Engel,CFO,2025-01-23,2025-01-23,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00159,Golden Line Bank,Lucas Engel,CFO,2025-01-24,2025-01-24,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00160,Golden Road Logistics,Caleb Santos,CFO,2025-02-03,2025-02-03,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00161,Golden Road Logistics,Caleb Santos,CFO,2025-02-04,2025-02-04,We received the documents and will review them next week.
+CR-00162,Golden Bay Energy,Grace Jensen,CFO,2025-02-14,2025-02-14,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00163,Golden Bay Energy,Grace Jensen,CFO,2025-02-15,2025-02-15,We received the documents and will review them next week.
+CR-00164,Golden Park Foods,Mei Zamora,CFO,2025-02-25,2025-02-25,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00165,Golden Park Foods,Mei Zamora,CFO,2025-02-26,2025-02-26,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00166,Golden Gate Retail,Diane Ng,CFO,2025-03-08,2025-03-08,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00167,Golden Gate Retail,Diane Ng,CFO,2025-03-09,2025-03-09,Noted. The steering group meets on the first Tuesday of the month.
+CR-00168,Golden Hill Mining,Hugh Eze,CFO,2025-04-20,2025-04-20,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00169,Golden Hill Mining,Hugh Eze,CFO,2025-06-17,2025-06-17,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00170,Golden Hill Mining,Hugh Eze,CFO,2025-07-04,2025-07-04,Happy to go ahead. Thank you for making this smooth.
+CR-00171,Golden Wood Holdings,Simon Ueda,CFO,2025-04-21,2025-04-21,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00172,Golden Wood Holdings,Simon Ueda,CFO,2025-05-17,2025-05-17,"To be direct, we were disappointed with the fee and are hesitant to continue."
+CR-00173,Golden Shore Software,Henrik Khan,CFO,2025-04-22,2025-04-22,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00174,Golden Shore Software,Henrik Khan,CFO,2025-05-18,2025-05-18,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00175,Golden Glen Clinics,Leah Meyer,CFO,2025-04-23,2025-04-23,Thanks for the clear summary. We were impressed with the approach and look forward to the next step.
+CR-00176,Golden Glen Clinics,Leah Meyer,CFO,2026-09-30,2026-09-30,Noted. The steering group meets on the first Tuesday of the month.
+CR-00177,Golden Glen Clinics,Leah Meyer,CFO,2026-11-02,2026-11-02,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00178,Blue Harbor Mills,Nora Petrov,CFO,2025-06-11,2025-06-11,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00179,Blue Harbor Mills,Nora Petrov,CFO,2025-09-19,2025-09-19,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00180,Blue Harbor Mills,Nora Petrov,CFO,2025-10-06,2025-10-06,Delighted to confirm we are ready to sign. The team is excited to get started.
+CR-00181,Blue Field Systems,Esther Fontaine,CFO,2025-06-22,2025-06-22,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00182,Blue Field Systems,Esther Fontaine,CFO,2025-09-30,2025-09-30,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00183,Blue Field Systems,Esther Fontaine,CFO,2025-10-17,2025-10-17,Happy to go ahead. Thank you for making this smooth.
+CR-00184,Blue Peak Health,Peter Doyle,CFO,2025-07-03,2025-07-03,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00185,Blue Peak Health,Peter Doyle,CFO,2025-08-25,2025-08-25,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00186,Blue Peak Health,Peter Doyle,CFO,2025-09-27,2025-09-27,We are frustrated by the delay on our side and unsure this can happen this year.
+CR-00187,Blue Line Bank,Rafael Kowalski,CFO,2025-07-14,2025-07-14,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00188,Blue Line Bank,Rafael Kowalski,CFO,2025-09-05,2025-09-05,Thanks for the proposal. We have some concerns about the timeline.
+CR-00189,Blue Line Bank,Rafael Kowalski,CFO,2025-10-08,2025-10-08,"To be direct, we were disappointed with the fee and are hesitant to continue."
+CR-00190,Blue Road Logistics,Kofi Archer,CFO,2025-01-26,2025-01-26,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00191,Blue Road Logistics,Kofi Archer,CFO,2026-11-02,2026-11-02,I have passed the proposal to the committee. I will come back to you after their meeting.
+CR-00192,Blue Bay Energy,Amara Patel,CFO,2025-02-06,2025-02-06,Thank you for the session today. The team found it very helpful and we are keen to move forward.
+CR-00193,Blue Bay Energy,Amara Patel,CFO,2026-11-02,2026-11-02,We received the documents and will review them next week.
+CR-00194,Red Line Bank,Felix Brooks,CFO,2025-05-27,2025-05-27,Good conversation this week. I am confident this is a good fit for what the audit committee needs.
+CR-00195,Red Line Bank,Felix Brooks,CFO,2025-07-19,2025-07-19,We appreciate the detail. Procurement is worried about the contract terms.
+CR-00196,Red Line Bank,Felix Brooks,CFO,2025-08-21,2025-08-21,I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.
+CR-00197,Red Road Logistics,Helen Greene,CFO,2025-06-07,2025-06-07,We appreciate the quick turnaround. The scope looks strong and the committee is pleased.
+CR-00198,Red Road Logistics,Helen Greene,CFO,2025-07-30,2025-07-30,Thanks for the proposal. We have some concerns about the timeline.
+CR-00199,Red Road Logistics,Helen Greene,CFO,2025-09-01,2025-09-01,"To be direct, we were disappointed with the fee and are hesitant to continue."

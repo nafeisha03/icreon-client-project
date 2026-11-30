@@ -1,315 +1,1023 @@
-crm_contact_id,crm_account_id,first_name,last_name,email,title,last_modified
-003C00001,001A00001,Mei,Moreau,mei.moreau@abccorp.com,Director of Model Risk,2024-09-01
-003C00002,001A00001,David,Adeyemi,david.adeyemi@abccorp.com,Head of Internal Audit,2024-09-01
-003C00003,001A00001,Diego,Vargas,diego.vargas@abccorp.com,Chief Operating Officer,2024-09-01
-003C00004,001A00002,Aisha,Iyer,aisha.iyer@meridianhealth.com,Director of Risk Analytics,2024-09-01
-003C00005,001A00002,Marcus,Ortega,marcus.ortega@meridianhealth.com,Chief Compliance Officer,2024-09-01
-003C00006,001A00003,Hugo,Ward,hugo.ward@meridianhealth.ca,"Senior Manager, Compliance",2024-09-01
-003C00007,001A00003,Arjun,Okonkwo,arjun.okonkwo@meridianhealth.ca,Chief Audit Executive,2024-09-01
-003C00008,001A00003,Elena,Mori,elena.mori@meridianhealth.ca,Chief Financial Officer,2024-09-01
-003C00009,001A00004,Rosa,Shapiro,rosa.shapiro@harborlineins.com,Director of Model Risk,2024-09-01
-003C00010,001A00004,Arjun,Nguyen,arjun.nguyen@harborlineins.com,Chief Compliance Officer,2024-09-01
-003C00011,001A00004,Naomi,Rossi,naomi.rossi@harborlineins.com,Chief Operating Officer,2024-09-01
-003C00012,001A00005,Hannah,Menon,hannah.menon@summitfg.com,"Senior Manager, Compliance",2024-09-01
-003C00013,001A00005,Tariq,Laurent,tariq.laurent@summitfg.com,Chief Audit Executive,2024-09-01
-003C00014,001A00006,Julia,Nguyen,julia.nguyen@summitfh.com,Director of Model Risk,2024-09-01
-003C00015,001A00006,Diego,Moreau,diego.moreau@summitfh.com,VP Risk Management,2024-09-01
-003C00016,001A00006,Fatima,Farouk,fatima.farouk@summitfh.com,Chief Financial Officer,2024-09-01
-003C00017,001A00007,Anna,Hughes,anna.hughes@newburylogistics.com,Head of Risk,2024-09-01
-003C00018,001A00007,Hannah,Rossi,hannah.rossi@newburylogistics.com,VP Risk Management,2024-09-01
-003C00019,001A00008,Megan,Mori,megan.mori@hollistertx.com,Head of Data Governance,2024-09-01
-003C00020,001A00008,Grace,Tanaka,grace.tanaka@hollistertx.com,VP Risk Management,2024-09-01
-003C00021,001A00008,Marcus,Ward,marcus.ward@hollistertx.com,Chief Operating Officer,2024-09-01
-003C00022,001A00009,Tom,Doyle,tom.doyle@quillonretail.com,Director of Risk Analytics,2024-09-01
-003C00023,001A00009,Graham,Sato,graham.sato@quillonretail.com,Chief Audit Executive,2024-09-01
-003C00024,001A00010,Anna,Vargas,anna.vargas@brackenridgefreight.com,Director of Risk Analytics,2024-09-01
-003C00025,001A00010,Caleb,Torres,caleb.torres@brackenridgefreight.com,Head of Internal Audit,2024-09-01
-003C00026,001A00011,Naomi,Haddad,naomi.haddad@brightwatermfg.com,Head of Risk,2024-09-01
-003C00027,001A00011,Elena,Malik,elena.malik@brightwatermfg.com,Chief Audit Executive,2024-09-01
-003C00028,001A00011,Tariq,Becker,tariq.becker@brightwatermfg.com,Chief Operating Officer,2024-09-01
-003C00029,001A00012,Ravi,Kapoor,ravi.kapoor@lakeshorepharma.com,Director of Model Risk,2024-09-01
-003C00030,001A00012,Owen,Ortega,owen.ortega@lakeshorepharma.com,Head of Internal Audit,2024-09-01
-003C00031,001A00013,Owen,Liu,owen.liu@fairhavenbank.com,Head of Data Governance,2024-09-01
-003C00032,001A00013,Tom,Iyer,tom.iyer@fairhavenbank.com,Head of Internal Audit,2024-09-01
-003C00033,001A00014,Tom,Harris,tom.harris@foxhallam.com,Director of Risk Analytics,2024-09-01
-003C00034,001A00014,Olivia,Torres,olivia.torres@foxhallam.com,Chief Audit Executive,2024-09-01
-003C00035,001A00014,Lucia,Weber,lucia.weber@foxhallam.com,Chief Financial Officer,2024-09-01
-003C00036,001A00015,Carlos,Malik,carlos.malik@moorlandinvest.com,Director of Model Risk,2024-09-01
-003C00037,001A00015,Ethan,Aziz,ethan.aziz@moorlandinvest.com,Head of Internal Audit,2024-09-01
-003C00038,001A00016,Sofia,Murphy,sofia.murphy@blackthornins.com,Director of Risk Analytics,2024-09-01
-003C00039,001A00016,Victor,Petrov,victor.petrov@blackthornins.com,Chief Audit Executive,2024-09-01
-003C00040,001A00017,Lucia,Bell,lucia.bell@bexleyretail.com,Director of Risk Analytics,2024-09-01
-003C00041,001A00017,Ben,Harris,ben.harris@bexleyretail.com,Head of Internal Audit,2024-09-01
-003C00042,001A00018,Ines,Brooks,ines.brooks@hollowaybank.com,Head of Data Governance,2024-09-01
-003C00043,001A00018,Laura,Ortega,laura.ortega@hollowaybank.com,Chief Compliance Officer,2024-09-01
-003C00044,001A00019,Owen,Cohen,owen.cohen@cobaltcapital.com,Head of Risk,2024-09-01
-003C00045,001A00019,Claire,Ramos,claire.ramos@cobaltcapital.com,Head of Internal Audit,2024-09-01
-003C00046,001A00020,Ibrahim,Schmidt,ibrahim.schmidt@halverstonsystems.com,Head of Data Governance,2024-09-01
-003C00047,001A00020,Tessa,Moreau,tessa.moreau@halverstonsystems.com,Head of Internal Audit,2024-09-01
-003C00048,001A00021,Andre,Liu,andre.liu@ellerystores.com,Head of Risk,2024-09-01
-003C00049,001A00021,Jorge,Iyer,jorge.iyer@ellerystores.com,VP Risk Management,2024-09-01
-003C00050,001A00022,Yuki,Okonkwo,yuki.okonkwo@delvaneind.com,Head of Data Governance,2024-09-01
-003C00051,001A00022,Naomi,Tanaka,naomi.tanaka@delvaneind.com,Chief Compliance Officer,2024-09-01
-003C00052,001A00023,Chloe,Shapiro,chloe.shapiro@caldwellenergy.com,Head of Risk,2024-09-01
-003C00053,001A00023,Nina,Menon,nina.menon@caldwellenergy.com,Chief Audit Executive,2024-09-01
-003C00054,001A00024,Daniel,Silva,daniel.silva@trevelyanlogistics.com,"Senior Manager, Compliance",2024-09-01
-003C00055,001A00024,Ravi,Ramos,ravi.ramos@trevelyanlogistics.com,Head of Internal Audit,2024-09-01
-003C00056,001A00025,Elena,Ward,elena.ward@stelmeremutual.com,"Senior Manager, Compliance",2024-09-01
-003C00057,001A00025,Rosa,Tanaka,rosa.tanaka@stelmeremutual.com,VP Risk Management,2024-09-01
-003C00058,001A00025,Ibrahim,Moreau,ibrahim.moreau@stelmeremutual.com,Chief Operating Officer,2024-09-01
-003C00059,001A00026,Kenji,Becker,kenji.becker@islingtonbancorp.com,Head of Data Governance,2024-09-01
-003C00060,001A00026,Kenji,Adeyemi,kenji.adeyemi@islingtonbancorp.com,VP Risk Management,2024-09-01
-003C00061,001A00027,Tariq,Smith,tariq.smith@elmsteadbank.com,Director of Risk Analytics,2024-09-01
-003C00062,001A00027,Arjun,Dubois,arjun.dubois@elmsteadbank.com,VP Risk Management,2024-09-01
-003C00063,001A00028,Rachel,Becker,rachel.becker@orlavaletx.com,Head of Risk,2024-09-01
-003C00064,001A00028,Laura,Walsh,laura.walsh@orlavaletx.com,VP Risk Management,2024-09-01
-003C00065,001A00029,Owen,Carter,owen.carter@darbysavings.com,Head of Data Governance,2024-09-01
-003C00066,001A00029,Chloe,Farouk,chloe.farouk@darbysavings.com,Chief Audit Executive,2024-09-01
-003C00067,001A00030,Mira,Farouk,mira.farouk@brantleybancorp.com,"Senior Manager, Compliance",2024-09-01
-003C00068,001A00030,Chloe,Moreau,chloe.moreau@brantleybancorp.com,Chief Audit Executive,2024-09-01
-003C00069,001A00031,Amara,Russo,amara.russo@northcliffins.com,Director of Risk Analytics,2024-09-01
-003C00070,001A00031,Rachel,Vargas,rachel.vargas@northcliffins.com,Chief Audit Executive,2024-09-01
-003C00071,001A00031,Tom,Dubois,tom.dubois@northcliffins.com,Chief Risk Officer,2024-09-01
-003C00072,001A00032,Chloe,Torres,chloe.torres@lanmoorlogistics.com,Director of Model Risk,2024-09-01
-003C00073,001A00032,Hannah,Ali,hannah.ali@lanmoorlogistics.com,Chief Compliance Officer,2024-09-01
-003C00074,001A00033,Nina,Rossi,nina.rossi@vandermeertransport.com,Director of Model Risk,2024-09-01
-003C00075,001A00033,Megan,Sato,megan.sato@vandermeertransport.com,VP Risk Management,2024-09-01
-003C00076,001A00034,Peter,Liu,peter.liu@uptonenergy.com,Head of Risk,2024-09-01
-003C00077,001A00034,Naomi,Weber,naomi.weber@uptonenergy.com,Chief Audit Executive,2024-09-01
-003C00078,001A00035,Elena,Russo,elena.russo@yorkfieldpharma.com,Head of Data Governance,2024-09-01
-003C00079,001A00035,Rosa,Russo,rosa.russo@yorkfieldpharma.com,VP Risk Management,2024-09-01
-003C00080,001A00035,Elena,Ferreira,elena.ferreira@yorkfieldpharma.com,Chief Risk Officer,2024-09-01
-003C00081,001A00036,Peter,Moreau,peter.moreau@pinehavenmutual.com,"Senior Manager, Compliance",2024-09-01
-003C00082,001A00036,Tariq,Rahman,tariq.rahman@pinehavenmutual.com,Head of Internal Audit,2024-09-01
-003C00083,001A00037,Julia,Keller,julia.keller@ridgelineenergy.com,Head of Risk,2024-09-01
-003C00084,001A00037,Aisha,Novak,aisha.novak@ridgelineenergy.com,Chief Audit Executive,2024-09-01
-003C00085,001A00038,Lucia,Clarke,lucia.clarke@larkspursoftware.com,"Senior Manager, Compliance",2024-09-01
-003C00086,001A00038,Wei,Murphy,wei.murphy@larkspursoftware.com,Chief Audit Executive,2024-09-01
-003C00087,001A00038,Luis,Sato,luis.sato@larkspursoftware.com,Chief Operating Officer,2024-09-01
-003C00088,001A00039,Olivia,Mori,olivia.mori@granitesystems.com,Head of Data Governance,2024-09-01
-003C00089,001A00039,Ines,Price,ines.price@granitesystems.com,Chief Audit Executive,2024-09-01
-003C00090,001A00040,Ben,Lindqvist,ben.lindqvist@wexfordsavings.com,Head of Risk,2024-09-01
-003C00091,001A00040,Ravi,Hughes,ravi.hughes@wexfordsavings.com,Chief Audit Executive,2024-09-01
-003C00092,001A00041,Lucia,Mensah,lucia.mensah@lyndonmfg.com,Head of Risk,2024-09-01
-003C00093,001A00041,Omar,Hughes,omar.hughes@lyndonmfg.com,Chief Compliance Officer,2024-09-01
-003C00094,001A00041,Laura,Mendes,laura.mendes@lyndonmfg.com,Chief Financial Officer,2024-09-01
-003C00095,001A00042,Claire,Fischer,claire.fischer@glenmoretx.com,Director of Risk Analytics,2024-09-01
-003C00096,001A00042,Omar,Brooks,omar.brooks@glenmoretx.com,Chief Compliance Officer,2024-09-01
-003C00097,001A00042,Ibrahim,Aziz,ibrahim.aziz@glenmoretx.com,Chief Financial Officer,2024-09-01
-003C00098,001A00043,Sofia,Ward,sofia.ward@hartwelltransport.com,Head of Data Governance,2024-09-01
-003C00099,001A00043,Caleb,Nguyen,caleb.nguyen@hartwelltransport.com,Chief Compliance Officer,2024-09-01
-003C00100,001A00044,Priya,Laurent,priya.laurent@northammfg.com,"Senior Manager, Compliance",2024-09-01
-003C00101,001A00044,Arjun,Rossi,arjun.rossi@northammfg.com,VP Risk Management,2024-09-01
-003C00102,001A00045,Caleb,Mori,caleb.mori@yewdaleinvest.com,"Senior Manager, Compliance",2024-09-01
-003C00103,001A00045,Grace,Becker,grace.becker@yewdaleinvest.com,Chief Audit Executive,2024-09-01
-003C00104,001A00045,Kwame,Ramos,kwame.ramos@yewdaleinvest.com,Chief Operating Officer,2024-09-01
-003C00105,001A00046,Rachel,Aziz,rachel.aziz@willowbrooklogistics.com,Director of Model Risk,2024-09-01
-003C00106,001A00046,Andre,Kapoor,andre.kapoor@willowbrooklogistics.com,Chief Compliance Officer,2024-09-01
-003C00107,001A00046,Kenji,Ali,kenji.ali@willowbrooklogistics.com,Chief Financial Officer,2024-09-01
-003C00108,001A00047,Megan,Price,megan.price@cedarridgeam.com,Head of Risk,2024-09-01
-003C00109,001A00047,Andre,Fischer,andre.fischer@cedarridgeam.com,Head of Internal Audit,2024-09-01
-003C00110,001A00048,Naomi,Liu,naomi.liu@crestviewcapital.com,Director of Risk Analytics,2024-09-01
-003C00111,001A00048,Priya,Moreau,priya.moreau@crestviewcapital.com,VP Risk Management,2024-09-01
-003C00112,001A00049,Elena,Nguyen,elena.nguyen@corrowinmedical.com,Director of Model Risk,2024-09-01
-003C00113,001A00049,David,Novak,david.novak@corrowinmedical.com,Head of Internal Audit,2024-09-01
-003C00114,001A00049,Priya,Mendes,priya.mendes@corrowinmedical.com,Chief Risk Officer,2024-09-01
-003C00115,001A00050,Julia,Tanaka,julia.tanaka@ashfordmedical.com,"Senior Manager, Compliance",2024-09-01
-003C00116,001A00050,Priya,Nguyen,priya.nguyen@ashfordmedical.com,Chief Compliance Officer,2024-09-01
-003C00117,001A00051,Ibrahim,Cohen,ibrahim.cohen@ogdenam.com,Head of Data Governance,2024-09-01
-003C00118,001A00051,Omar,Schmidt,omar.schmidt@ogdenam.com,VP Risk Management,2024-09-01
-003C00119,001A00052,Leah,Brooks,leah.brooks@prescottind.com,Head of Risk,2024-09-01
-003C00120,001A00052,Kwame,Price,kwame.price@prescottind.com,VP Risk Management,2024-09-01
-003C00121,001A00053,Olivia,Becker,olivia.becker@ulverbrookcapital.com,Director of Model Risk,2024-09-01
-003C00122,001A00053,Tariq,Ortega,tariq.ortega@ulverbrookcapital.com,Head of Internal Audit,2024-09-01
-003C00123,001A00054,Chloe,Bello,chloe.bello@stonebridgebank.com,Head of Data Governance,2024-09-01
-003C00124,001A00054,Arjun,Torres,arjun.torres@stonebridgebank.com,Head of Internal Audit,2024-09-01
-003C00125,001A00055,Hugo,Haddad,hugo.haddad@bluewatertransport.com,Head of Risk,2024-09-01
-003C00126,001A00055,Grace,Menon,grace.menon@bluewatertransport.com,Chief Audit Executive,2024-09-01
-003C00127,001A00056,Grace,Mori,grace.mori@waverlystores.com,"Senior Manager, Compliance",2024-09-01
-003C00128,001A00056,Daniel,Moreau,daniel.moreau@waverlystores.com,VP Risk Management,2024-09-01
-003C00129,001A00057,Paula,Sato,paula.sato@jarvisstores.com,Director of Model Risk,2024-09-01
-003C00130,001A00057,Ben,Keller,ben.keller@jarvisstores.com,VP Risk Management,2024-09-01
-003C00131,001A00058,Kenji,Lindqvist,kenji.lindqvist@westburysavings.com,Head of Data Governance,2024-09-01
-003C00132,001A00058,Sam,Ramos,sam.ramos@westburysavings.com,Chief Compliance Officer,2024-09-01
-003C00133,001A00058,Andre,Iyer,andre.iyer@westburysavings.com,Chief Risk Officer,2024-09-01
-003C00134,001A00059,Sam,Mensah,sam.mensah@ravenwoodsystems.com,Director of Model Risk,2024-09-01
-003C00135,001A00059,Zara,Mendes,zara.mendes@ravenwoodsystems.com,Chief Audit Executive,2024-09-01
-003C00136,001A00060,Tessa,Raman,tessa.raman@southmoorretail.com,"Senior Manager, Compliance",2024-09-01
-003C00137,001A00060,Rosa,Sato,rosa.sato@southmoorretail.com,Chief Audit Executive,2024-09-01
-003C00138,001A00061,Sofia,Grant,sofia.grant@lindellpharma.com,Director of Model Risk,2024-09-01
-003C00139,001A00061,Tom,Mori,tom.mori@lindellpharma.com,Chief Audit Executive,2024-09-01
-003C00140,001A00062,Zara,Clarke,zara.clarke@oakmontfreight.com,Head of Data Governance,2024-09-01
-003C00141,001A00062,Elena,Shapiro,elena.shapiro@oakmontfreight.com,Chief Audit Executive,2024-09-01
-003C00142,001A00063,Kenji,Jansen,kenji.jansen@goldcrestenergy.com,"Senior Manager, Compliance",2024-09-01
-003C00143,001A00063,Nathan,Carter,nathan.carter@goldcrestenergy.com,Chief Audit Executive,2024-09-01
-003C00144,001A00064,Amara,Farouk,amara.farouk@alderretail.com,Director of Risk Analytics,2024-09-01
-003C00145,001A00064,Nina,Mori,nina.mori@alderretail.com,Head of Internal Audit,2024-09-01
-003C00146,001A00065,Megan,Ortega,megan.ortega@kilbournehs.com,Director of Risk Analytics,2024-09-01
-003C00147,001A00065,Kwame,Schmidt,kwame.schmidt@kilbournehs.com,Head of Internal Audit,2024-09-01
-003C00148,001A00066,Elena,Carter,elena.carter@clearwaterutilities.com,Head of Risk,2024-09-01
-003C00149,001A00066,Grace,Costa,grace.costa@clearwaterutilities.com,Head of Internal Audit,2024-09-01
-003C00150,001A00067,Ethan,Iyer,ethan.iyer@greshambank.com,Director of Risk Analytics,2024-09-01
-003C00151,001A00067,Mira,Bello,mira.bello@greshambank.com,Chief Compliance Officer,2024-09-01
-003C00152,001A00068,Julia,Costa,julia.costa@yardleyinvest.com,Director of Model Risk,2024-09-01
-003C00153,001A00068,Rosa,Lindqvist,rosa.lindqvist@yardleyinvest.com,VP Risk Management,2024-09-01
-003C00154,001A00069,Mei,Adeyemi,mei.adeyemi@canyonbancorp.com,Head of Data Governance,2024-09-01
-003C00155,001A00069,Lena,Novak,lena.novak@canyonbancorp.com,Head of Internal Audit,2024-09-01
-003C00156,001A00069,Luis,Moreau,luis.moreau@canyonbancorp.com,Chief Financial Officer,2024-09-01
-003C00157,001A00070,Omar,Torres,omar.torres@underhilllogistics.com,Head of Data Governance,2024-09-01
-003C00158,001A00070,Claire,Cohen,claire.cohen@underhilllogistics.com,Chief Audit Executive,2024-09-01
-003C00159,001A00071,Fatima,Keller,fatima.keller@norcliffeinvest.com,Head of Risk,2024-09-01
-003C00160,001A00071,Rachel,Ward,rachel.ward@norcliffeinvest.com,Chief Audit Executive,2024-09-01
-003C00161,001A00072,Ben,Liu,ben.liu@tamarackfreight.com,Head of Risk,2024-09-01
-003C00162,001A00072,Luis,Rossi,luis.rossi@tamarackfreight.com,VP Risk Management,2024-09-01
-003C00163,001A00072,Fatima,Moreau,fatima.moreau@tamarackfreight.com,Chief Operating Officer,2024-09-01
-003C00164,001A00073,Rachel,Malik,rachel.malik@ivenbrookenergy.com,Head of Risk,2024-09-01
-003C00165,001A00073,Tessa,Lindqvist,tessa.lindqvist@ivenbrookenergy.com,Head of Internal Audit,2024-09-01
-003C00166,001A00074,Tom,Bell,tom.bell@ashgrovecomponents.co.uk,Head of Data Governance,2024-09-01
-003C00167,001A00074,Paula,Ortega,paula.ortega@ashgrovecomponents.co.uk,Chief Audit Executive,2024-09-01
-003C00168,001A00075,Omar,Fischer,omar.fischer@hawthornesystems.com,Head of Data Governance,2024-09-01
-003C00169,001A00075,Felix,Raman,felix.raman@hawthornesystems.com,Chief Audit Executive,2024-09-01
-003C00170,001A00075,Naomi,Zhang,naomi.zhang@hawthornesystems.com,Chief Risk Officer,2024-09-01
-003C00171,001A00076,Yuki,Ward,yuki.ward@dunmorestores.com,Director of Model Risk,2024-09-01
-003C00172,001A00076,Victor,Smith,victor.smith@dunmorestores.com,Chief Audit Executive,2024-09-01
-003C00173,001A00077,Marcus,Dubois,marcus.dubois@quarrybio.ca,Head of Risk,2024-09-01
-003C00174,001A00077,Rachel,Ferreira,rachel.ferreira@quarrybio.ca,Head of Internal Audit,2024-09-01
-003C00175,001A00078,Sam,Laurent,sam.laurent@jamesonam.com,Head of Risk,2024-09-01
-003C00176,001A00078,Kwame,Smith,kwame.smith@jamesonam.com,Chief Audit Executive,2024-09-01
-003C00177,001A00079,Kwame,Haddad,kwame.haddad@maplewoodenergy.com,Head of Data Governance,2024-09-01
-003C00178,001A00079,Victor,Ward,victor.ward@maplewoodenergy.com,VP Risk Management,2024-09-01
-003C00179,001A00080,Ethan,Vargas,ethan.vargas@quintonsoftware.com,Head of Data Governance,2024-09-01
-003C00180,001A00080,Sam,Doyle,sam.doyle@quintonsoftware.com,Head of Internal Audit,2024-09-01
-003C00181,001A00081,Peter,Hughes,peter.hughes@ardenind.com,Head of Data Governance,2024-09-01
-003C00182,001A00081,Aisha,Kapoor,aisha.kapoor@ardenind.com,VP Risk Management,2024-09-01
-003C00183,001A00082,Chloe,Kim,chloe.kim@ashbyfreight.com,Head of Risk,2024-09-01
-003C00184,001A00082,Ibrahim,Ali,ibrahim.ali@ashbyfreight.com,Head of Internal Audit,2024-09-01
-003C00185,001A00083,Daniel,Nguyen,daniel.nguyen@thistlemutual.com,"Senior Manager, Compliance",2024-09-01
-003C00186,001A00083,Hugo,Ramos,hugo.ramos@thistlemutual.com,Chief Audit Executive,2024-09-01
-003C00187,001A00083,Yuki,Vargas,yuki.vargas@thistlemutual.com,Chief Risk Officer,2024-09-01
-003C00188,001A00084,Zara,Costa,zara.costa@junipercomponents.com,Head of Data Governance,2024-09-01
-003C00189,001A00084,Simon,Russo,simon.russo@junipercomponents.com,VP Risk Management,2024-09-01
-003C00190,001A00085,Sofia,Dubois,sofia.dubois@rutledgebrands.com,Director of Risk Analytics,2024-09-01
-003C00191,001A00085,Sofia,Adeyemi,sofia.adeyemi@rutledgebrands.com,Chief Compliance Officer,2024-09-01
-003C00192,001A00086,Tariq,Mensah,tariq.mensah@fernhillfreight.com,Director of Risk Analytics,2024-09-01
-003C00193,001A00086,Aisha,Malik,aisha.malik@fernhillfreight.com,Chief Compliance Officer,2024-09-01
-003C00194,001A00087,Sam,Smith,sam.smith@parkviewenergy.com,Head of Data Governance,2024-09-01
-003C00195,001A00087,Nina,Dubois,nina.dubois@parkviewenergy.com,Head of Internal Audit,2024-09-01
-003C00196,001A00088,Lena,Mensah,lena.mensah@cliftonretail.com,Head of Risk,2024-09-01
-003C00197,001A00088,Rosa,Rossi,rosa.rossi@cliftonretail.com,Chief Audit Executive,2024-09-01
-003C00198,001A00089,Mei,Eze,mei.eze@barrowfieldbank.com,Head of Risk,2024-09-01
-003C00199,001A00089,Laura,Murphy,laura.murphy@barrowfieldbank.com,Head of Internal Audit,2024-09-01
-003C00200,001A00089,Yuki,Mendes,yuki.mendes@barrowfieldbank.com,Chief Financial Officer,2024-09-01
-003C00201,001A00090,Priya,Bell,priya.bell@eastwickstores.com,Head of Data Governance,2024-09-01
-003C00202,001A00090,Nathan,Okonkwo,nathan.okonkwo@eastwickstores.com,Head of Internal Audit,2024-09-01
-003C00203,001A00091,Hugo,Rahman,hugo.rahman@oakhurststores.com,Head of Risk,2024-09-01
-003C00204,001A00091,Graham,Smith,graham.smith@oakhurststores.com,Chief Audit Executive,2024-09-01
-003C00205,001A00092,Julia,Smith,julia.smith@kestrelutilities.com,Director of Risk Analytics,2024-09-01
-003C00206,001A00092,Marcus,Shapiro,marcus.shapiro@kestrelutilities.com,Head of Internal Audit,2024-09-01
-003C00207,001A00093,Kenji,Kapoor,kenji.kapoor@bellhavenenergy.com,Director of Risk Analytics,2024-09-01
-003C00208,001A00093,Laura,Mori,laura.mori@bellhavenenergy.com,Head of Internal Audit,2024-09-01
-003C00209,001A00093,Peter,Zhang,peter.zhang@bellhavenenergy.com,Chief Operating Officer,2024-09-01
-003C00210,001A00094,Tom,Becker,tom.becker@merrowmfg.com,Director of Risk Analytics,2024-09-01
-003C00211,001A00094,Nathan,Harris,nathan.harris@merrowmfg.com,VP Risk Management,2024-09-01
-003C00212,001A00095,Claire,Rahman,claire.rahman@redstonetransport.com,Director of Model Risk,2024-09-01
-003C00213,001A00095,Caleb,Clarke,caleb.clarke@redstonetransport.com,Head of Internal Audit,2024-09-01
-003C00214,001A00096,Kwame,Mori,kwame.mori@northgatestores.com,Director of Risk Analytics,2024-09-01
-003C00215,001A00096,Grace,Aziz,grace.aziz@northgatestores.com,Chief Compliance Officer,2024-09-01
-003C00216,001A00096,Simon,Weber,simon.weber@northgatestores.com,Chief Operating Officer,2024-09-01
-003C00217,001A00097,Omar,Ramos,omar.ramos@whitmorepower.com,Director of Risk Analytics,2024-09-01
-003C00218,001A00097,Laura,Adeyemi,laura.adeyemi@whitmorepower.com,Head of Internal Audit,2024-09-01
-003C00219,001A00098,Nathan,Laurent,nathan.laurent@orchardins.com,Head of Data Governance,2024-09-01
-003C00220,001A00098,David,Cohen,david.cohen@orchardins.com,Head of Internal Audit,2024-09-01
-003C00221,001A00099,Leah,Iyer,leah.iyer@riverbendcapital.com,Head of Data Governance,2024-09-01
-003C00222,001A00099,Zara,Haddad,zara.haddad@riverbendcapital.com,Head of Internal Audit,2024-09-01
-003C00223,001A00100,Nina,Bello,nina.bello@aldenmoorinvest.com,Head of Data Governance,2024-09-01
-003C00224,001A00100,Lena,Adeyemi,lena.adeyemi@aldenmoorinvest.com,Head of Internal Audit,2024-09-01
-003C00225,001A00101,Daniel,Carter,daniel.carter@gilfordutilities.com,"Senior Manager, Compliance",2024-09-01
-003C00226,001A00101,Chloe,Murphy,chloe.murphy@gilfordutilities.com,Chief Compliance Officer,2024-09-01
-003C00227,001A00101,Diego,Eze,diego.eze@gilfordutilities.com,Chief Financial Officer,2024-09-01
-003C00228,001A00102,Kenji,Fischer,kenji.fischer@alcottins.com,Director of Model Risk,2024-09-01
-003C00229,001A00102,Leah,Malik,leah.malik@alcottins.com,Head of Internal Audit,2024-09-01
-003C00230,001A00103,Megan,Ferreira,megan.ferreira@rosewoodpower.com,Head of Risk,2024-09-01
-003C00231,001A00103,Laura,Liu,laura.liu@rosewoodpower.com,VP Risk Management,2024-09-01
-003C00232,001A00104,Elena,Liu,elena.liu@driftwoodsystems.com,"Senior Manager, Compliance",2024-09-01
-003C00233,001A00104,Felix,Shapiro,felix.shapiro@driftwoodsystems.com,Head of Internal Audit,2024-09-01
-003C00234,001A00105,Elena,Clarke,elena.clarke@fenwickmedical.com,Director of Risk Analytics,2024-09-01
-003C00235,001A00105,Zara,Nguyen,zara.nguyen@fenwickmedical.com,Chief Audit Executive,2024-09-01
-003C00236,001A00106,Hannah,Bell,hannah.bell@briarwoodhealth.com,Director of Risk Analytics,2024-09-01
-003C00237,001A00106,Mei,Liu,mei.liu@briarwoodhealth.com,Chief Compliance Officer,2024-09-01
-003C00238,001A00107,Wei,Zhang,wei.zhang@inwoodam.com,Head of Risk,2024-09-01
-003C00239,001A00107,Arjun,Ward,arjun.ward@inwoodam.com,Head of Internal Audit,2024-09-01
-003C00240,001A00108,Felix,Zhang,felix.zhang@thornburybank.com,"Senior Manager, Compliance",2024-09-01
-003C00241,001A00108,Victor,Price,victor.price@thornburybank.com,Head of Internal Audit,2024-09-01
-003C00242,001A00109,Naomi,Fischer,naomi.fischer@lindensavings.com,Director of Risk Analytics,2024-09-01
-003C00243,001A00109,Felix,Hughes,felix.hughes@lindensavings.com,VP Risk Management,2024-09-01
-003C00244,001A00110,Sam,Aziz,sam.aziz@oldfieldinvest.com,Head of Risk,2024-09-01
-003C00245,001A00110,David,Lam,david.lam@oldfieldinvest.com,Chief Audit Executive,2024-09-01
-003C00246,001A00111,Zara,Dubois,zara.dubois@jorvalemutual.com,Head of Data Governance,2024-09-01
-003C00247,001A00111,Megan,Mendes,megan.mendes@jorvalemutual.com,VP Risk Management,2024-09-01
-003C00248,001A00112,Nina,Russo,nina.russo@copperfieldfreight.com,Head of Risk,2024-09-01
-003C00249,001A00112,Leah,Bell,leah.bell@copperfieldfreight.com,Chief Audit Executive,2024-09-01
-003C00250,001A00113,Ines,Ortega,ines.ortega@marlowind.com,Head of Risk,2024-09-01
-003C00251,001A00113,Paula,Torres,paula.torres@marlowind.com,Chief Compliance Officer,2024-09-01
-003C00252,001A00114,Amara,Clarke,amara.clarke@penrosebrands.com,Director of Risk Analytics,2024-09-01
-003C00253,001A00114,Andre,Walsh,andre.walsh@penrosebrands.com,Chief Audit Executive,2024-09-01
-003C00254,001A00114,Lucia,Petrov,lucia.petrov@penrosebrands.com,Chief Financial Officer,2024-09-01
-003C00255,001A00115,Mei,Raman,mei.raman@eastonassurance.com,Head of Risk,2024-09-01
-003C00256,001A00115,Jane,Mensah,jane.mensah@eastonassurance.com,VP Risk Management,2024-09-01
-003C00257,001A00116,Felix,Carter,felix.carter@ambergatesystems.com,Head of Data Governance,2024-09-01
-003C00258,001A00116,Diego,Farouk,diego.farouk@ambergatesystems.com,Chief Compliance Officer,2024-09-01
-003C00259,001A00117,Victor,Torres,victor.torres@millbrookanalytics.com,Head of Data Governance,2024-09-01
-003C00260,001A00117,Elena,Haddad,elena.haddad@millbrookanalytics.com,VP Risk Management,2024-09-01
-003C00261,001A00118,Lena,Jansen,lena.jansen@norwoodbancorp.com,Director of Model Risk,2024-09-01
-003C00262,001A00118,Jorge,Mendes,jorge.mendes@norwoodbancorp.com,Head of Internal Audit,2024-09-01
-003C00263,001A00119,Yuki,Ortega,yuki.ortega@ivywoodstores.com,"Senior Manager, Compliance",2024-09-01
-003C00264,001A00119,Ravi,Schmidt,ravi.schmidt@ivywoodstores.com,Head of Internal Audit,2024-09-01
-003C00265,001A00120,Marcus,Russo,marcus.russo@eastbrookcapital.com,"Senior Manager, Compliance",2024-09-01
-003C00266,001A00120,Hannah,Kim,hannah.kim@eastbrookcapital.com,Chief Audit Executive,2024-09-01
-003C00267,001A00018,Caleb,Ali,caleb.ali@hollowaybank.com,Chief Financial Officer,2025-02-02
-003C00268,001A00107,Felix,Schmidt,felix.schmidt@inwoodam.com,Deputy General Counsel,2025-04-01
-003C00269,001A00026,Lucia,Jansen,lucia.jansen@islingtonbancorp.com,Chief Operating Officer,2025-05-21
-003C00270,001A00028,Hannah,Novak,hannah.novak@orlavaletx.com,Chief Financial Officer,2025-05-24
-003C00271,001A00111,Luis,Petrov,luis.petrov@jorvalemutual.com,Chief Financial Officer,2025-06-25
-003C00272,001A00102,Megan,Kapoor,megan.kapoor@alcottins.com,Director of Procurement,2025-08-17
-003C00273,001A00061,Diego,Mensah,diego.mensah@lindellpharma.com,Chief Operating Officer,2025-08-19
-003C00274,001A00112,Jorge,Rossi,jorge.rossi@copperfieldfreight.com,Chief Operating Officer,2025-08-26
-003C00275,001A00028,Elena,Adeyemi,elena.adeyemi@orlavaletx.com,Deputy General Counsel,2025-09-02
-003C00276,001A00050,Arjun,Smith,arjun.smith@ashfordmedical.com,General Counsel,2025-09-03
-003C00277,001A00102,Grace,Adeyemi,grace.adeyemi@alcottins.com,Chief Risk Officer,2025-09-20
-003C00278,001A00048,Ibrahim,Okonkwo,ibrahim.okonkwo@crestviewcapital.com,General Counsel,2025-10-07
-003C00279,001A00050,Graham,Carter,graham.carter@ashfordmedical.com,Chief Financial Officer,2025-10-14
-003C00280,001A00111,David,Nguyen,david.nguyen@jorvalemutual.com,Deputy General Counsel,2025-10-18
-003C00281,001A00111,Sofia,Kim,sofia.kim@jorvalemutual.com,Vendor Management Lead,2025-10-25
-003C00282,001A00046,Daniel,Rossi,daniel.rossi@willowbrooklogistics.com,Deputy General Counsel,2025-11-02
-003C00283,001A00095,Nina,Shapiro,nina.shapiro@redstonetransport.com,Chief Operating Officer,2025-11-02
-003C00284,001A00033,Nathan,Iyer,nathan.iyer@vandermeertransport.com,Chief Risk Officer,2025-11-23
-003C00285,001A00012,Zara,Jansen,zara.jansen@lakeshorepharma.com,Chief Operating Officer,2025-11-27
-003C00286,001A00090,Mei,Walsh,mei.walsh@eastwickstores.com,Chief Operating Officer,2025-12-23
-003C00287,001A00010,Fatima,Bello,fatima.bello@brackenridgefreight.com,Deputy General Counsel,2025-12-31
-003C00288,001A00082,Kwame,Novak,kwame.novak@ashbyfreight.com,Chief Financial Officer,2026-01-04
-003C00289,001A00088,Victor,Lam,victor.lam@cliftonretail.com,General Counsel,2026-02-01
-003C00290,001A00005,Aisha,Ortega,aisha.ortega@summitfg.com,General Counsel,2026-02-02
-003C00291,001A00040,Megan,Petrov,megan.petrov@wexfordsavings.com,General Counsel,2026-02-03
-003C00292,001A00012,Andre,Lindqvist,andre.lindqvist@lakeshorepharma.com,Deputy General Counsel,2026-02-08
-003C00293,001A00005,Andre,Tanaka,andre.tanaka@summitfg.com,Chief Operating Officer,2026-02-16
-003C00294,001A00088,Victor,Menon,victor.menon@cliftonretail.com,Chief Operating Officer,2026-02-26
-003C00295,001A00040,Leah,Costa,leah.costa@wexfordsavings.com,Chief Operating Officer,2026-03-05
-003C00296,001A00090,Daniel,Vargas,daniel.vargas@eastwickstores.com,Deputy General Counsel,2026-03-15
-003C00297,001A00023,Tom,Tanaka,tom.tanaka@caldwellenergy.com,General Counsel,2026-03-20
-003C00298,001A00023,Anna,Petrov,anna.petrov@caldwellenergy.com,Chief Operating Officer,2026-04-08
-003C00299,001A00057,Simon,Shapiro,simon.shapiro@jarvisstores.com,Chief Operating Officer,2026-04-08
-003C00300,001A00095,Amara,Lindqvist,amara.lindqvist@redstonetransport.com,General Counsel,2026-04-19
-003C00301,001A00033,Paula,Eze,paula.eze@vandermeertransport.com,General Counsel,2026-05-25
-003C00302,001A00034,Ben,Russo,ben.russo@uptonenergy.com,Procurement Manager,2026-06-05
-003C00303,001A00062,Olivia,Cohen,olivia.cohen@oakmontfreight.com,Deputy General Counsel,2026-06-15
-003C00304,001A00062,Amara,Haddad,amara.haddad@oakmontfreight.com,Chief Operating Officer,2026-06-24
-003C00305,001A00058,Rosa,Torres,rosa.torres@westburysavings.com,Vendor Management Lead,2026-07-07
-003C00306,001A00034,Arjun,Adeyemi,arjun.adeyemi@uptonenergy.com,Chief Financial Officer,2026-07-23
-003C00307,001A00058,Diego,Dubois,diego.dubois@westburysavings.com,Deputy General Counsel,2026-07-27
-003C00308,001A00034,Hugo,Smith,hugo.smith@uptonenergy.com,General Counsel,2026-08-11
-003C00309,001A00065,David,Shapiro,david.shapiro@kilbournehs.com,Chief Financial Officer,2026-09-04
-003C00310,001A00072,Elena,Petrov,elena.petrov@tamarackfreight.com,General Counsel,2026-09-12
-003C00311,001A00116,Ines,Fischer,ines.fischer@ambergatesystems.com,Chief Operating Officer,2026-09-12
-003C00312,001A00119,Anna,Torres,anna.torres@ivywoodstores.com,Chief Operating Officer,2026-09-12
-003C00313,001A00001,Owen,Russo,owen.russo@abccorp.com,General Counsel,2026-09-13
-003C00314,001A00080,Paula,Russo,paula.russo@quintonsoftware.com,Vendor Management Lead,2026-09-17
+contact_id,company_name,person_name,role,email,stale,left_date,influential,marketing_visible
+P-01215,ABC Corp,Jordan Hale,General Counsel,jordan.hale@abccorp.example,0,,1,0
+P-01216,ABC Corp,Elena Voss,CFO,elena.voss@abccorp.example,0,,1,1
+P-01218,ABC Corp,Farah Eze,Controller,farah.eze@abccorp.example,0,,0,1
+P-01220,ABC Corp,Owen Fischer,VP Finance,owen.fischer@abccorp.example,0,,0,1
+P-01222,ABC Corp,Ingrid Greene,Chief Accounting Officer,ingrid.greene@abccorp.example,0,,0,1
+P-01224,ABC Corp,Jamal Haddad,CEO,jamal.haddad@abccorp.example,0,,0,1
+P-01226,ABC Corp,Keiko Ito,"Chair, Audit Committee",keiko.ito@abccorp.example,0,,1,1
+P-01228,ABC Corp,Lucas Jensen,Treasurer,lucas.jensen@abccorp.example,0,,0,1
+P-01230,ABC Corp,Mei Kowalski,VP Procurement,mei.kowalski@abccorp.example,0,,0,1
+P-01232,ABC Corp,Simon Lambert,Director of Internal Audit,simon.lambert@abccorp.example,0,,0,1
+P-01234,ABC Corp,Nora Mbeki,Finance Manager,nora.mbeki@abccorp.example,0,,0,1
+P-01236,ABC Corp,Rafael Novak,Chief Information Officer,rafael.novak@abccorp.example,0,,0,1
+P-01238,ABC Corp,Sana Osei,Head of Compliance,sana.osei@abccorp.example,0,,0,1
+P-01240,ABC Corp,Tariq Petrov,Outside counsel,tariq.petrov@abccorp.example,0,,1,1
+P-01242,ABC Corp,Uma Qureshi,Technology partner,uma.qureshi@abccorp.example,0,,1,1
+P-01243,ABC Corp,Felix Rossi,Independent consultant,felix.rossi@abccorp.example,0,,1,1
+P-01244,Ivenbrook Energy,Marcus Ellery,CFO,marcus.ellery@ivenbrookenergy.example,0,,1,1
+P-01246,Ivenbrook Energy,Xavier Tanaka,General Counsel,xavier.tanaka@ivenbrookenergy.example,0,,1,1
+P-01248,Ivenbrook Energy,Wendy Ueda,Controller,wendy.ueda@ivenbrookenergy.example,0,,0,1
+P-01250,Ivenbrook Energy,Yusuf Vargas,VP Finance,yusuf.vargas@ivenbrookenergy.example,0,,0,1
+P-01252,Ivenbrook Energy,Zoe Walsh,Chief Accounting Officer,zoe.walsh@ivenbrookenergy.example,0,,0,1
+P-01254,Ivenbrook Energy,Anton Xu,CEO,anton.xu@ivenbrookenergy.example,0,,0,1
+P-01256,Ivenbrook Energy,Beatrice Yilmaz,"Chair, Audit Committee",beatrice.yilmaz@ivenbrookenergy.example,0,,1,1
+P-01258,Ivenbrook Energy,Caleb Zamora,Treasurer,caleb.zamora@ivenbrookenergy.example,0,,0,1
+P-01260,Ivenbrook Energy,Diane Archer,VP Procurement,diane.archer@ivenbrookenergy.example,0,,0,1
+P-01262,Ivenbrook Energy,Henrik Bell,Director of Internal Audit,henrik.bell@ivenbrookenergy.example,0,,0,1
+P-01264,Ivenbrook Energy,Esther Clarke,Finance Manager,esther.clarke@ivenbrookenergy.example,0,,0,1
+P-01266,Ivenbrook Energy,Kofi Duarte,Chief Information Officer,kofi.duarte@ivenbrookenergy.example,0,,0,1
+P-01268,Ivenbrook Energy,Gloria Engel,Head of Compliance,gloria.engel@ivenbrookenergy.example,0,,0,1
+P-01270,Ivenbrook Energy,Quentin Fontaine,Outside counsel,quentin.fontaine@ivenbrookenergy.example,0,,1,1
+P-01272,Ivenbrook Energy,Rosa Gupta,Technology partner,rosa.gupta@ivenbrookenergy.example,0,,1,1
+P-01273,Ivenbrook Energy,Helen Holt,Independent consultant,helen.holt@ivenbrookenergy.example,0,,1,1
+P-01274,Alcott Insurance,Omar Iyer,CFO,omar.iyer@alcottinsurance.example,0,,1,1
+P-01276,Alcott Insurance,Ruth Joshi,General Counsel,ruth.joshi@alcottinsurance.example,0,,1,1
+P-01278,Alcott Insurance,Gavin Khan,Controller,gavin.khan@alcottinsurance.example,0,,0,1
+P-01280,Alcott Insurance,Nadia Lund,VP Finance,nadia.lund@alcottinsurance.example,0,,0,1
+P-01282,Alcott Insurance,Colin Moreno,Chief Accounting Officer,colin.moreno@alcottinsurance.example,0,,0,1
+P-01284,Alcott Insurance,Irene Cho,CEO,irene.cho@alcottinsurance.example,0,,0,1
+P-01286,Alcott Insurance,Victor Ward,"Chair, Audit Committee",victor.ward@alcottinsurance.example,0,,1,1
+P-01288,Alcott Insurance,Grace Ng,Treasurer,grace.ng@alcottinsurance.example,0,,0,1
+P-01290,Alcott Insurance,Hugh Patel,VP Procurement,hugh.patel@alcottinsurance.example,0,,0,1
+P-01292,Alcott Insurance,Leah Brooks,Director of Internal Audit,leah.brooks@alcottinsurance.example,0,,0,1
+P-01294,Alcott Insurance,Peter Adler,Finance Manager,peter.adler@alcottinsurance.example,0,,0,1
+P-01296,Alcott Insurance,Amara Kim,Chief Information Officer,amara.kim@alcottinsurance.example,0,,0,1
+P-01298,Alcott Insurance,Seth Santos,Head of Compliance,seth.santos@alcottinsurance.example,0,,0,1
+P-01300,Alcott Insurance,Bianca Doyle,Outside counsel,bianca.doyle@alcottinsurance.example,0,,1,1
+P-01302,Alcott Insurance,Carlos Frost,Technology partner,carlos.frost@alcottinsurance.example,0,,1,1
+P-01303,Alcott Insurance,Dalia Ibarra,Independent consultant,dalia.ibarra@alcottinsurance.example,0,,1,1
+P-01304,Pellam Industries,Edwin Quan,CFO,edwin.quan@pellamindustries.example,0,,1,1
+P-01306,Pellam Industries,Farah Berg,General Counsel,farah.berg@pellamindustries.example,0,,1,1
+P-01308,Pellam Industries,Owen Meyer,Controller,owen.meyer@pellamindustries.example,0,,0,1
+P-01310,Pellam Industries,Ingrid Abbott,VP Finance,ingrid.abbott@pellamindustries.example,0,,0,1
+P-01312,Pellam Industries,Jamal Banerjee,Chief Accounting Officer,jamal.banerjee@pellamindustries.example,0,,0,1
+P-01314,Pellam Industries,Keiko Castillo,CEO,keiko.castillo@pellamindustries.example,0,,0,1
+P-01316,Pellam Industries,Lucas Dawson,"Chair, Audit Committee",lucas.dawson@pellamindustries.example,0,,1,1
+P-01318,Pellam Industries,Mei Eze,Treasurer,mei.eze@pellamindustries.example,0,,0,1
+P-01323,Hart & Voss Logistics,Xavier Novak,CFO,xavier.novak@hartvosslogistics.example,0,,1,1
+P-01325,Hart & Voss Logistics,Wendy Osei,General Counsel,wendy.osei@hartvosslogistics.example,0,,1,1
+P-01327,Hart & Voss Logistics,Yusuf Petrov,Controller,yusuf.petrov@hartvosslogistics.example,0,,0,1
+P-01329,Hart & Voss Logistics,Zoe Qureshi,VP Finance,zoe.qureshi@hartvosslogistics.example,0,,0,1
+P-01331,Hart & Voss Logistics,Anton Rossi,Chief Accounting Officer,anton.rossi@hartvosslogistics.example,0,,0,1
+P-01333,Hart & Voss Logistics,Beatrice Silva,CEO,beatrice.silva@hartvosslogistics.example,0,,0,1
+P-01335,Hart & Voss Logistics,Caleb Tanaka,"Chair, Audit Committee",caleb.tanaka@hartvosslogistics.example,0,,1,1
+P-01337,Hart & Voss Logistics,Diane Ueda,Treasurer,diane.ueda@hartvosslogistics.example,0,,0,1
+P-01339,Sable Harbor Bank,Ruth Duarte,CFO,ruth.duarte@sableharborbank.example,0,,1,1
+P-01341,Sable Harbor Bank,Gavin Engel,General Counsel,gavin.engel@sableharborbank.example,0,,1,1
+P-01343,Sable Harbor Bank,Nadia Fontaine,Controller,nadia.fontaine@sableharborbank.example,0,,0,1
+P-01345,Sable Harbor Bank,Colin Gupta,VP Finance,colin.gupta@sableharborbank.example,0,,0,1
+P-01347,Sable Harbor Bank,Irene Holt,Chief Accounting Officer,irene.holt@sableharborbank.example,0,,0,1
+P-01349,Sable Harbor Bank,Victor Iyer,CEO,victor.iyer@sableharborbank.example,0,,0,1
+P-01351,Sable Harbor Bank,Grace Joshi,"Chair, Audit Committee",grace.joshi@sableharborbank.example,0,,1,1
+P-01353,Sable Harbor Bank,Hugh Khan,Treasurer,hugh.khan@sableharborbank.example,0,,0,1
+P-01355,Sable Harbor Bank,Leah Lund,VP Procurement,leah.lund@sableharborbank.example,0,,0,1
+P-01357,Sable Harbor Bank,Peter Moreno,Director of Internal Audit,peter.moreno@sableharborbank.example,0,,0,1
+P-01359,Sable Harbor Bank,Amara Cho,Finance Manager,amara.cho@sableharborbank.example,0,,0,1
+P-01361,Sable Harbor Bank,Seth Ward,Chief Information Officer,seth.ward@sableharborbank.example,0,,0,1
+P-01363,Sable Harbor Bank,Bianca Ng,Head of Compliance,bianca.ng@sableharborbank.example,0,,0,1
+P-01365,Sable Harbor Bank,Carlos Patel,Outside counsel,carlos.patel@sableharborbank.example,0,,1,1
+P-01367,Sable Harbor Bank,Dalia Brooks,Technology partner,dalia.brooks@sableharborbank.example,0,,1,1
+P-01368,Sable Harbor Bank,Edwin Adler,Independent consultant,edwin.adler@sableharborbank.example,0,,1,1
+P-01369,Quarry Health System,Farah Kim,CFO,farah.kim@quarryhealthsystem.example,0,,1,1
+P-01371,Quarry Health System,Owen Santos,General Counsel,owen.santos@quarryhealthsystem.example,0,,1,1
+P-01373,Quarry Health System,Ingrid Doyle,Controller,ingrid.doyle@quarryhealthsystem.example,0,,0,1
+P-01375,Quarry Health System,Jamal Frost,VP Finance,jamal.frost@quarryhealthsystem.example,0,,0,1
+P-01377,Quarry Health System,Keiko Ibarra,Chief Accounting Officer,keiko.ibarra@quarryhealthsystem.example,0,,0,1
+P-01379,Quarry Health System,Lucas Quan,CEO,lucas.quan@quarryhealthsystem.example,0,,0,1
+P-01381,Quarry Health System,Mei Berg,"Chair, Audit Committee",mei.berg@quarryhealthsystem.example,0,,1,1
+P-01383,Quarry Health System,Simon Meyer,Treasurer,simon.meyer@quarryhealthsystem.example,0,,0,1
+P-01385,Quarry Health System,Nora Abbott,VP Procurement,nora.abbott@quarryhealthsystem.example,0,,0,1
+P-01387,Quarry Health System,Rafael Banerjee,Director of Internal Audit,rafael.banerjee@quarryhealthsystem.example,0,,0,1
+P-01389,Quarry Health System,Sana Castillo,Finance Manager,sana.castillo@quarryhealthsystem.example,0,,0,1
+P-01391,Quarry Health System,Tariq Dawson,Chief Information Officer,tariq.dawson@quarryhealthsystem.example,0,,0,1
+P-01393,Quarry Health System,Uma Eze,Head of Compliance,uma.eze@quarryhealthsystem.example,0,,0,1
+P-01395,Quarry Health System,Felix Fischer,Outside counsel,felix.fischer@quarryhealthsystem.example,0,,1,1
+P-01397,Quarry Health System,Vera Greene,Technology partner,vera.greene@quarryhealthsystem.example,0,,1,1
+P-01398,Quarry Health System,Xavier Haddad,Independent consultant,xavier.haddad@quarryhealthsystem.example,0,,1,1
+P-01399,Redcedar Municipal,Wendy Ito,CFO,wendy.ito@redcedarmunicipal.example,0,,1,1
+P-01401,Redcedar Municipal,Yusuf Jensen,General Counsel,yusuf.jensen@redcedarmunicipal.example,0,,1,1
+P-01403,Redcedar Municipal,Zoe Kowalski,Controller,zoe.kowalski@redcedarmunicipal.example,0,,0,1
+P-01405,Redcedar Municipal,Anton Lambert,VP Finance,anton.lambert@redcedarmunicipal.example,0,,0,1
+P-01407,Redcedar Municipal,Beatrice Mbeki,Chief Accounting Officer,beatrice.mbeki@redcedarmunicipal.example,0,,0,1
+P-01409,Redcedar Municipal,Caleb Novak,CEO,caleb.novak@redcedarmunicipal.example,0,,0,1
+P-01411,Redcedar Municipal,Diane Osei,"Chair, Audit Committee",diane.osei@redcedarmunicipal.example,0,,1,1
+P-01413,Redcedar Municipal,Henrik Petrov,Treasurer,henrik.petrov@redcedarmunicipal.example,0,,0,1
+P-01415,Redcedar Municipal,Esther Qureshi,VP Procurement,esther.qureshi@redcedarmunicipal.example,0,,0,1
+P-01417,Redcedar Municipal,Kofi Rossi,Director of Internal Audit,kofi.rossi@redcedarmunicipal.example,0,,0,1
+P-01419,Redcedar Municipal,Gloria Silva,Finance Manager,gloria.silva@redcedarmunicipal.example,0,,0,1
+P-01421,Redcedar Municipal,Quentin Tanaka,Chief Information Officer,quentin.tanaka@redcedarmunicipal.example,0,,0,1
+P-01423,Redcedar Municipal,Rosa Ueda,Head of Compliance,rosa.ueda@redcedarmunicipal.example,0,,0,1
+P-01425,Redcedar Municipal,Helen Vargas,Outside counsel,helen.vargas@redcedarmunicipal.example,0,,1,1
+P-01427,Redcedar Municipal,Omar Walsh,Technology partner,omar.walsh@redcedarmunicipal.example,0,,1,1
+P-01428,Redcedar Municipal,Ruth Xu,Independent consultant,ruth.xu@redcedarmunicipal.example,0,,1,1
+P-01429,Brightspan Utilities,Gavin Yilmaz,CFO,gavin.yilmaz@brightspanutilities.example,0,,1,1
+P-01431,Brightspan Utilities,Nadia Zamora,General Counsel,nadia.zamora@brightspanutilities.example,0,,1,1
+P-01433,Brightspan Utilities,Colin Archer,Controller,colin.archer@brightspanutilities.example,0,,0,1
+P-01435,Brightspan Utilities,Irene Bell,VP Finance,irene.bell@brightspanutilities.example,0,,0,1
+P-01437,Brightspan Utilities,Victor Clarke,Chief Accounting Officer,victor.clarke@brightspanutilities.example,0,,0,1
+P-01439,Brightspan Utilities,Grace Duarte,CEO,grace.duarte@brightspanutilities.example,0,,0,1
+P-01441,Brightspan Utilities,Hugh Engel,"Chair, Audit Committee",hugh.engel@brightspanutilities.example,0,,1,1
+P-01443,Brightspan Utilities,Leah Fontaine,Treasurer,leah.fontaine@brightspanutilities.example,0,,0,1
+P-01445,Brightspan Utilities,Peter Gupta,VP Procurement,peter.gupta@brightspanutilities.example,0,,0,1
+P-01447,Brightspan Utilities,Amara Holt,Director of Internal Audit,amara.holt@brightspanutilities.example,0,,0,1
+P-01449,Brightspan Utilities,Seth Iyer,Finance Manager,seth.iyer@brightspanutilities.example,0,,0,1
+P-01451,Brightspan Utilities,Bianca Joshi,Chief Information Officer,bianca.joshi@brightspanutilities.example,0,,0,1
+P-01453,Brightspan Utilities,Carlos Khan,Head of Compliance,carlos.khan@brightspanutilities.example,0,,0,1
+P-01455,Brightspan Utilities,Dalia Lund,Outside counsel,dalia.lund@brightspanutilities.example,0,,1,1
+P-01457,Brightspan Utilities,Edwin Moreno,Technology partner,edwin.moreno@brightspanutilities.example,0,,1,1
+P-01458,Brightspan Utilities,Farah Cho,Independent consultant,farah.cho@brightspanutilities.example,0,,1,1
+P-01459,Marrow Street Holdings,Owen Ward,CFO,owen.ward@marrowstreetholdings.example,0,,1,1
+P-01461,Marrow Street Holdings,Ingrid Ng,General Counsel,ingrid.ng@marrowstreetholdings.example,0,,1,1
+P-01463,Marrow Street Holdings,Jamal Patel,Controller,jamal.patel@marrowstreetholdings.example,0,,0,1
+P-01465,Marrow Street Holdings,Keiko Brooks,VP Finance,keiko.brooks@marrowstreetholdings.example,0,,0,1
+P-01467,Marrow Street Holdings,Lucas Adler,Chief Accounting Officer,lucas.adler@marrowstreetholdings.example,0,,0,1
+P-01469,Marrow Street Holdings,Mei Kim,CEO,mei.kim@marrowstreetholdings.example,0,,0,1
+P-01471,Marrow Street Holdings,Simon Santos,"Chair, Audit Committee",simon.santos@marrowstreetholdings.example,0,,1,1
+P-01473,Marrow Street Holdings,Nora Doyle,Treasurer,nora.doyle@marrowstreetholdings.example,0,,0,1
+P-01475,Marrow Street Holdings,Rafael Frost,VP Procurement,rafael.frost@marrowstreetholdings.example,0,,0,1
+P-01477,Marrow Street Holdings,Sana Ibarra,Director of Internal Audit,sana.ibarra@marrowstreetholdings.example,0,,0,1
+P-01479,Marrow Street Holdings,Tariq Quan,Finance Manager,tariq.quan@marrowstreetholdings.example,0,,0,1
+P-01481,Marrow Street Holdings,Uma Berg,Chief Information Officer,uma.berg@marrowstreetholdings.example,0,,0,1
+P-01483,Marrow Street Holdings,Felix Meyer,Head of Compliance,felix.meyer@marrowstreetholdings.example,0,,0,1
+P-01485,Marrow Street Holdings,Vera Abbott,Outside counsel,vera.abbott@marrowstreetholdings.example,0,,1,1
+P-01487,Marrow Street Holdings,Xavier Banerjee,Technology partner,xavier.banerjee@marrowstreetholdings.example,0,,1,1
+P-01488,Marrow Street Holdings,Wendy Castillo,Independent consultant,wendy.castillo@marrowstreetholdings.example,0,,1,1
+P-01492,Oldwick Mutual,Priya Shah,CFO,priya.shah@oldwickmutual.example,1,2024-04-26,1,0
+P-01495,Vesper Analytics,Nadia Tanaka,CFO,nadia.tanaka@vesperanalytics.example,0,,1,1
+P-01497,Drumlin Foods,Ingrid Joshi,CFO,ingrid.joshi@drumlinfoods.example,0,,1,1
+P-01499,Drumlin Foods,Jamal Khan,General Counsel,jamal.khan@drumlinfoods.example,0,,1,1
+P-01501,Drumlin Foods,Keiko Lund,Controller,keiko.lund@drumlinfoods.example,0,,0,1
+P-01503,Drumlin Foods,Lucas Moreno,VP Finance,lucas.moreno@drumlinfoods.example,0,,0,1
+P-01505,Drumlin Foods,Mei Cho,Chief Accounting Officer,mei.cho@drumlinfoods.example,0,,0,1
+P-01507,Drumlin Foods,Simon Ward,CEO,simon.ward@drumlinfoods.example,0,,0,1
+P-01509,Drumlin Foods,Nora Ng,"Chair, Audit Committee",nora.ng@drumlinfoods.example,0,,1,1
+P-01511,Drumlin Foods,Rafael Patel,Treasurer,rafael.patel@drumlinfoods.example,0,,0,1
+P-01513,Keswick Retail Group,Zoe Berg,CFO,zoe.berg@keswickretailgroup.example,0,,1,1
+P-01515,Keswick Retail Group,Anton Meyer,General Counsel,anton.meyer@keswickretailgroup.example,0,,1,1
+P-01517,Keswick Retail Group,Beatrice Abbott,Controller,beatrice.abbott@keswickretailgroup.example,0,,0,1
+P-01519,Keswick Retail Group,Caleb Banerjee,VP Finance,caleb.banerjee@keswickretailgroup.example,0,,0,1
+P-01521,Keswick Retail Group,Diane Castillo,Chief Accounting Officer,diane.castillo@keswickretailgroup.example,0,,0,1
+P-01523,Keswick Retail Group,Henrik Dawson,CEO,henrik.dawson@keswickretailgroup.example,0,,0,1
+P-01525,Keswick Retail Group,Esther Eze,"Chair, Audit Committee",esther.eze@keswickretailgroup.example,0,,1,1
+P-01527,Keswick Retail Group,Kofi Fischer,Treasurer,kofi.fischer@keswickretailgroup.example,0,,0,1
+P-01529,Hollisby Transit,Colin Osei,CFO,colin.osei@hollisbytransit.example,0,,1,1
+P-01531,Hollisby Transit,Irene Petrov,General Counsel,irene.petrov@hollisbytransit.example,0,,1,1
+P-01533,Hollisby Transit,Victor Qureshi,Controller,victor.qureshi@hollisbytransit.example,0,,0,1
+P-01535,Hollisby Transit,Grace Rossi,VP Finance,grace.rossi@hollisbytransit.example,0,,0,1
+P-01537,Hollisby Transit,Hugh Silva,Chief Accounting Officer,hugh.silva@hollisbytransit.example,0,,0,1
+P-01539,Hollisby Transit,Leah Tanaka,CEO,leah.tanaka@hollisbytransit.example,0,,0,1
+P-01541,Hollisby Transit,Peter Ueda,"Chair, Audit Committee",peter.ueda@hollisbytransit.example,0,,1,1
+P-01543,Hollisby Transit,Amara Vargas,Treasurer,amara.vargas@hollisbytransit.example,0,,0,1
+P-01545,Yarrow Chemicals,Jamal Engel,CFO,jamal.engel@yarrowchemicals.example,0,,1,1
+P-01547,Yarrow Chemicals,Keiko Fontaine,General Counsel,keiko.fontaine@yarrowchemicals.example,0,,1,1
+P-01549,Yarrow Chemicals,Lucas Gupta,Controller,lucas.gupta@yarrowchemicals.example,0,,0,1
+P-01551,Yarrow Chemicals,Mei Holt,VP Finance,mei.holt@yarrowchemicals.example,0,,0,1
+P-01553,Yarrow Chemicals,Simon Iyer,Chief Accounting Officer,simon.iyer@yarrowchemicals.example,0,,0,1
+P-01555,Yarrow Chemicals,Nora Joshi,CEO,nora.joshi@yarrowchemicals.example,0,,0,1
+P-01557,Yarrow Chemicals,Rafael Khan,"Chair, Audit Committee",rafael.khan@yarrowchemicals.example,0,,1,1
+P-01559,Yarrow Chemicals,Sana Lund,Treasurer,sana.lund@yarrowchemicals.example,0,,0,1
+P-01561,Bramble Payments,Anton Santos,CFO,anton.santos@bramblepayments.example,0,,1,1
+P-01563,Cinder Peak Mining,Irene Jensen,CFO,irene.jensen@cinderpeakmining.example,0,,1,1
+P-01565,Lowland Textiles,Keiko Zamora,CFO,keiko.zamora@lowlandtextiles.example,0,,1,1
+P-01567,Ostler Packaging,Beatrice Ng,CFO,beatrice.ng@ostlerpackaging.example,0,,1,1
+P-01569,Ostler Packaging,Caleb Patel,General Counsel,caleb.patel@ostlerpackaging.example,0,,1,1
+P-01571,Ostler Packaging,Diane Brooks,Controller,diane.brooks@ostlerpackaging.example,0,,0,1
+P-01573,Ostler Packaging,Henrik Adler,VP Finance,henrik.adler@ostlerpackaging.example,0,,0,1
+P-01575,Ostler Packaging,Esther Kim,Chief Accounting Officer,esther.kim@ostlerpackaging.example,0,,0,1
+P-01577,Ostler Packaging,Kofi Santos,CEO,kofi.santos@ostlerpackaging.example,0,,0,1
+P-01579,Ostler Packaging,Gloria Doyle,"Chair, Audit Committee",gloria.doyle@ostlerpackaging.example,0,,1,1
+P-01581,Ostler Packaging,Quentin Frost,Treasurer,quentin.frost@ostlerpackaging.example,0,,0,1
+P-01583,Nimblepath Software,Lena Ortiz,Director of IT,lena.ortiz@nimblepathsoftware.example,0,,0,1
+P-01585,Nimblepath Software,Grace Fischer,CFO,grace.fischer@nimblepathsoftware.example,0,,1,1
+P-01587,Nimblepath Software,Hugh Greene,General Counsel,hugh.greene@nimblepathsoftware.example,0,,1,1
+P-01589,Nimblepath Software,Leah Haddad,Controller,leah.haddad@nimblepathsoftware.example,0,,0,1
+P-01591,Nimblepath Software,Peter Ito,VP Finance,peter.ito@nimblepathsoftware.example,0,,0,1
+P-01593,Nimblepath Software,Amara Jensen,Chief Accounting Officer,amara.jensen@nimblepathsoftware.example,0,,0,1
+P-01595,Nimblepath Software,Seth Kowalski,CEO,seth.kowalski@nimblepathsoftware.example,0,,0,1
+P-01597,Nimblepath Software,Bianca Lambert,"Chair, Audit Committee",bianca.lambert@nimblepathsoftware.example,0,,1,1
+P-01599,Nimblepath Software,Carlos Mbeki,Treasurer,carlos.mbeki@nimblepathsoftware.example,0,,0,1
+P-01601,Greycote Mutual,Lucas Ueda,CFO,lucas.ueda@greycotemutual.example,0,,1,1
+P-01602,Latefile Industries,Nora Fischer,CFO,nora.fischer@latefileindustries.example,0,,1,1
+P-01604,Latefile Industries,Rafael Greene,General Counsel,rafael.greene@latefileindustries.example,0,,1,1
+P-01606,Latefile Industries,Sana Haddad,Controller,sana.haddad@latefileindustries.example,0,,0,1
+P-01608,Latefile Industries,Tariq Ito,VP Finance,tariq.ito@latefileindustries.example,0,,0,1
+P-01610,Latefile Industries,Uma Jensen,Chief Accounting Officer,uma.jensen@latefileindustries.example,0,,0,1
+P-01612,Latefile Industries,Felix Kowalski,CEO,felix.kowalski@latefileindustries.example,0,,0,1
+P-01614,Latefile Industries,Vera Lambert,"Chair, Audit Committee",vera.lambert@latefileindustries.example,0,,1,1
+P-01616,Latefile Industries,Xavier Mbeki,Treasurer,xavier.mbeki@latefileindustries.example,0,,0,1
+P-01618,Latefile Industries,Wendy Novak,VP Procurement,wendy.novak@latefileindustries.example,0,,0,1
+P-01620,Latefile Industries,Yusuf Osei,Director of Internal Audit,yusuf.osei@latefileindustries.example,0,,0,1
+P-01622,Latefile Industries,Zoe Petrov,Finance Manager,zoe.petrov@latefileindustries.example,0,,0,1
+P-01624,Latefile Industries,Anton Qureshi,Chief Information Officer,anton.qureshi@latefileindustries.example,0,,0,1
+P-01626,Latefile Industries,Beatrice Rossi,Head of Compliance,beatrice.rossi@latefileindustries.example,0,,0,1
+P-01628,Latefile Industries,Caleb Silva,Outside counsel,caleb.silva@latefileindustries.example,0,,1,1
+P-01630,Latefile Industries,Diane Tanaka,Technology partner,diane.tanaka@latefileindustries.example,0,,1,1
+P-01631,Latefile Industries,Henrik Ueda,Independent consultant,henrik.ueda@latefileindustries.example,0,,1,1
+P-01632,Botopen Retail,Esther Vargas,CFO,esther.vargas@botopenretail.example,0,,1,1
+P-01633,Plover Remarks,Peter Lund,CFO,peter.lund@ploverremarks.example,0,,1,1
+P-01635,Reasonless Logistics,Rafael Abbott,CFO,rafael.abbott@reasonlesslogistics.example,0,,1,1
+P-01637,Reasonless Logistics,Sana Banerjee,General Counsel,sana.banerjee@reasonlesslogistics.example,0,,1,1
+P-01639,Reasonless Logistics,Tariq Castillo,Controller,tariq.castillo@reasonlesslogistics.example,0,,0,1
+P-01641,Reasonless Logistics,Uma Dawson,VP Finance,uma.dawson@reasonlesslogistics.example,0,,0,1
+P-01643,Reasonless Logistics,Felix Eze,Chief Accounting Officer,felix.eze@reasonlesslogistics.example,0,,0,1
+P-01645,Reasonless Logistics,Vera Fischer,CEO,vera.fischer@reasonlesslogistics.example,0,,0,1
+P-01647,Reasonless Logistics,Xavier Greene,"Chair, Audit Committee",xavier.greene@reasonlesslogistics.example,0,,1,1
+P-01649,Reasonless Logistics,Wendy Haddad,Treasurer,wendy.haddad@reasonlesslogistics.example,0,,0,1
+P-01651,Reasonless Logistics,Yusuf Ito,VP Procurement,yusuf.ito@reasonlesslogistics.example,0,,0,1
+P-01653,Reasonless Logistics,Zoe Jensen,Director of Internal Audit,zoe.jensen@reasonlesslogistics.example,0,,0,1
+P-01655,Reasonless Logistics,Anton Kowalski,Finance Manager,anton.kowalski@reasonlesslogistics.example,0,,0,1
+P-01657,Reasonless Logistics,Beatrice Lambert,Chief Information Officer,beatrice.lambert@reasonlesslogistics.example,0,,0,1
+P-01659,Reasonless Logistics,Caleb Mbeki,Head of Compliance,caleb.mbeki@reasonlesslogistics.example,0,,0,1
+P-01661,Reasonless Logistics,Diane Novak,Outside counsel,diane.novak@reasonlesslogistics.example,0,,1,1
+P-01663,Reasonless Logistics,Henrik Osei,Technology partner,henrik.osei@reasonlesslogistics.example,0,,1,1
+P-01664,Reasonless Logistics,Esther Petrov,Independent consultant,esther.petrov@reasonlesslogistics.example,0,,1,1
+P-01665,Umber Transit Authority,Amara Gupta,CFO,amara.gupta@umbertransitauthority.example,0,,1,1
+P-01667,Umber Transit Authority,Seth Holt,General Counsel,seth.holt@umbertransitauthority.example,0,,1,1
+P-01669,Umber Transit Authority,Bianca Iyer,Controller,bianca.iyer@umbertransitauthority.example,0,,0,1
+P-01671,Umber Transit Authority,Carlos Joshi,VP Finance,carlos.joshi@umbertransitauthority.example,0,,0,1
+P-01673,Umber Transit Authority,Dalia Khan,Chief Accounting Officer,dalia.khan@umbertransitauthority.example,0,,0,1
+P-01675,Umber Transit Authority,Edwin Lund,CEO,edwin.lund@umbertransitauthority.example,0,,0,1
+P-01677,Umber Transit Authority,Farah Moreno,"Chair, Audit Committee",farah.moreno@umbertransitauthority.example,0,,1,1
+P-01679,Umber Transit Authority,Owen Cho,Treasurer,owen.cho@umbertransitauthority.example,0,,0,1
+P-01681,Umber Transit Authority,Ingrid Ward,VP Procurement,ingrid.ward@umbertransitauthority.example,0,,0,1
+P-01683,Umber Transit Authority,Jamal Ng,Director of Internal Audit,jamal.ng@umbertransitauthority.example,0,,0,1
+P-01685,Umber Transit Authority,Keiko Patel,Finance Manager,keiko.patel@umbertransitauthority.example,0,,0,1
+P-01687,Umber Transit Authority,Lucas Brooks,Chief Information Officer,lucas.brooks@umbertransitauthority.example,0,,0,1
+P-01689,Umber Transit Authority,Mei Adler,Head of Compliance,mei.adler@umbertransitauthority.example,0,,0,1
+P-01691,Umber Transit Authority,Simon Kim,Outside counsel,simon.kim@umbertransitauthority.example,0,,1,1
+P-01693,Umber Transit Authority,Nora Santos,Technology partner,nora.santos@umbertransitauthority.example,0,,1,1
+P-01694,Umber Transit Authority,Rafael Doyle,Independent consultant,rafael.doyle@umbertransitauthority.example,0,,1,1
+P-01695,Elm & Darrow,Tariq Brooks,CFO,tariq.brooks@elmdarrow.example,0,,1,1
+P-01697,Elm & Darrow,Uma Adler,General Counsel,uma.adler@elmdarrow.example,0,,1,1
+P-01699,Elm & Darrow,Felix Kim,Controller,felix.kim@elmdarrow.example,0,,0,1
+P-01701,Elm & Darrow,Vera Santos,VP Finance,vera.santos@elmdarrow.example,0,,0,1
+P-01703,Elm & Darrow,Xavier Doyle,Chief Accounting Officer,xavier.doyle@elmdarrow.example,0,,0,1
+P-01705,Elm & Darrow,Wendy Frost,CEO,wendy.frost@elmdarrow.example,0,,0,1
+P-01707,Elm & Darrow,Yusuf Ibarra,"Chair, Audit Committee",yusuf.ibarra@elmdarrow.example,0,,1,1
+P-01709,Elm & Darrow,Zoe Quan,Treasurer,zoe.quan@elmdarrow.example,0,,0,1
+P-01711,Elm & Darrow,Anton Berg,VP Procurement,anton.berg@elmdarrow.example,0,,0,1
+P-01713,Elm & Darrow,Beatrice Meyer,Director of Internal Audit,beatrice.meyer@elmdarrow.example,0,,0,1
+P-01715,Elm & Darrow,Caleb Abbott,Finance Manager,caleb.abbott@elmdarrow.example,0,,0,1
+P-01717,Elm & Darrow,Diane Banerjee,Chief Information Officer,diane.banerjee@elmdarrow.example,0,,0,1
+P-01719,Elm & Darrow,Henrik Castillo,Head of Compliance,henrik.castillo@elmdarrow.example,0,,0,1
+P-01721,Elm & Darrow,Esther Dawson,Outside counsel,esther.dawson@elmdarrow.example,0,,1,1
+P-01723,Elm & Darrow,Kofi Eze,Technology partner,kofi.eze@elmdarrow.example,0,,1,1
+P-01724,Elm & Darrow,Gloria Fischer,Independent consultant,gloria.fischer@elmdarrow.example,0,,1,1
+P-01728,Exposure Only Metals,Quentin Greene,CFO,quentin.greene@exposureonlymetals.example,0,,1,1
+P-01730,Fenwick Goods,Lucas Ward,CFO,lucas.ward@fenwickgoods.example,0,,1,1
+P-01732,North Harbor Mills,Caleb Khan,CFO,caleb.khan@northharbormills.example,0,,1,1
+P-01734,North Harbor Mills,Diane Lund,General Counsel,diane.lund@northharbormills.example,0,,1,1
+P-01736,North Harbor Mills,Henrik Moreno,Controller,henrik.moreno@northharbormills.example,0,,0,1
+P-01738,North Harbor Mills,Esther Cho,VP Finance,esther.cho@northharbormills.example,0,,0,1
+P-01740,North Harbor Mills,Kofi Ward,Chief Accounting Officer,kofi.ward@northharbormills.example,0,,0,1
+P-01742,North Harbor Mills,Gloria Ng,CEO,gloria.ng@northharbormills.example,0,,0,1
+P-01744,North Harbor Mills,Quentin Patel,"Chair, Audit Committee",quentin.patel@northharbormills.example,0,,1,1
+P-01746,North Harbor Mills,Rosa Brooks,Treasurer,rosa.brooks@northharbormills.example,0,,0,1
+P-01748,North Harbor Mills,Helen Adler,VP Procurement,helen.adler@northharbormills.example,0,,0,1
+P-01750,North Harbor Mills,Omar Kim,Director of Internal Audit,omar.kim@northharbormills.example,0,,0,1
+P-01752,North Harbor Mills,Ruth Santos,Finance Manager,ruth.santos@northharbormills.example,0,,0,1
+P-01754,North Harbor Mills,Gavin Doyle,Chief Information Officer,gavin.doyle@northharbormills.example,0,,0,1
+P-01756,North Harbor Mills,Nadia Frost,Head of Compliance,nadia.frost@northharbormills.example,0,,0,1
+P-01758,North Harbor Mills,Colin Ibarra,Outside counsel,colin.ibarra@northharbormills.example,0,,1,1
+P-01760,North Harbor Mills,Irene Quan,Technology partner,irene.quan@northharbormills.example,0,,1,1
+P-01761,North Harbor Mills,Victor Berg,Independent consultant,victor.berg@northharbormills.example,0,,1,1
+P-01765,North Field Systems,Grace Meyer,CFO,grace.meyer@northfieldsystems.example,0,,1,1
+P-01767,North Field Systems,Hugh Abbott,General Counsel,hugh.abbott@northfieldsystems.example,0,,1,1
+P-01769,North Field Systems,Leah Banerjee,Controller,leah.banerjee@northfieldsystems.example,0,,0,1
+P-01771,North Field Systems,Peter Castillo,VP Finance,peter.castillo@northfieldsystems.example,0,,0,1
+P-01773,North Field Systems,Amara Dawson,Chief Accounting Officer,amara.dawson@northfieldsystems.example,0,,0,1
+P-01775,North Field Systems,Seth Eze,CEO,seth.eze@northfieldsystems.example,0,,0,1
+P-01777,North Field Systems,Bianca Fischer,"Chair, Audit Committee",bianca.fischer@northfieldsystems.example,0,,1,1
+P-01779,North Field Systems,Carlos Greene,Treasurer,carlos.greene@northfieldsystems.example,0,,0,1
+P-01781,North Field Systems,Dalia Haddad,VP Procurement,dalia.haddad@northfieldsystems.example,0,,0,1
+P-01783,North Field Systems,Edwin Ito,Director of Internal Audit,edwin.ito@northfieldsystems.example,0,,0,1
+P-01785,North Field Systems,Farah Jensen,Finance Manager,farah.jensen@northfieldsystems.example,0,,0,1
+P-01787,North Field Systems,Owen Kowalski,Chief Information Officer,owen.kowalski@northfieldsystems.example,0,,0,1
+P-01789,North Field Systems,Ingrid Lambert,Head of Compliance,ingrid.lambert@northfieldsystems.example,0,,0,1
+P-01791,North Field Systems,Jamal Mbeki,Outside counsel,jamal.mbeki@northfieldsystems.example,0,,1,1
+P-01793,North Field Systems,Keiko Novak,Technology partner,keiko.novak@northfieldsystems.example,0,,1,1
+P-01794,North Field Systems,Lucas Osei,Independent consultant,lucas.osei@northfieldsystems.example,0,,1,1
+P-01798,North Peak Health,Mei Petrov,CFO,mei.petrov@northpeakhealth.example,0,,1,1
+P-01800,North Peak Health,Simon Qureshi,General Counsel,simon.qureshi@northpeakhealth.example,0,,1,1
+P-01802,North Peak Health,Nora Rossi,Controller,nora.rossi@northpeakhealth.example,0,,0,1
+P-01804,North Peak Health,Rafael Silva,VP Finance,rafael.silva@northpeakhealth.example,0,,0,1
+P-01806,North Peak Health,Sana Tanaka,Chief Accounting Officer,sana.tanaka@northpeakhealth.example,0,,0,1
+P-01808,North Peak Health,Tariq Ueda,CEO,tariq.ueda@northpeakhealth.example,0,,0,1
+P-01810,North Peak Health,Uma Vargas,"Chair, Audit Committee",uma.vargas@northpeakhealth.example,0,,1,1
+P-01812,North Peak Health,Felix Walsh,Treasurer,felix.walsh@northpeakhealth.example,0,,0,1
+P-01814,North Peak Health,Vera Xu,VP Procurement,vera.xu@northpeakhealth.example,0,,0,1
+P-01816,North Peak Health,Xavier Yilmaz,Director of Internal Audit,xavier.yilmaz@northpeakhealth.example,0,,0,1
+P-01818,North Peak Health,Wendy Zamora,Finance Manager,wendy.zamora@northpeakhealth.example,0,,0,1
+P-01820,North Peak Health,Yusuf Archer,Chief Information Officer,yusuf.archer@northpeakhealth.example,0,,0,1
+P-01822,North Peak Health,Zoe Bell,Head of Compliance,zoe.bell@northpeakhealth.example,0,,0,1
+P-01824,North Peak Health,Anton Clarke,Outside counsel,anton.clarke@northpeakhealth.example,0,,1,1
+P-01826,North Peak Health,Beatrice Duarte,Technology partner,beatrice.duarte@northpeakhealth.example,0,,1,1
+P-01827,North Peak Health,Caleb Engel,Independent consultant,caleb.engel@northpeakhealth.example,0,,1,1
+P-01831,North Line Bank,Diane Fontaine,CFO,diane.fontaine@northlinebank.example,0,,1,1
+P-01833,North Line Bank,Henrik Gupta,General Counsel,henrik.gupta@northlinebank.example,0,,1,1
+P-01835,North Line Bank,Esther Holt,Controller,esther.holt@northlinebank.example,0,,0,1
+P-01837,North Line Bank,Kofi Iyer,VP Finance,kofi.iyer@northlinebank.example,0,,0,1
+P-01839,North Line Bank,Gloria Joshi,Chief Accounting Officer,gloria.joshi@northlinebank.example,0,,0,1
+P-01841,North Line Bank,Quentin Khan,CEO,quentin.khan@northlinebank.example,0,,0,1
+P-01843,North Line Bank,Rosa Lund,"Chair, Audit Committee",rosa.lund@northlinebank.example,0,,1,1
+P-01845,North Line Bank,Helen Moreno,Treasurer,helen.moreno@northlinebank.example,0,,0,1
+P-01847,North Line Bank,Omar Cho,VP Procurement,omar.cho@northlinebank.example,0,,0,1
+P-01849,North Line Bank,Ruth Ward,Director of Internal Audit,ruth.ward@northlinebank.example,0,,0,1
+P-01851,North Line Bank,Gavin Ng,Finance Manager,gavin.ng@northlinebank.example,0,,0,1
+P-01853,North Line Bank,Nadia Patel,Chief Information Officer,nadia.patel@northlinebank.example,0,,0,1
+P-01855,North Line Bank,Colin Brooks,Head of Compliance,colin.brooks@northlinebank.example,0,,0,1
+P-01857,North Line Bank,Irene Adler,Outside counsel,irene.adler@northlinebank.example,0,,1,1
+P-01859,North Line Bank,Victor Kim,Technology partner,victor.kim@northlinebank.example,0,,1,1
+P-01860,North Line Bank,Grace Santos,Independent consultant,grace.santos@northlinebank.example,0,,1,1
+P-01864,North Road Logistics,Hugh Doyle,CFO,hugh.doyle@northroadlogistics.example,0,,1,1
+P-01866,North Road Logistics,Leah Frost,General Counsel,leah.frost@northroadlogistics.example,0,,1,1
+P-01868,North Road Logistics,Peter Ibarra,Controller,peter.ibarra@northroadlogistics.example,0,,0,1
+P-01870,North Road Logistics,Amara Quan,VP Finance,amara.quan@northroadlogistics.example,0,,0,1
+P-01872,North Road Logistics,Seth Berg,Chief Accounting Officer,seth.berg@northroadlogistics.example,0,,0,1
+P-01874,North Road Logistics,Bianca Meyer,CEO,bianca.meyer@northroadlogistics.example,0,,0,1
+P-01876,North Road Logistics,Carlos Abbott,"Chair, Audit Committee",carlos.abbott@northroadlogistics.example,0,,1,1
+P-01878,North Road Logistics,Dalia Banerjee,Treasurer,dalia.banerjee@northroadlogistics.example,0,,0,1
+P-01880,North Road Logistics,Edwin Castillo,VP Procurement,edwin.castillo@northroadlogistics.example,0,,0,1
+P-01882,North Road Logistics,Farah Dawson,Director of Internal Audit,farah.dawson@northroadlogistics.example,0,,0,1
+P-01884,North Road Logistics,Owen Eze,Finance Manager,owen.eze@northroadlogistics.example,0,,0,1
+P-01886,North Road Logistics,Ingrid Fischer,Chief Information Officer,ingrid.fischer@northroadlogistics.example,0,,0,1
+P-01888,North Road Logistics,Jamal Greene,Head of Compliance,jamal.greene@northroadlogistics.example,0,,0,1
+P-01890,North Road Logistics,Keiko Haddad,Outside counsel,keiko.haddad@northroadlogistics.example,0,,1,1
+P-01892,North Road Logistics,Lucas Ito,Technology partner,lucas.ito@northroadlogistics.example,0,,1,1
+P-01893,North Road Logistics,Mei Jensen,Independent consultant,mei.jensen@northroadlogistics.example,0,,1,1
+P-01897,North Bay Energy,Simon Kowalski,CFO,simon.kowalski@northbayenergy.example,0,,1,1
+P-01899,North Bay Energy,Nora Lambert,General Counsel,nora.lambert@northbayenergy.example,0,,1,1
+P-01901,North Bay Energy,Rafael Mbeki,Controller,rafael.mbeki@northbayenergy.example,0,,0,1
+P-01903,North Bay Energy,Sana Novak,VP Finance,sana.novak@northbayenergy.example,0,,0,1
+P-01905,North Bay Energy,Tariq Osei,Chief Accounting Officer,tariq.osei@northbayenergy.example,0,,0,1
+P-01907,North Bay Energy,Uma Petrov,CEO,uma.petrov@northbayenergy.example,0,,0,1
+P-01909,North Bay Energy,Felix Qureshi,"Chair, Audit Committee",felix.qureshi@northbayenergy.example,0,,1,1
+P-01911,North Bay Energy,Vera Rossi,Treasurer,vera.rossi@northbayenergy.example,0,,0,1
+P-01913,North Bay Energy,Xavier Silva,VP Procurement,xavier.silva@northbayenergy.example,0,,0,1
+P-01915,North Bay Energy,Wendy Tanaka,Director of Internal Audit,wendy.tanaka@northbayenergy.example,0,,0,1
+P-01917,North Bay Energy,Yusuf Ueda,Finance Manager,yusuf.ueda@northbayenergy.example,0,,0,1
+P-01919,North Bay Energy,Zoe Vargas,Chief Information Officer,zoe.vargas@northbayenergy.example,0,,0,1
+P-01921,North Bay Energy,Anton Walsh,Head of Compliance,anton.walsh@northbayenergy.example,0,,0,1
+P-01923,North Bay Energy,Beatrice Xu,Outside counsel,beatrice.xu@northbayenergy.example,0,,1,1
+P-01925,North Bay Energy,Caleb Yilmaz,Technology partner,caleb.yilmaz@northbayenergy.example,0,,1,1
+P-01926,North Bay Energy,Diane Zamora,Independent consultant,diane.zamora@northbayenergy.example,0,,1,1
+P-01930,North Park Foods,Henrik Archer,CFO,henrik.archer@northparkfoods.example,0,,1,1
+P-01932,North Park Foods,Esther Bell,General Counsel,esther.bell@northparkfoods.example,0,,1,1
+P-01934,North Park Foods,Kofi Clarke,Controller,kofi.clarke@northparkfoods.example,0,,0,1
+P-01936,North Park Foods,Gloria Duarte,VP Finance,gloria.duarte@northparkfoods.example,0,,0,1
+P-01938,North Park Foods,Quentin Engel,Chief Accounting Officer,quentin.engel@northparkfoods.example,0,,0,1
+P-01940,North Park Foods,Rosa Fontaine,CEO,rosa.fontaine@northparkfoods.example,0,,0,1
+P-01942,North Park Foods,Helen Gupta,"Chair, Audit Committee",helen.gupta@northparkfoods.example,0,,1,1
+P-01944,North Park Foods,Omar Holt,Treasurer,omar.holt@northparkfoods.example,0,,0,1
+P-01946,North Park Foods,Ruth Iyer,VP Procurement,ruth.iyer@northparkfoods.example,0,,0,1
+P-01948,North Park Foods,Gavin Joshi,Director of Internal Audit,gavin.joshi@northparkfoods.example,0,,0,1
+P-01950,North Park Foods,Nadia Khan,Finance Manager,nadia.khan@northparkfoods.example,0,,0,1
+P-01952,North Park Foods,Colin Lund,Chief Information Officer,colin.lund@northparkfoods.example,0,,0,1
+P-01954,North Park Foods,Irene Moreno,Head of Compliance,irene.moreno@northparkfoods.example,0,,0,1
+P-01956,North Park Foods,Victor Cho,Outside counsel,victor.cho@northparkfoods.example,0,,1,1
+P-01958,North Park Foods,Grace Ward,Technology partner,grace.ward@northparkfoods.example,0,,1,1
+P-01959,North Park Foods,Hugh Ng,Independent consultant,hugh.ng@northparkfoods.example,0,,1,1
+P-01963,North Gate Retail,Leah Patel,CFO,leah.patel@northgateretail.example,0,,1,1
+P-01965,North Gate Retail,Peter Brooks,General Counsel,peter.brooks@northgateretail.example,0,,1,1
+P-01967,North Gate Retail,Amara Adler,Controller,amara.adler@northgateretail.example,0,,0,1
+P-01969,North Gate Retail,Seth Kim,VP Finance,seth.kim@northgateretail.example,0,,0,1
+P-01971,North Gate Retail,Bianca Santos,Chief Accounting Officer,bianca.santos@northgateretail.example,0,,0,1
+P-01973,North Gate Retail,Carlos Doyle,CEO,carlos.doyle@northgateretail.example,0,,0,1
+P-01975,North Gate Retail,Dalia Frost,"Chair, Audit Committee",dalia.frost@northgateretail.example,0,,1,1
+P-01977,North Gate Retail,Edwin Ibarra,Treasurer,edwin.ibarra@northgateretail.example,0,,0,1
+P-01979,North Gate Retail,Farah Quan,VP Procurement,farah.quan@northgateretail.example,0,,0,1
+P-01981,North Gate Retail,Owen Berg,Director of Internal Audit,owen.berg@northgateretail.example,0,,0,1
+P-01983,North Gate Retail,Ingrid Meyer,Finance Manager,ingrid.meyer@northgateretail.example,0,,0,1
+P-01985,North Gate Retail,Jamal Abbott,Chief Information Officer,jamal.abbott@northgateretail.example,0,,0,1
+P-01987,North Gate Retail,Keiko Banerjee,Head of Compliance,keiko.banerjee@northgateretail.example,0,,0,1
+P-01989,North Gate Retail,Lucas Castillo,Outside counsel,lucas.castillo@northgateretail.example,0,,1,1
+P-01991,North Gate Retail,Mei Dawson,Technology partner,mei.dawson@northgateretail.example,0,,1,1
+P-01992,North Gate Retail,Simon Eze,Independent consultant,simon.eze@northgateretail.example,0,,1,1
+P-01996,North Hill Mining,Kofi Qureshi,CFO,kofi.qureshi@northhillmining.example,0,,1,1
+P-01998,North Hill Mining,Gloria Rossi,General Counsel,gloria.rossi@northhillmining.example,0,,1,1
+P-02000,North Hill Mining,Quentin Silva,Controller,quentin.silva@northhillmining.example,0,,0,1
+P-02002,North Hill Mining,Rosa Tanaka,VP Finance,rosa.tanaka@northhillmining.example,0,,0,1
+P-02004,North Hill Mining,Helen Ueda,Chief Accounting Officer,helen.ueda@northhillmining.example,0,,0,1
+P-02006,North Hill Mining,Omar Vargas,CEO,omar.vargas@northhillmining.example,0,,0,1
+P-02008,North Hill Mining,Ruth Walsh,"Chair, Audit Committee",ruth.walsh@northhillmining.example,0,,1,1
+P-02010,North Hill Mining,Gavin Xu,Treasurer,gavin.xu@northhillmining.example,0,,0,1
+P-02012,North Hill Mining,Nadia Yilmaz,VP Procurement,nadia.yilmaz@northhillmining.example,0,,0,1
+P-02014,North Hill Mining,Colin Zamora,Director of Internal Audit,colin.zamora@northhillmining.example,0,,0,1
+P-02016,North Hill Mining,Irene Archer,Finance Manager,irene.archer@northhillmining.example,0,,0,1
+P-02018,North Hill Mining,Victor Bell,Chief Information Officer,victor.bell@northhillmining.example,0,,0,1
+P-02020,North Hill Mining,Grace Clarke,Head of Compliance,grace.clarke@northhillmining.example,0,,0,1
+P-02022,North Hill Mining,Hugh Duarte,Outside counsel,hugh.duarte@northhillmining.example,0,,1,1
+P-02024,North Hill Mining,Leah Engel,Technology partner,leah.engel@northhillmining.example,0,,1,1
+P-02025,North Hill Mining,Peter Fontaine,Independent consultant,peter.fontaine@northhillmining.example,0,,1,1
+P-02029,North Wood Holdings,Sana Frost,CFO,sana.frost@northwoodholdings.example,0,,1,1
+P-02031,North Wood Holdings,Tariq Ibarra,General Counsel,tariq.ibarra@northwoodholdings.example,0,,1,1
+P-02033,North Wood Holdings,Uma Quan,Controller,uma.quan@northwoodholdings.example,0,,0,1
+P-02035,North Wood Holdings,Felix Berg,VP Finance,felix.berg@northwoodholdings.example,0,,0,1
+P-02037,North Wood Holdings,Vera Meyer,Chief Accounting Officer,vera.meyer@northwoodholdings.example,0,,0,1
+P-02039,North Wood Holdings,Xavier Abbott,CEO,xavier.abbott@northwoodholdings.example,0,,0,1
+P-02041,North Wood Holdings,Wendy Banerjee,"Chair, Audit Committee",wendy.banerjee@northwoodholdings.example,0,,1,1
+P-02043,North Wood Holdings,Yusuf Castillo,Treasurer,yusuf.castillo@northwoodholdings.example,0,,0,1
+P-02045,North Wood Holdings,Zoe Dawson,VP Procurement,zoe.dawson@northwoodholdings.example,0,,0,1
+P-02047,North Wood Holdings,Anton Eze,Director of Internal Audit,anton.eze@northwoodholdings.example,0,,0,1
+P-02049,North Wood Holdings,Beatrice Fischer,Finance Manager,beatrice.fischer@northwoodholdings.example,0,,0,1
+P-02051,North Wood Holdings,Caleb Greene,Chief Information Officer,caleb.greene@northwoodholdings.example,0,,0,1
+P-02053,North Wood Holdings,Diane Haddad,Head of Compliance,diane.haddad@northwoodholdings.example,0,,0,1
+P-02055,North Wood Holdings,Henrik Ito,Outside counsel,henrik.ito@northwoodholdings.example,0,,1,1
+P-02057,North Wood Holdings,Esther Jensen,Technology partner,esther.jensen@northwoodholdings.example,0,,1,1
+P-02058,North Wood Holdings,Kofi Kowalski,Independent consultant,kofi.kowalski@northwoodholdings.example,0,,1,1
+P-02062,North Shore Software,Gloria Lambert,CFO,gloria.lambert@northshoresoftware.example,0,,1,1
+P-02064,North Shore Software,Quentin Mbeki,General Counsel,quentin.mbeki@northshoresoftware.example,0,,1,1
+P-02066,North Shore Software,Rosa Novak,Controller,rosa.novak@northshoresoftware.example,0,,0,1
+P-02068,North Shore Software,Helen Osei,VP Finance,helen.osei@northshoresoftware.example,0,,0,1
+P-02070,North Shore Software,Omar Petrov,Chief Accounting Officer,omar.petrov@northshoresoftware.example,0,,0,1
+P-02072,North Shore Software,Ruth Qureshi,CEO,ruth.qureshi@northshoresoftware.example,0,,0,1
+P-02074,North Shore Software,Gavin Rossi,"Chair, Audit Committee",gavin.rossi@northshoresoftware.example,0,,1,1
+P-02076,North Shore Software,Nadia Silva,Treasurer,nadia.silva@northshoresoftware.example,0,,0,1
+P-02078,North Shore Software,Colin Tanaka,VP Procurement,colin.tanaka@northshoresoftware.example,0,,0,1
+P-02080,North Shore Software,Irene Ueda,Director of Internal Audit,irene.ueda@northshoresoftware.example,0,,0,1
+P-02082,North Shore Software,Victor Vargas,Finance Manager,victor.vargas@northshoresoftware.example,0,,0,1
+P-02084,North Shore Software,Grace Walsh,Chief Information Officer,grace.walsh@northshoresoftware.example,0,,0,1
+P-02086,North Shore Software,Hugh Xu,Head of Compliance,hugh.xu@northshoresoftware.example,0,,0,1
+P-02088,North Shore Software,Leah Yilmaz,Outside counsel,leah.yilmaz@northshoresoftware.example,0,,1,1
+P-02090,North Shore Software,Peter Zamora,Technology partner,peter.zamora@northshoresoftware.example,0,,1,1
+P-02091,North Shore Software,Amara Archer,Independent consultant,amara.archer@northshoresoftware.example,0,,1,1
+P-02095,North Glen Clinics,Seth Bell,CFO,seth.bell@northglenclinics.example,0,,1,1
+P-02097,North Glen Clinics,Bianca Clarke,General Counsel,bianca.clarke@northglenclinics.example,0,,1,1
+P-02099,North Glen Clinics,Carlos Duarte,Controller,carlos.duarte@northglenclinics.example,0,,0,1
+P-02101,North Glen Clinics,Dalia Engel,VP Finance,dalia.engel@northglenclinics.example,0,,0,1
+P-02103,North Glen Clinics,Edwin Fontaine,Chief Accounting Officer,edwin.fontaine@northglenclinics.example,0,,0,1
+P-02105,North Glen Clinics,Farah Gupta,CEO,farah.gupta@northglenclinics.example,0,,0,1
+P-02107,North Glen Clinics,Owen Holt,"Chair, Audit Committee",owen.holt@northglenclinics.example,0,,1,1
+P-02109,North Glen Clinics,Ingrid Iyer,Treasurer,ingrid.iyer@northglenclinics.example,0,,0,1
+P-02111,North Glen Clinics,Jamal Joshi,VP Procurement,jamal.joshi@northglenclinics.example,0,,0,1
+P-02113,North Glen Clinics,Keiko Khan,Director of Internal Audit,keiko.khan@northglenclinics.example,0,,0,1
+P-02115,North Glen Clinics,Lucas Lund,Finance Manager,lucas.lund@northglenclinics.example,0,,0,1
+P-02117,North Glen Clinics,Mei Moreno,Chief Information Officer,mei.moreno@northglenclinics.example,0,,0,1
+P-02119,North Glen Clinics,Simon Cho,Head of Compliance,simon.cho@northglenclinics.example,0,,0,1
+P-02121,North Glen Clinics,Nora Ward,Outside counsel,nora.ward@northglenclinics.example,0,,1,1
+P-02123,North Glen Clinics,Rafael Ng,Technology partner,rafael.ng@northglenclinics.example,0,,1,1
+P-02124,North Glen Clinics,Sana Patel,Independent consultant,sana.patel@northglenclinics.example,0,,1,1
+P-02128,South Harbor Mills,Bianca Walsh,CFO,bianca.walsh@southharbormills.example,0,,1,1
+P-02130,South Harbor Mills,Carlos Xu,General Counsel,carlos.xu@southharbormills.example,0,,1,1
+P-02132,South Harbor Mills,Dalia Yilmaz,Controller,dalia.yilmaz@southharbormills.example,0,,0,1
+P-02134,South Harbor Mills,Edwin Zamora,VP Finance,edwin.zamora@southharbormills.example,0,,0,1
+P-02136,South Harbor Mills,Farah Archer,Chief Accounting Officer,farah.archer@southharbormills.example,0,,0,1
+P-02138,South Harbor Mills,Owen Bell,CEO,owen.bell@southharbormills.example,0,,0,1
+P-02140,South Harbor Mills,Ingrid Clarke,"Chair, Audit Committee",ingrid.clarke@southharbormills.example,0,,1,1
+P-02142,South Harbor Mills,Jamal Duarte,Treasurer,jamal.duarte@southharbormills.example,0,,0,1
+P-02144,South Harbor Mills,Keiko Engel,VP Procurement,keiko.engel@southharbormills.example,0,,0,1
+P-02146,South Harbor Mills,Lucas Fontaine,Director of Internal Audit,lucas.fontaine@southharbormills.example,0,,0,1
+P-02148,South Harbor Mills,Mei Gupta,Finance Manager,mei.gupta@southharbormills.example,0,,0,1
+P-02150,South Harbor Mills,Simon Holt,Chief Information Officer,simon.holt@southharbormills.example,0,,0,1
+P-02152,South Harbor Mills,Nora Iyer,Head of Compliance,nora.iyer@southharbormills.example,0,,0,1
+P-02154,South Harbor Mills,Rafael Joshi,Outside counsel,rafael.joshi@southharbormills.example,0,,1,1
+P-02156,South Harbor Mills,Sana Khan,Technology partner,sana.khan@southharbormills.example,0,,1,1
+P-02157,South Harbor Mills,Tariq Lund,Independent consultant,tariq.lund@southharbormills.example,0,,1,1
+P-02161,South Field Systems,Uma Moreno,CFO,uma.moreno@southfieldsystems.example,0,,1,1
+P-02163,South Field Systems,Felix Cho,General Counsel,felix.cho@southfieldsystems.example,0,,1,1
+P-02165,South Field Systems,Vera Ward,Controller,vera.ward@southfieldsystems.example,0,,0,1
+P-02167,South Field Systems,Xavier Ng,VP Finance,xavier.ng@southfieldsystems.example,0,,0,1
+P-02169,South Field Systems,Wendy Patel,Chief Accounting Officer,wendy.patel@southfieldsystems.example,0,,0,1
+P-02171,South Field Systems,Yusuf Brooks,CEO,yusuf.brooks@southfieldsystems.example,0,,0,1
+P-02173,South Field Systems,Zoe Adler,"Chair, Audit Committee",zoe.adler@southfieldsystems.example,0,,1,1
+P-02175,South Field Systems,Anton Kim,Treasurer,anton.kim@southfieldsystems.example,0,,0,1
+P-02177,South Field Systems,Beatrice Santos,VP Procurement,beatrice.santos@southfieldsystems.example,0,,0,1
+P-02179,South Field Systems,Caleb Doyle,Director of Internal Audit,caleb.doyle@southfieldsystems.example,0,,0,1
+P-02181,South Field Systems,Diane Frost,Finance Manager,diane.frost@southfieldsystems.example,0,,0,1
+P-02183,South Field Systems,Henrik Ibarra,Chief Information Officer,henrik.ibarra@southfieldsystems.example,0,,0,1
+P-02185,South Field Systems,Esther Quan,Head of Compliance,esther.quan@southfieldsystems.example,0,,0,1
+P-02187,South Field Systems,Kofi Berg,Outside counsel,kofi.berg@southfieldsystems.example,0,,1,1
+P-02189,South Field Systems,Gloria Meyer,Technology partner,gloria.meyer@southfieldsystems.example,0,,1,1
+P-02190,South Field Systems,Quentin Abbott,Independent consultant,quentin.abbott@southfieldsystems.example,0,,1,1
+P-02194,South Peak Health,Rosa Banerjee,CFO,rosa.banerjee@southpeakhealth.example,0,,1,1
+P-02196,South Peak Health,Helen Castillo,General Counsel,helen.castillo@southpeakhealth.example,0,,1,1
+P-02198,South Peak Health,Omar Dawson,Controller,omar.dawson@southpeakhealth.example,0,,0,1
+P-02200,South Peak Health,Ruth Eze,VP Finance,ruth.eze@southpeakhealth.example,0,,0,1
+P-02202,South Peak Health,Gavin Fischer,Chief Accounting Officer,gavin.fischer@southpeakhealth.example,0,,0,1
+P-02204,South Peak Health,Nadia Greene,CEO,nadia.greene@southpeakhealth.example,0,,0,1
+P-02206,South Peak Health,Colin Haddad,"Chair, Audit Committee",colin.haddad@southpeakhealth.example,0,,1,1
+P-02208,South Peak Health,Irene Ito,Treasurer,irene.ito@southpeakhealth.example,0,,0,1
+P-02213,South Line Bank,Carlos Rossi,CFO,carlos.rossi@southlinebank.example,0,,1,1
+P-02215,South Line Bank,Dalia Silva,General Counsel,dalia.silva@southlinebank.example,0,,1,1
+P-02217,South Line Bank,Edwin Tanaka,Controller,edwin.tanaka@southlinebank.example,0,,0,1
+P-02219,South Line Bank,Farah Ueda,VP Finance,farah.ueda@southlinebank.example,0,,0,1
+P-02221,South Line Bank,Owen Vargas,Chief Accounting Officer,owen.vargas@southlinebank.example,0,,0,1
+P-02223,South Line Bank,Ingrid Walsh,CEO,ingrid.walsh@southlinebank.example,0,,0,1
+P-02225,South Line Bank,Jamal Xu,"Chair, Audit Committee",jamal.xu@southlinebank.example,0,,1,1
+P-02227,South Line Bank,Keiko Yilmaz,Treasurer,keiko.yilmaz@southlinebank.example,0,,0,1
+P-02232,South Road Logistics,Felix Holt,CFO,felix.holt@southroadlogistics.example,0,,1,1
+P-02234,South Road Logistics,Vera Iyer,General Counsel,vera.iyer@southroadlogistics.example,0,,1,1
+P-02236,South Road Logistics,Xavier Joshi,Controller,xavier.joshi@southroadlogistics.example,0,,0,1
+P-02238,South Road Logistics,Wendy Khan,VP Finance,wendy.khan@southroadlogistics.example,0,,0,1
+P-02240,South Road Logistics,Yusuf Lund,Chief Accounting Officer,yusuf.lund@southroadlogistics.example,0,,0,1
+P-02242,South Road Logistics,Zoe Moreno,CEO,zoe.moreno@southroadlogistics.example,0,,0,1
+P-02244,South Road Logistics,Anton Cho,"Chair, Audit Committee",anton.cho@southroadlogistics.example,0,,1,1
+P-02246,South Road Logistics,Beatrice Ward,Treasurer,beatrice.ward@southroadlogistics.example,0,,0,1
+P-02251,South Bay Energy,Helen Ibarra,CFO,helen.ibarra@southbayenergy.example,0,,1,1
+P-02253,South Bay Energy,Omar Quan,General Counsel,omar.quan@southbayenergy.example,0,,1,1
+P-02255,South Bay Energy,Ruth Berg,Controller,ruth.berg@southbayenergy.example,0,,0,1
+P-02257,South Bay Energy,Gavin Meyer,VP Finance,gavin.meyer@southbayenergy.example,0,,0,1
+P-02259,South Bay Energy,Nadia Abbott,Chief Accounting Officer,nadia.abbott@southbayenergy.example,0,,0,1
+P-02261,South Bay Energy,Colin Banerjee,CEO,colin.banerjee@southbayenergy.example,0,,0,1
+P-02263,South Bay Energy,Irene Castillo,"Chair, Audit Committee",irene.castillo@southbayenergy.example,0,,1,1
+P-02265,South Bay Energy,Victor Dawson,Treasurer,victor.dawson@southbayenergy.example,0,,0,1
+P-02270,South Park Foods,Dalia Mbeki,CFO,dalia.mbeki@southparkfoods.example,0,,1,1
+P-02272,South Park Foods,Edwin Novak,General Counsel,edwin.novak@southparkfoods.example,0,,1,1
+P-02274,South Park Foods,Farah Osei,Controller,farah.osei@southparkfoods.example,0,,0,1
+P-02276,South Park Foods,Owen Petrov,VP Finance,owen.petrov@southparkfoods.example,0,,0,1
+P-02278,South Park Foods,Ingrid Qureshi,Chief Accounting Officer,ingrid.qureshi@southparkfoods.example,0,,0,1
+P-02280,South Park Foods,Jamal Rossi,CEO,jamal.rossi@southparkfoods.example,0,,0,1
+P-02282,South Park Foods,Keiko Silva,"Chair, Audit Committee",keiko.silva@southparkfoods.example,0,,1,1
+P-02284,South Park Foods,Lucas Tanaka,Treasurer,lucas.tanaka@southparkfoods.example,0,,0,1
+P-02289,South Gate Retail,Vera Clarke,CFO,vera.clarke@southgateretail.example,0,,1,1
+P-02294,South Hill Mining,Omar Adler,CFO,omar.adler@southhillmining.example,0,,1,1
+P-02299,South Wood Holdings,Edwin Haddad,CFO,edwin.haddad@southwoodholdings.example,0,,1,1
+P-02301,South Wood Holdings,Farah Ito,General Counsel,farah.ito@southwoodholdings.example,0,,1,1
+P-02303,South Wood Holdings,Owen Jensen,Controller,owen.jensen@southwoodholdings.example,0,,0,1
+P-02305,South Wood Holdings,Ingrid Kowalski,VP Finance,ingrid.kowalski@southwoodholdings.example,0,,0,1
+P-02307,South Wood Holdings,Jamal Lambert,Chief Accounting Officer,jamal.lambert@southwoodholdings.example,0,,0,1
+P-02309,South Wood Holdings,Keiko Mbeki,CEO,keiko.mbeki@southwoodholdings.example,0,,0,1
+P-02311,South Wood Holdings,Lucas Novak,"Chair, Audit Committee",lucas.novak@southwoodholdings.example,0,,1,1
+P-02313,South Wood Holdings,Mei Osei,Treasurer,mei.osei@southwoodholdings.example,0,,0,1
+P-02315,South Wood Holdings,Simon Petrov,VP Procurement,simon.petrov@southwoodholdings.example,0,,0,1
+P-02317,South Wood Holdings,Nora Qureshi,Director of Internal Audit,nora.qureshi@southwoodholdings.example,0,,0,1
+P-02319,South Wood Holdings,Rafael Rossi,Finance Manager,rafael.rossi@southwoodholdings.example,0,,0,1
+P-02321,South Wood Holdings,Sana Silva,Chief Information Officer,sana.silva@southwoodholdings.example,0,,0,1
+P-02323,South Wood Holdings,Tariq Tanaka,Head of Compliance,tariq.tanaka@southwoodholdings.example,0,,0,1
+P-02325,South Wood Holdings,Uma Ueda,Outside counsel,uma.ueda@southwoodholdings.example,0,,1,1
+P-02327,South Wood Holdings,Felix Vargas,Technology partner,felix.vargas@southwoodholdings.example,0,,1,1
+P-02328,South Wood Holdings,Vera Walsh,Independent consultant,vera.walsh@southwoodholdings.example,0,,1,1
+P-02329,South Shore Software,Xavier Xu,CFO,xavier.xu@southshoresoftware.example,0,,1,1
+P-02331,South Shore Software,Wendy Yilmaz,General Counsel,wendy.yilmaz@southshoresoftware.example,0,,1,1
+P-02333,South Shore Software,Yusuf Zamora,Controller,yusuf.zamora@southshoresoftware.example,0,,0,1
+P-02335,South Shore Software,Zoe Archer,VP Finance,zoe.archer@southshoresoftware.example,0,,0,1
+P-02337,South Shore Software,Anton Bell,Chief Accounting Officer,anton.bell@southshoresoftware.example,0,,0,1
+P-02339,South Shore Software,Beatrice Clarke,CEO,beatrice.clarke@southshoresoftware.example,0,,0,1
+P-02341,South Shore Software,Caleb Duarte,"Chair, Audit Committee",caleb.duarte@southshoresoftware.example,0,,1,1
+P-02343,South Shore Software,Diane Engel,Treasurer,diane.engel@southshoresoftware.example,0,,0,1
+P-02345,South Shore Software,Henrik Fontaine,VP Procurement,henrik.fontaine@southshoresoftware.example,0,,0,1
+P-02347,South Shore Software,Esther Gupta,Director of Internal Audit,esther.gupta@southshoresoftware.example,0,,0,1
+P-02349,South Shore Software,Kofi Holt,Finance Manager,kofi.holt@southshoresoftware.example,0,,0,1
+P-02351,South Shore Software,Gloria Iyer,Chief Information Officer,gloria.iyer@southshoresoftware.example,0,,0,1
+P-02353,South Shore Software,Quentin Joshi,Head of Compliance,quentin.joshi@southshoresoftware.example,0,,0,1
+P-02355,South Shore Software,Rosa Khan,Outside counsel,rosa.khan@southshoresoftware.example,0,,1,1
+P-02357,South Shore Software,Helen Lund,Technology partner,helen.lund@southshoresoftware.example,0,,1,1
+P-02358,South Shore Software,Omar Moreno,Independent consultant,omar.moreno@southshoresoftware.example,0,,1,1
+P-02359,South Glen Clinics,Ruth Cho,CFO,ruth.cho@southglenclinics.example,0,,1,1
+P-02361,South Glen Clinics,Gavin Ward,General Counsel,gavin.ward@southglenclinics.example,0,,1,1
+P-02363,South Glen Clinics,Nadia Ng,Controller,nadia.ng@southglenclinics.example,0,,0,1
+P-02365,South Glen Clinics,Colin Patel,VP Finance,colin.patel@southglenclinics.example,0,,0,1
+P-02367,South Glen Clinics,Irene Brooks,Chief Accounting Officer,irene.brooks@southglenclinics.example,0,,0,1
+P-02369,South Glen Clinics,Victor Adler,CEO,victor.adler@southglenclinics.example,0,,0,1
+P-02371,South Glen Clinics,Grace Kim,"Chair, Audit Committee",grace.kim@southglenclinics.example,0,,1,1
+P-02373,South Glen Clinics,Hugh Santos,Treasurer,hugh.santos@southglenclinics.example,0,,0,1
+P-02375,South Glen Clinics,Leah Doyle,VP Procurement,leah.doyle@southglenclinics.example,0,,0,1
+P-02377,South Glen Clinics,Peter Frost,Director of Internal Audit,peter.frost@southglenclinics.example,0,,0,1
+P-02379,South Glen Clinics,Amara Ibarra,Finance Manager,amara.ibarra@southglenclinics.example,0,,0,1
+P-02381,South Glen Clinics,Seth Quan,Chief Information Officer,seth.quan@southglenclinics.example,0,,0,1
+P-02383,South Glen Clinics,Bianca Berg,Head of Compliance,bianca.berg@southglenclinics.example,0,,0,1
+P-02385,South Glen Clinics,Carlos Meyer,Outside counsel,carlos.meyer@southglenclinics.example,0,,1,1
+P-02387,South Glen Clinics,Dalia Abbott,Technology partner,dalia.abbott@southglenclinics.example,0,,1,1
+P-02388,South Glen Clinics,Edwin Banerjee,Independent consultant,edwin.banerjee@southglenclinics.example,0,,1,1
+P-02389,Silver Harbor Mills,Farah Castillo,CFO,farah.castillo@silverharbormills.example,0,,1,1
+P-02391,Silver Harbor Mills,Owen Dawson,General Counsel,owen.dawson@silverharbormills.example,0,,1,1
+P-02393,Silver Harbor Mills,Ingrid Eze,Controller,ingrid.eze@silverharbormills.example,0,,0,1
+P-02395,Silver Harbor Mills,Jamal Fischer,VP Finance,jamal.fischer@silverharbormills.example,0,,0,1
+P-02397,Silver Harbor Mills,Keiko Greene,Chief Accounting Officer,keiko.greene@silverharbormills.example,0,,0,1
+P-02399,Silver Harbor Mills,Lucas Haddad,CEO,lucas.haddad@silverharbormills.example,0,,0,1
+P-02401,Silver Harbor Mills,Mei Ito,"Chair, Audit Committee",mei.ito@silverharbormills.example,0,,1,1
+P-02403,Silver Harbor Mills,Simon Jensen,Treasurer,simon.jensen@silverharbormills.example,0,,0,1
+P-02405,Silver Harbor Mills,Nora Kowalski,VP Procurement,nora.kowalski@silverharbormills.example,0,,0,1
+P-02407,Silver Harbor Mills,Rafael Lambert,Director of Internal Audit,rafael.lambert@silverharbormills.example,0,,0,1
+P-02409,Silver Harbor Mills,Sana Mbeki,Finance Manager,sana.mbeki@silverharbormills.example,0,,0,1
+P-02411,Silver Harbor Mills,Tariq Novak,Chief Information Officer,tariq.novak@silverharbormills.example,0,,0,1
+P-02413,Silver Harbor Mills,Uma Osei,Head of Compliance,uma.osei@silverharbormills.example,0,,0,1
+P-02415,Silver Harbor Mills,Felix Petrov,Outside counsel,felix.petrov@silverharbormills.example,0,,1,1
+P-02417,Silver Harbor Mills,Vera Qureshi,Technology partner,vera.qureshi@silverharbormills.example,0,,1,1
+P-02418,Silver Harbor Mills,Xavier Rossi,Independent consultant,xavier.rossi@silverharbormills.example,0,,1,1
+P-02419,Silver Field Systems,Wendy Silva,CFO,wendy.silva@silverfieldsystems.example,0,,1,1
+P-02421,Silver Field Systems,Yusuf Tanaka,General Counsel,yusuf.tanaka@silverfieldsystems.example,0,,1,1
+P-02423,Silver Field Systems,Zoe Ueda,Controller,zoe.ueda@silverfieldsystems.example,0,,0,1
+P-02425,Silver Field Systems,Anton Vargas,VP Finance,anton.vargas@silverfieldsystems.example,0,,0,1
+P-02427,Silver Field Systems,Beatrice Walsh,Chief Accounting Officer,beatrice.walsh@silverfieldsystems.example,0,,0,1
+P-02429,Silver Field Systems,Caleb Xu,CEO,caleb.xu@silverfieldsystems.example,0,,0,1
+P-02431,Silver Field Systems,Diane Yilmaz,"Chair, Audit Committee",diane.yilmaz@silverfieldsystems.example,0,,1,1
+P-02433,Silver Field Systems,Henrik Zamora,Treasurer,henrik.zamora@silverfieldsystems.example,0,,0,1
+P-02435,Silver Field Systems,Esther Archer,VP Procurement,esther.archer@silverfieldsystems.example,0,,0,1
+P-02437,Silver Field Systems,Kofi Bell,Director of Internal Audit,kofi.bell@silverfieldsystems.example,0,,0,1
+P-02439,Silver Field Systems,Gloria Clarke,Finance Manager,gloria.clarke@silverfieldsystems.example,0,,0,1
+P-02441,Silver Field Systems,Quentin Duarte,Chief Information Officer,quentin.duarte@silverfieldsystems.example,0,,0,1
+P-02443,Silver Field Systems,Rosa Engel,Head of Compliance,rosa.engel@silverfieldsystems.example,0,,0,1
+P-02445,Silver Field Systems,Helen Fontaine,Outside counsel,helen.fontaine@silverfieldsystems.example,0,,1,1
+P-02447,Silver Field Systems,Omar Gupta,Technology partner,omar.gupta@silverfieldsystems.example,0,,1,1
+P-02448,Silver Field Systems,Ruth Holt,Independent consultant,ruth.holt@silverfieldsystems.example,0,,1,1
+P-02449,Silver Peak Health,Gavin Iyer,CFO,gavin.iyer@silverpeakhealth.example,0,,1,1
+P-02451,Silver Peak Health,Nadia Joshi,General Counsel,nadia.joshi@silverpeakhealth.example,0,,1,1
+P-02453,Silver Peak Health,Colin Khan,Controller,colin.khan@silverpeakhealth.example,0,,0,1
+P-02455,Silver Peak Health,Irene Lund,VP Finance,irene.lund@silverpeakhealth.example,0,,0,1
+P-02457,Silver Peak Health,Victor Moreno,Chief Accounting Officer,victor.moreno@silverpeakhealth.example,0,,0,1
+P-02459,Silver Peak Health,Grace Cho,CEO,grace.cho@silverpeakhealth.example,0,,0,1
+P-02461,Silver Peak Health,Hugh Ward,"Chair, Audit Committee",hugh.ward@silverpeakhealth.example,0,,1,1
+P-02463,Silver Peak Health,Leah Ng,Treasurer,leah.ng@silverpeakhealth.example,0,,0,1
+P-02465,Silver Peak Health,Peter Patel,VP Procurement,peter.patel@silverpeakhealth.example,0,,0,1
+P-02467,Silver Peak Health,Amara Brooks,Director of Internal Audit,amara.brooks@silverpeakhealth.example,0,,0,1
+P-02469,Silver Peak Health,Seth Adler,Finance Manager,seth.adler@silverpeakhealth.example,0,,0,1
+P-02471,Silver Peak Health,Bianca Kim,Chief Information Officer,bianca.kim@silverpeakhealth.example,0,,0,1
+P-02473,Silver Peak Health,Carlos Santos,Head of Compliance,carlos.santos@silverpeakhealth.example,0,,0,1
+P-02475,Silver Peak Health,Dalia Doyle,Outside counsel,dalia.doyle@silverpeakhealth.example,0,,1,1
+P-02477,Silver Peak Health,Edwin Frost,Technology partner,edwin.frost@silverpeakhealth.example,0,,1,1
+P-02478,Silver Peak Health,Farah Ibarra,Independent consultant,farah.ibarra@silverpeakhealth.example,0,,1,1
+P-02479,Silver Line Bank,Owen Quan,CFO,owen.quan@silverlinebank.example,0,,1,1
+P-02481,Silver Line Bank,Ingrid Berg,General Counsel,ingrid.berg@silverlinebank.example,0,,1,1
+P-02483,Silver Line Bank,Jamal Meyer,Controller,jamal.meyer@silverlinebank.example,0,,0,1
+P-02485,Silver Line Bank,Keiko Abbott,VP Finance,keiko.abbott@silverlinebank.example,0,,0,1
+P-02487,Silver Line Bank,Lucas Banerjee,Chief Accounting Officer,lucas.banerjee@silverlinebank.example,0,,0,1
+P-02489,Silver Line Bank,Mei Castillo,CEO,mei.castillo@silverlinebank.example,0,,0,1
+P-02491,Silver Line Bank,Simon Dawson,"Chair, Audit Committee",simon.dawson@silverlinebank.example,0,,1,1
+P-02493,Silver Line Bank,Nora Eze,Treasurer,nora.eze@silverlinebank.example,0,,0,1
+P-02495,Silver Road Logistics,Yusuf Novak,CFO,yusuf.novak@silverroadlogistics.example,0,,1,1
+P-02497,Silver Road Logistics,Zoe Osei,General Counsel,zoe.osei@silverroadlogistics.example,0,,1,1
+P-02499,Silver Road Logistics,Anton Petrov,Controller,anton.petrov@silverroadlogistics.example,0,,0,1
+P-02501,Silver Road Logistics,Beatrice Qureshi,VP Finance,beatrice.qureshi@silverroadlogistics.example,0,,0,1
+P-02503,Silver Road Logistics,Caleb Rossi,Chief Accounting Officer,caleb.rossi@silverroadlogistics.example,0,,0,1
+P-02505,Silver Road Logistics,Diane Silva,CEO,diane.silva@silverroadlogistics.example,0,,0,1
+P-02507,Silver Road Logistics,Henrik Tanaka,"Chair, Audit Committee",henrik.tanaka@silverroadlogistics.example,0,,1,1
+P-02509,Silver Road Logistics,Esther Ueda,Treasurer,esther.ueda@silverroadlogistics.example,0,,0,1
+P-02511,Silver Bay Energy,Nadia Duarte,CFO,nadia.duarte@silverbayenergy.example,0,,1,1
+P-02513,Silver Bay Energy,Colin Engel,General Counsel,colin.engel@silverbayenergy.example,0,,1,1
+P-02515,Silver Bay Energy,Irene Fontaine,Controller,irene.fontaine@silverbayenergy.example,0,,0,1
+P-02517,Silver Bay Energy,Victor Gupta,VP Finance,victor.gupta@silverbayenergy.example,0,,0,1
+P-02519,Silver Bay Energy,Grace Holt,Chief Accounting Officer,grace.holt@silverbayenergy.example,0,,0,1
+P-02521,Silver Bay Energy,Hugh Iyer,CEO,hugh.iyer@silverbayenergy.example,0,,0,1
+P-02523,Silver Bay Energy,Leah Joshi,"Chair, Audit Committee",leah.joshi@silverbayenergy.example,0,,1,1
+P-02525,Silver Bay Energy,Peter Khan,Treasurer,peter.khan@silverbayenergy.example,0,,0,1
+P-02527,Silver Bay Energy,Amara Lund,VP Procurement,amara.lund@silverbayenergy.example,0,,0,1
+P-02529,Silver Bay Energy,Seth Moreno,Director of Internal Audit,seth.moreno@silverbayenergy.example,0,,0,1
+P-02531,Silver Bay Energy,Bianca Cho,Finance Manager,bianca.cho@silverbayenergy.example,0,,0,1
+P-02533,Silver Bay Energy,Carlos Ward,Chief Information Officer,carlos.ward@silverbayenergy.example,0,,0,1
+P-02535,Silver Bay Energy,Dalia Ng,Head of Compliance,dalia.ng@silverbayenergy.example,0,,0,1
+P-02537,Silver Bay Energy,Edwin Patel,Outside counsel,edwin.patel@silverbayenergy.example,0,,1,1
+P-02539,Silver Bay Energy,Farah Brooks,Technology partner,farah.brooks@silverbayenergy.example,0,,1,1
+P-02540,Silver Bay Energy,Owen Adler,Independent consultant,owen.adler@silverbayenergy.example,0,,1,1
+P-02541,Silver Park Foods,Ingrid Kim,CFO,ingrid.kim@silverparkfoods.example,0,,1,1
+P-02543,Silver Park Foods,Jamal Santos,General Counsel,jamal.santos@silverparkfoods.example,0,,1,1
+P-02545,Silver Park Foods,Keiko Doyle,Controller,keiko.doyle@silverparkfoods.example,0,,0,1
+P-02547,Silver Park Foods,Lucas Frost,VP Finance,lucas.frost@silverparkfoods.example,0,,0,1
+P-02549,Silver Park Foods,Mei Ibarra,Chief Accounting Officer,mei.ibarra@silverparkfoods.example,0,,0,1
+P-02551,Silver Park Foods,Simon Quan,CEO,simon.quan@silverparkfoods.example,0,,0,1
+P-02553,Silver Park Foods,Nora Berg,"Chair, Audit Committee",nora.berg@silverparkfoods.example,0,,1,1
+P-02555,Silver Park Foods,Rafael Meyer,Treasurer,rafael.meyer@silverparkfoods.example,0,,0,1
+P-02557,Silver Park Foods,Sana Abbott,VP Procurement,sana.abbott@silverparkfoods.example,0,,0,1
+P-02559,Silver Park Foods,Tariq Banerjee,Director of Internal Audit,tariq.banerjee@silverparkfoods.example,0,,0,1
+P-02561,Silver Park Foods,Uma Castillo,Finance Manager,uma.castillo@silverparkfoods.example,0,,0,1
+P-02563,Silver Park Foods,Felix Dawson,Chief Information Officer,felix.dawson@silverparkfoods.example,0,,0,1
+P-02565,Silver Park Foods,Vera Eze,Head of Compliance,vera.eze@silverparkfoods.example,0,,0,1
+P-02567,Silver Park Foods,Xavier Fischer,Outside counsel,xavier.fischer@silverparkfoods.example,0,,1,1
+P-02569,Silver Park Foods,Wendy Greene,Technology partner,wendy.greene@silverparkfoods.example,0,,1,1
+P-02570,Silver Park Foods,Yusuf Haddad,Independent consultant,yusuf.haddad@silverparkfoods.example,0,,1,1
+P-02571,Silver Gate Retail,Zoe Ito,CFO,zoe.ito@silvergateretail.example,0,,1,1
+P-02573,Silver Gate Retail,Anton Jensen,General Counsel,anton.jensen@silvergateretail.example,0,,1,1
+P-02575,Silver Gate Retail,Beatrice Kowalski,Controller,beatrice.kowalski@silvergateretail.example,0,,0,1
+P-02577,Silver Gate Retail,Caleb Lambert,VP Finance,caleb.lambert@silvergateretail.example,0,,0,1
+P-02579,Silver Gate Retail,Diane Mbeki,Chief Accounting Officer,diane.mbeki@silvergateretail.example,0,,0,1
+P-02581,Silver Gate Retail,Henrik Novak,CEO,henrik.novak@silvergateretail.example,0,,0,1
+P-02583,Silver Gate Retail,Esther Osei,"Chair, Audit Committee",esther.osei@silvergateretail.example,0,,1,1
+P-02585,Silver Gate Retail,Kofi Petrov,Treasurer,kofi.petrov@silvergateretail.example,0,,0,1
+P-02587,Silver Gate Retail,Gloria Qureshi,VP Procurement,gloria.qureshi@silvergateretail.example,0,,0,1
+P-02589,Silver Gate Retail,Quentin Rossi,Director of Internal Audit,quentin.rossi@silvergateretail.example,0,,0,1
+P-02591,Silver Gate Retail,Rosa Silva,Finance Manager,rosa.silva@silvergateretail.example,0,,0,1
+P-02593,Silver Gate Retail,Helen Tanaka,Chief Information Officer,helen.tanaka@silvergateretail.example,0,,0,1
+P-02595,Silver Gate Retail,Omar Ueda,Head of Compliance,omar.ueda@silvergateretail.example,0,,0,1
+P-02597,Silver Gate Retail,Ruth Vargas,Outside counsel,ruth.vargas@silvergateretail.example,0,,1,1
+P-02599,Silver Gate Retail,Gavin Walsh,Technology partner,gavin.walsh@silvergateretail.example,0,,1,1
+P-02600,Silver Gate Retail,Nadia Xu,Independent consultant,nadia.xu@silvergateretail.example,0,,1,1
+P-02601,Silver Hill Mining,Colin Yilmaz,CFO,colin.yilmaz@silverhillmining.example,0,,1,1
+P-02603,Silver Hill Mining,Irene Zamora,General Counsel,irene.zamora@silverhillmining.example,0,,1,1
+P-02605,Silver Hill Mining,Victor Archer,Controller,victor.archer@silverhillmining.example,0,,0,1
+P-02607,Silver Hill Mining,Grace Bell,VP Finance,grace.bell@silverhillmining.example,0,,0,1
+P-02609,Silver Hill Mining,Hugh Clarke,Chief Accounting Officer,hugh.clarke@silverhillmining.example,0,,0,1
+P-02611,Silver Hill Mining,Leah Duarte,CEO,leah.duarte@silverhillmining.example,0,,0,1
+P-02613,Silver Hill Mining,Peter Engel,"Chair, Audit Committee",peter.engel@silverhillmining.example,0,,1,1
+P-02615,Silver Hill Mining,Amara Fontaine,Treasurer,amara.fontaine@silverhillmining.example,0,,0,1
+P-02617,Silver Hill Mining,Seth Gupta,VP Procurement,seth.gupta@silverhillmining.example,0,,0,1
+P-02619,Silver Hill Mining,Bianca Holt,Director of Internal Audit,bianca.holt@silverhillmining.example,0,,0,1
+P-02621,Silver Hill Mining,Carlos Iyer,Finance Manager,carlos.iyer@silverhillmining.example,0,,0,1
+P-02623,Silver Hill Mining,Dalia Joshi,Chief Information Officer,dalia.joshi@silverhillmining.example,0,,0,1
+P-02625,Silver Hill Mining,Edwin Khan,Head of Compliance,edwin.khan@silverhillmining.example,0,,0,1
+P-02627,Silver Hill Mining,Farah Lund,Outside counsel,farah.lund@silverhillmining.example,0,,1,1
+P-02629,Silver Hill Mining,Owen Moreno,Technology partner,owen.moreno@silverhillmining.example,0,,1,1
+P-02630,Silver Hill Mining,Ingrid Cho,Independent consultant,ingrid.cho@silverhillmining.example,0,,1,1
+P-02631,Silver Wood Holdings,Jamal Ward,CFO,jamal.ward@silverwoodholdings.example,0,,1,1
+P-02633,Silver Wood Holdings,Keiko Ng,General Counsel,keiko.ng@silverwoodholdings.example,0,,1,1
+P-02635,Silver Wood Holdings,Lucas Patel,Controller,lucas.patel@silverwoodholdings.example,0,,0,1
+P-02637,Silver Wood Holdings,Mei Brooks,VP Finance,mei.brooks@silverwoodholdings.example,0,,0,1
+P-02639,Silver Wood Holdings,Simon Adler,Chief Accounting Officer,simon.adler@silverwoodholdings.example,0,,0,1
+P-02641,Silver Wood Holdings,Nora Kim,CEO,nora.kim@silverwoodholdings.example,0,,0,1
+P-02643,Silver Wood Holdings,Rafael Santos,"Chair, Audit Committee",rafael.santos@silverwoodholdings.example,0,,1,1
+P-02645,Silver Wood Holdings,Sana Doyle,Treasurer,sana.doyle@silverwoodholdings.example,0,,0,1
+P-02647,Silver Wood Holdings,Tariq Frost,VP Procurement,tariq.frost@silverwoodholdings.example,0,,0,1
+P-02649,Silver Wood Holdings,Uma Ibarra,Director of Internal Audit,uma.ibarra@silverwoodholdings.example,0,,0,1
+P-02651,Silver Wood Holdings,Felix Quan,Finance Manager,felix.quan@silverwoodholdings.example,0,,0,1
+P-02653,Silver Wood Holdings,Vera Berg,Chief Information Officer,vera.berg@silverwoodholdings.example,0,,0,1
+P-02655,Silver Wood Holdings,Xavier Meyer,Head of Compliance,xavier.meyer@silverwoodholdings.example,0,,0,1
+P-02657,Silver Wood Holdings,Wendy Abbott,Outside counsel,wendy.abbott@silverwoodholdings.example,0,,1,1
+P-02659,Silver Wood Holdings,Yusuf Banerjee,Technology partner,yusuf.banerjee@silverwoodholdings.example,0,,1,1
+P-02660,Silver Wood Holdings,Zoe Castillo,Independent consultant,zoe.castillo@silverwoodholdings.example,0,,1,1
+P-02661,Silver Shore Software,Anton Dawson,CFO,anton.dawson@silvershoresoftware.example,0,,1,1
+P-02663,Silver Shore Software,Beatrice Eze,General Counsel,beatrice.eze@silvershoresoftware.example,0,,1,1
+P-02665,Silver Shore Software,Caleb Fischer,Controller,caleb.fischer@silvershoresoftware.example,0,,0,1
+P-02667,Silver Shore Software,Diane Greene,VP Finance,diane.greene@silvershoresoftware.example,0,,0,1
+P-02669,Silver Shore Software,Henrik Haddad,Chief Accounting Officer,henrik.haddad@silvershoresoftware.example,0,,0,1
+P-02671,Silver Shore Software,Esther Ito,CEO,esther.ito@silvershoresoftware.example,0,,0,1
+P-02673,Silver Shore Software,Kofi Jensen,"Chair, Audit Committee",kofi.jensen@silvershoresoftware.example,0,,1,1
+P-02675,Silver Shore Software,Gloria Kowalski,Treasurer,gloria.kowalski@silvershoresoftware.example,0,,0,1
+P-02677,Silver Shore Software,Quentin Lambert,VP Procurement,quentin.lambert@silvershoresoftware.example,0,,0,1
+P-02679,Silver Shore Software,Rosa Mbeki,Director of Internal Audit,rosa.mbeki@silvershoresoftware.example,0,,0,1
+P-02681,Silver Shore Software,Helen Novak,Finance Manager,helen.novak@silvershoresoftware.example,0,,0,1
+P-02683,Silver Shore Software,Omar Osei,Chief Information Officer,omar.osei@silvershoresoftware.example,0,,0,1
+P-02685,Silver Shore Software,Ruth Petrov,Head of Compliance,ruth.petrov@silvershoresoftware.example,0,,0,1
+P-02687,Silver Shore Software,Gavin Qureshi,Outside counsel,gavin.qureshi@silvershoresoftware.example,0,,1,1
+P-02689,Silver Shore Software,Nadia Rossi,Technology partner,nadia.rossi@silvershoresoftware.example,0,,1,1
+P-02690,Silver Shore Software,Colin Silva,Independent consultant,colin.silva@silvershoresoftware.example,0,,1,1
+P-02694,Silver Glen Clinics,Irene Tanaka,CFO,irene.tanaka@silverglenclinics.example,0,,1,1
+P-02696,Silver Glen Clinics,Victor Ueda,General Counsel,victor.ueda@silverglenclinics.example,0,,1,1
+P-02698,Silver Glen Clinics,Grace Vargas,Controller,grace.vargas@silverglenclinics.example,0,,0,1
+P-02700,Silver Glen Clinics,Hugh Walsh,VP Finance,hugh.walsh@silverglenclinics.example,0,,0,1
+P-02702,Silver Glen Clinics,Leah Xu,Chief Accounting Officer,leah.xu@silverglenclinics.example,0,,0,1
+P-02704,Silver Glen Clinics,Peter Yilmaz,CEO,peter.yilmaz@silverglenclinics.example,0,,0,1
+P-02706,Silver Glen Clinics,Amara Zamora,"Chair, Audit Committee",amara.zamora@silverglenclinics.example,0,,1,1
+P-02708,Silver Glen Clinics,Seth Archer,Treasurer,seth.archer@silverglenclinics.example,0,,0,1
+P-02710,Silver Glen Clinics,Bianca Bell,VP Procurement,bianca.bell@silverglenclinics.example,0,,0,1
+P-02712,Silver Glen Clinics,Carlos Clarke,Director of Internal Audit,carlos.clarke@silverglenclinics.example,0,,0,1
+P-02714,Silver Glen Clinics,Dalia Duarte,Finance Manager,dalia.duarte@silverglenclinics.example,0,,0,1
+P-02716,Silver Glen Clinics,Edwin Engel,Chief Information Officer,edwin.engel@silverglenclinics.example,0,,0,1
+P-02718,Silver Glen Clinics,Farah Fontaine,Head of Compliance,farah.fontaine@silverglenclinics.example,0,,0,1
+P-02720,Silver Glen Clinics,Owen Gupta,Outside counsel,owen.gupta@silverglenclinics.example,0,,1,1
+P-02722,Silver Glen Clinics,Ingrid Holt,Technology partner,ingrid.holt@silverglenclinics.example,0,,1,1
+P-02723,Silver Glen Clinics,Jamal Iyer,Independent consultant,jamal.iyer@silverglenclinics.example,0,,1,1
+P-02727,Golden Harbor Mills,Keiko Joshi,CFO,keiko.joshi@goldenharbormills.example,0,,1,1
+P-02729,Golden Harbor Mills,Lucas Khan,General Counsel,lucas.khan@goldenharbormills.example,0,,1,1
+P-02731,Golden Harbor Mills,Mei Lund,Controller,mei.lund@goldenharbormills.example,0,,0,1
+P-02733,Golden Harbor Mills,Simon Moreno,VP Finance,simon.moreno@goldenharbormills.example,0,,0,1
+P-02735,Golden Harbor Mills,Nora Cho,Chief Accounting Officer,nora.cho@goldenharbormills.example,0,,0,1
+P-02737,Golden Harbor Mills,Rafael Ward,CEO,rafael.ward@goldenharbormills.example,0,,0,1
+P-02739,Golden Harbor Mills,Sana Ng,"Chair, Audit Committee",sana.ng@goldenharbormills.example,0,,1,1
+P-02741,Golden Harbor Mills,Tariq Patel,Treasurer,tariq.patel@goldenharbormills.example,0,,0,1
+P-02743,Golden Harbor Mills,Uma Brooks,VP Procurement,uma.brooks@goldenharbormills.example,0,,0,1
+P-02745,Golden Harbor Mills,Felix Adler,Director of Internal Audit,felix.adler@goldenharbormills.example,0,,0,1
+P-02747,Golden Harbor Mills,Vera Kim,Finance Manager,vera.kim@goldenharbormills.example,0,,0,1
+P-02749,Golden Harbor Mills,Xavier Santos,Chief Information Officer,xavier.santos@goldenharbormills.example,0,,0,1
+P-02751,Golden Harbor Mills,Wendy Doyle,Head of Compliance,wendy.doyle@goldenharbormills.example,0,,0,1
+P-02753,Golden Harbor Mills,Yusuf Frost,Outside counsel,yusuf.frost@goldenharbormills.example,0,,1,1
+P-02755,Golden Harbor Mills,Zoe Ibarra,Technology partner,zoe.ibarra@goldenharbormills.example,0,,1,1
+P-02756,Golden Harbor Mills,Anton Quan,Independent consultant,anton.quan@goldenharbormills.example,0,,1,1
+P-02760,Golden Field Systems,Beatrice Berg,CFO,beatrice.berg@goldenfieldsystems.example,0,,1,1
+P-02762,Golden Field Systems,Caleb Meyer,General Counsel,caleb.meyer@goldenfieldsystems.example,0,,1,1
+P-02764,Golden Field Systems,Diane Abbott,Controller,diane.abbott@goldenfieldsystems.example,0,,0,1
+P-02766,Golden Field Systems,Henrik Banerjee,VP Finance,henrik.banerjee@goldenfieldsystems.example,0,,0,1
+P-02768,Golden Field Systems,Esther Castillo,Chief Accounting Officer,esther.castillo@goldenfieldsystems.example,0,,0,1
+P-02770,Golden Field Systems,Kofi Dawson,CEO,kofi.dawson@goldenfieldsystems.example,0,,0,1
+P-02772,Golden Field Systems,Gloria Eze,"Chair, Audit Committee",gloria.eze@goldenfieldsystems.example,0,,1,1
+P-02774,Golden Field Systems,Quentin Fischer,Treasurer,quentin.fischer@goldenfieldsystems.example,0,,0,1
+P-02779,Golden Peak Health,Victor Osei,CFO,victor.osei@goldenpeakhealth.example,0,,1,1
+P-02781,Golden Peak Health,Grace Petrov,General Counsel,grace.petrov@goldenpeakhealth.example,0,,1,1
+P-02783,Golden Peak Health,Hugh Qureshi,Controller,hugh.qureshi@goldenpeakhealth.example,0,,0,1
+P-02785,Golden Peak Health,Leah Rossi,VP Finance,leah.rossi@goldenpeakhealth.example,0,,0,1
+P-02787,Golden Peak Health,Peter Silva,Chief Accounting Officer,peter.silva@goldenpeakhealth.example,0,,0,1
+P-02789,Golden Peak Health,Amara Tanaka,CEO,amara.tanaka@goldenpeakhealth.example,0,,0,1
+P-02791,Golden Peak Health,Seth Ueda,"Chair, Audit Committee",seth.ueda@goldenpeakhealth.example,0,,1,1
+P-02793,Golden Peak Health,Bianca Vargas,Treasurer,bianca.vargas@goldenpeakhealth.example,0,,0,1
+P-02798,Golden Line Bank,Lucas Engel,CFO,lucas.engel@goldenlinebank.example,0,,1,1
+P-02803,Golden Road Logistics,Caleb Santos,CFO,caleb.santos@goldenroadlogistics.example,0,,1,1
+P-02807,Golden Bay Energy,Grace Jensen,CFO,grace.jensen@goldenbayenergy.example,0,,1,1
+P-02811,Golden Park Foods,Mei Zamora,CFO,mei.zamora@goldenparkfoods.example,0,,1,1
+P-02815,Golden Gate Retail,Diane Ng,CFO,diane.ng@goldengateretail.example,0,,1,1
+P-02819,Golden Hill Mining,Hugh Eze,CFO,hugh.eze@goldenhillmining.example,0,,1,1
+P-02821,Golden Hill Mining,Leah Fischer,General Counsel,leah.fischer@goldenhillmining.example,0,,1,1
+P-02823,Golden Hill Mining,Peter Greene,Controller,peter.greene@goldenhillmining.example,0,,0,1
+P-02825,Golden Hill Mining,Amara Haddad,VP Finance,amara.haddad@goldenhillmining.example,0,,0,1
+P-02827,Golden Hill Mining,Seth Ito,Chief Accounting Officer,seth.ito@goldenhillmining.example,0,,0,1
+P-02829,Golden Hill Mining,Bianca Jensen,CEO,bianca.jensen@goldenhillmining.example,0,,0,1
+P-02831,Golden Hill Mining,Carlos Kowalski,"Chair, Audit Committee",carlos.kowalski@goldenhillmining.example,0,,1,1
+P-02833,Golden Hill Mining,Dalia Lambert,Treasurer,dalia.lambert@goldenhillmining.example,0,,0,1
+P-02835,Golden Hill Mining,Edwin Mbeki,VP Procurement,edwin.mbeki@goldenhillmining.example,0,,0,1
+P-02837,Golden Hill Mining,Farah Novak,Director of Internal Audit,farah.novak@goldenhillmining.example,0,,0,1
+P-02839,Golden Hill Mining,Owen Osei,Finance Manager,owen.osei@goldenhillmining.example,0,,0,1
+P-02841,Golden Hill Mining,Ingrid Petrov,Chief Information Officer,ingrid.petrov@goldenhillmining.example,0,,0,1
+P-02843,Golden Hill Mining,Jamal Qureshi,Head of Compliance,jamal.qureshi@goldenhillmining.example,0,,0,1
+P-02845,Golden Hill Mining,Keiko Rossi,Outside counsel,keiko.rossi@goldenhillmining.example,0,,1,1
+P-02847,Golden Hill Mining,Lucas Silva,Technology partner,lucas.silva@goldenhillmining.example,0,,1,1
+P-02848,Golden Hill Mining,Mei Tanaka,Independent consultant,mei.tanaka@goldenhillmining.example,0,,1,1
+P-02849,Golden Wood Holdings,Simon Ueda,CFO,simon.ueda@goldenwoodholdings.example,0,,1,1
+P-02851,Golden Wood Holdings,Nora Vargas,General Counsel,nora.vargas@goldenwoodholdings.example,0,,1,1
+P-02853,Golden Wood Holdings,Rafael Walsh,Controller,rafael.walsh@goldenwoodholdings.example,0,,0,1
+P-02855,Golden Wood Holdings,Sana Xu,VP Finance,sana.xu@goldenwoodholdings.example,0,,0,1
+P-02857,Golden Wood Holdings,Tariq Yilmaz,Chief Accounting Officer,tariq.yilmaz@goldenwoodholdings.example,0,,0,1
+P-02859,Golden Wood Holdings,Uma Zamora,CEO,uma.zamora@goldenwoodholdings.example,0,,0,1
+P-02861,Golden Wood Holdings,Felix Archer,"Chair, Audit Committee",felix.archer@goldenwoodholdings.example,0,,1,1
+P-02863,Golden Wood Holdings,Vera Bell,Treasurer,vera.bell@goldenwoodholdings.example,0,,0,1
+P-02865,Golden Wood Holdings,Xavier Clarke,VP Procurement,xavier.clarke@goldenwoodholdings.example,0,,0,1
+P-02867,Golden Wood Holdings,Wendy Duarte,Director of Internal Audit,wendy.duarte@goldenwoodholdings.example,0,,0,1
+P-02869,Golden Wood Holdings,Yusuf Engel,Finance Manager,yusuf.engel@goldenwoodholdings.example,0,,0,1
+P-02871,Golden Wood Holdings,Zoe Fontaine,Chief Information Officer,zoe.fontaine@goldenwoodholdings.example,0,,0,1
+P-02873,Golden Wood Holdings,Anton Gupta,Head of Compliance,anton.gupta@goldenwoodholdings.example,0,,0,1
+P-02875,Golden Wood Holdings,Beatrice Holt,Outside counsel,beatrice.holt@goldenwoodholdings.example,0,,1,1
+P-02877,Golden Wood Holdings,Caleb Iyer,Technology partner,caleb.iyer@goldenwoodholdings.example,0,,1,1
+P-02878,Golden Wood Holdings,Diane Joshi,Independent consultant,diane.joshi@goldenwoodholdings.example,0,,1,1
+P-02879,Golden Shore Software,Henrik Khan,CFO,henrik.khan@goldenshoresoftware.example,0,,1,1
+P-02881,Golden Shore Software,Esther Lund,General Counsel,esther.lund@goldenshoresoftware.example,0,,1,1
+P-02883,Golden Shore Software,Kofi Moreno,Controller,kofi.moreno@goldenshoresoftware.example,0,,0,1
+P-02885,Golden Shore Software,Gloria Cho,VP Finance,gloria.cho@goldenshoresoftware.example,0,,0,1
+P-02887,Golden Shore Software,Quentin Ward,Chief Accounting Officer,quentin.ward@goldenshoresoftware.example,0,,0,1
+P-02889,Golden Shore Software,Rosa Ng,CEO,rosa.ng@goldenshoresoftware.example,0,,0,1
+P-02891,Golden Shore Software,Helen Patel,"Chair, Audit Committee",helen.patel@goldenshoresoftware.example,0,,1,1
+P-02893,Golden Shore Software,Omar Brooks,Treasurer,omar.brooks@goldenshoresoftware.example,0,,0,1
+P-02895,Golden Shore Software,Ruth Adler,VP Procurement,ruth.adler@goldenshoresoftware.example,0,,0,1
+P-02897,Golden Shore Software,Gavin Kim,Director of Internal Audit,gavin.kim@goldenshoresoftware.example,0,,0,1
+P-02899,Golden Shore Software,Nadia Santos,Finance Manager,nadia.santos@goldenshoresoftware.example,0,,0,1
+P-02901,Golden Shore Software,Colin Doyle,Chief Information Officer,colin.doyle@goldenshoresoftware.example,0,,0,1
+P-02903,Golden Shore Software,Irene Frost,Head of Compliance,irene.frost@goldenshoresoftware.example,0,,0,1
+P-02905,Golden Shore Software,Victor Ibarra,Outside counsel,victor.ibarra@goldenshoresoftware.example,0,,1,1
+P-02907,Golden Shore Software,Grace Quan,Technology partner,grace.quan@goldenshoresoftware.example,0,,1,1
+P-02908,Golden Shore Software,Hugh Berg,Independent consultant,hugh.berg@goldenshoresoftware.example,0,,1,1
+P-02909,Golden Glen Clinics,Leah Meyer,CFO,leah.meyer@goldenglenclinics.example,0,,1,1
+P-02911,Golden Glen Clinics,Peter Abbott,General Counsel,peter.abbott@goldenglenclinics.example,0,,1,1
+P-02913,Golden Glen Clinics,Amara Banerjee,Controller,amara.banerjee@goldenglenclinics.example,0,,0,1
+P-02915,Golden Glen Clinics,Seth Castillo,VP Finance,seth.castillo@goldenglenclinics.example,0,,0,1
+P-02917,Golden Glen Clinics,Bianca Dawson,Chief Accounting Officer,bianca.dawson@goldenglenclinics.example,0,,0,1
+P-02919,Golden Glen Clinics,Carlos Eze,CEO,carlos.eze@goldenglenclinics.example,0,,0,1
+P-02921,Golden Glen Clinics,Dalia Fischer,"Chair, Audit Committee",dalia.fischer@goldenglenclinics.example,0,,1,1
+P-02923,Golden Glen Clinics,Edwin Greene,Treasurer,edwin.greene@goldenglenclinics.example,0,,0,1
+P-02925,Golden Glen Clinics,Farah Haddad,VP Procurement,farah.haddad@goldenglenclinics.example,0,,0,1
+P-02927,Golden Glen Clinics,Owen Ito,Director of Internal Audit,owen.ito@goldenglenclinics.example,0,,0,1
+P-02929,Golden Glen Clinics,Ingrid Jensen,Finance Manager,ingrid.jensen@goldenglenclinics.example,0,,0,1
+P-02931,Golden Glen Clinics,Jamal Kowalski,Chief Information Officer,jamal.kowalski@goldenglenclinics.example,0,,0,1
+P-02933,Golden Glen Clinics,Keiko Lambert,Head of Compliance,keiko.lambert@goldenglenclinics.example,0,,0,1
+P-02935,Golden Glen Clinics,Lucas Mbeki,Outside counsel,lucas.mbeki@goldenglenclinics.example,0,,1,1
+P-02937,Golden Glen Clinics,Mei Novak,Technology partner,mei.novak@goldenglenclinics.example,0,,1,1
+P-02938,Golden Glen Clinics,Simon Osei,Independent consultant,simon.osei@goldenglenclinics.example,0,,1,1
+P-02939,Blue Harbor Mills,Nora Petrov,CFO,nora.petrov@blueharbormills.example,0,,1,1
+P-02941,Blue Harbor Mills,Rafael Qureshi,General Counsel,rafael.qureshi@blueharbormills.example,0,,1,1
+P-02943,Blue Harbor Mills,Sana Rossi,Controller,sana.rossi@blueharbormills.example,0,,0,1
+P-02945,Blue Harbor Mills,Tariq Silva,VP Finance,tariq.silva@blueharbormills.example,0,,0,1
+P-02947,Blue Harbor Mills,Uma Tanaka,Chief Accounting Officer,uma.tanaka@blueharbormills.example,0,,0,1
+P-02949,Blue Harbor Mills,Felix Ueda,CEO,felix.ueda@blueharbormills.example,0,,0,1
+P-02951,Blue Harbor Mills,Vera Vargas,"Chair, Audit Committee",vera.vargas@blueharbormills.example,0,,1,1
+P-02953,Blue Harbor Mills,Xavier Walsh,Treasurer,xavier.walsh@blueharbormills.example,0,,0,1
+P-02955,Blue Harbor Mills,Wendy Xu,VP Procurement,wendy.xu@blueharbormills.example,0,,0,1
+P-02957,Blue Harbor Mills,Yusuf Yilmaz,Director of Internal Audit,yusuf.yilmaz@blueharbormills.example,0,,0,1
+P-02959,Blue Harbor Mills,Zoe Zamora,Finance Manager,zoe.zamora@blueharbormills.example,0,,0,1
+P-02961,Blue Harbor Mills,Anton Archer,Chief Information Officer,anton.archer@blueharbormills.example,0,,0,1
+P-02963,Blue Harbor Mills,Beatrice Bell,Head of Compliance,beatrice.bell@blueharbormills.example,0,,0,1
+P-02965,Blue Harbor Mills,Caleb Clarke,Outside counsel,caleb.clarke@blueharbormills.example,0,,1,1
+P-02967,Blue Harbor Mills,Diane Duarte,Technology partner,diane.duarte@blueharbormills.example,0,,1,1
+P-02968,Blue Harbor Mills,Henrik Engel,Independent consultant,henrik.engel@blueharbormills.example,0,,1,1
+P-02969,Blue Field Systems,Esther Fontaine,CFO,esther.fontaine@bluefieldsystems.example,0,,1,1
+P-02971,Blue Field Systems,Kofi Gupta,General Counsel,kofi.gupta@bluefieldsystems.example,0,,1,1
+P-02973,Blue Field Systems,Gloria Holt,Controller,gloria.holt@bluefieldsystems.example,0,,0,1
+P-02975,Blue Field Systems,Quentin Iyer,VP Finance,quentin.iyer@bluefieldsystems.example,0,,0,1
+P-02977,Blue Field Systems,Rosa Joshi,Chief Accounting Officer,rosa.joshi@bluefieldsystems.example,0,,0,1
+P-02979,Blue Field Systems,Helen Khan,CEO,helen.khan@bluefieldsystems.example,0,,0,1
+P-02981,Blue Field Systems,Omar Lund,"Chair, Audit Committee",omar.lund@bluefieldsystems.example,0,,1,1
+P-02983,Blue Field Systems,Ruth Moreno,Treasurer,ruth.moreno@bluefieldsystems.example,0,,0,1
+P-02985,Blue Field Systems,Gavin Cho,VP Procurement,gavin.cho@bluefieldsystems.example,0,,0,1
+P-02987,Blue Field Systems,Nadia Ward,Director of Internal Audit,nadia.ward@bluefieldsystems.example,0,,0,1
+P-02989,Blue Field Systems,Colin Ng,Finance Manager,colin.ng@bluefieldsystems.example,0,,0,1
+P-02991,Blue Field Systems,Irene Patel,Chief Information Officer,irene.patel@bluefieldsystems.example,0,,0,1
+P-02993,Blue Field Systems,Victor Brooks,Head of Compliance,victor.brooks@bluefieldsystems.example,0,,0,1
+P-02995,Blue Field Systems,Grace Adler,Outside counsel,grace.adler@bluefieldsystems.example,0,,1,1
+P-02997,Blue Field Systems,Hugh Kim,Technology partner,hugh.kim@bluefieldsystems.example,0,,1,1
+P-02998,Blue Field Systems,Leah Santos,Independent consultant,leah.santos@bluefieldsystems.example,0,,1,1
+P-02999,Blue Peak Health,Peter Doyle,CFO,peter.doyle@bluepeakhealth.example,0,,1,1
+P-03001,Blue Peak Health,Amara Frost,General Counsel,amara.frost@bluepeakhealth.example,0,,1,1
+P-03003,Blue Peak Health,Seth Ibarra,Controller,seth.ibarra@bluepeakhealth.example,0,,0,1
+P-03005,Blue Peak Health,Bianca Quan,VP Finance,bianca.quan@bluepeakhealth.example,0,,0,1
+P-03007,Blue Peak Health,Carlos Berg,Chief Accounting Officer,carlos.berg@bluepeakhealth.example,0,,0,1
+P-03009,Blue Peak Health,Dalia Meyer,CEO,dalia.meyer@bluepeakhealth.example,0,,0,1
+P-03011,Blue Peak Health,Edwin Abbott,"Chair, Audit Committee",edwin.abbott@bluepeakhealth.example,0,,1,1
+P-03013,Blue Peak Health,Farah Banerjee,Treasurer,farah.banerjee@bluepeakhealth.example,0,,0,1
+P-03015,Blue Peak Health,Owen Castillo,VP Procurement,owen.castillo@bluepeakhealth.example,0,,0,1
+P-03017,Blue Peak Health,Ingrid Dawson,Director of Internal Audit,ingrid.dawson@bluepeakhealth.example,0,,0,1
+P-03019,Blue Peak Health,Jamal Eze,Finance Manager,jamal.eze@bluepeakhealth.example,0,,0,1
+P-03021,Blue Peak Health,Keiko Fischer,Chief Information Officer,keiko.fischer@bluepeakhealth.example,0,,0,1
+P-03023,Blue Peak Health,Lucas Greene,Head of Compliance,lucas.greene@bluepeakhealth.example,0,,0,1
+P-03025,Blue Peak Health,Mei Haddad,Outside counsel,mei.haddad@bluepeakhealth.example,0,,1,1
+P-03027,Blue Peak Health,Simon Ito,Technology partner,simon.ito@bluepeakhealth.example,0,,1,1
+P-03028,Blue Peak Health,Nora Jensen,Independent consultant,nora.jensen@bluepeakhealth.example,0,,1,1
+P-03029,Blue Line Bank,Rafael Kowalski,CFO,rafael.kowalski@bluelinebank.example,0,,1,1
+P-03031,Blue Line Bank,Sana Lambert,General Counsel,sana.lambert@bluelinebank.example,0,,1,1
+P-03033,Blue Line Bank,Tariq Mbeki,Controller,tariq.mbeki@bluelinebank.example,0,,0,1
+P-03035,Blue Line Bank,Uma Novak,VP Finance,uma.novak@bluelinebank.example,0,,0,1
+P-03037,Blue Line Bank,Felix Osei,Chief Accounting Officer,felix.osei@bluelinebank.example,0,,0,1
+P-03039,Blue Line Bank,Vera Petrov,CEO,vera.petrov@bluelinebank.example,0,,0,1
+P-03041,Blue Line Bank,Xavier Qureshi,"Chair, Audit Committee",xavier.qureshi@bluelinebank.example,0,,1,1
+P-03043,Blue Line Bank,Wendy Rossi,Treasurer,wendy.rossi@bluelinebank.example,0,,0,1
+P-03045,Blue Line Bank,Yusuf Silva,VP Procurement,yusuf.silva@bluelinebank.example,0,,0,1
+P-03047,Blue Line Bank,Zoe Tanaka,Director of Internal Audit,zoe.tanaka@bluelinebank.example,0,,0,1
+P-03049,Blue Line Bank,Anton Ueda,Finance Manager,anton.ueda@bluelinebank.example,0,,0,1
+P-03051,Blue Line Bank,Beatrice Vargas,Chief Information Officer,beatrice.vargas@bluelinebank.example,0,,0,1
+P-03053,Blue Line Bank,Caleb Walsh,Head of Compliance,caleb.walsh@bluelinebank.example,0,,0,1
+P-03055,Blue Line Bank,Diane Xu,Outside counsel,diane.xu@bluelinebank.example,0,,1,1
+P-03057,Blue Line Bank,Henrik Yilmaz,Technology partner,henrik.yilmaz@bluelinebank.example,0,,1,1
+P-03058,Blue Line Bank,Esther Zamora,Independent consultant,esther.zamora@bluelinebank.example,0,,1,1
+P-03059,Blue Road Logistics,Kofi Archer,CFO,kofi.archer@blueroadlogistics.example,0,,1,1
+P-03061,Blue Road Logistics,Gloria Bell,General Counsel,gloria.bell@blueroadlogistics.example,0,,1,1
+P-03063,Blue Road Logistics,Quentin Clarke,Controller,quentin.clarke@blueroadlogistics.example,0,,0,1
+P-03065,Blue Road Logistics,Rosa Duarte,VP Finance,rosa.duarte@blueroadlogistics.example,0,,0,1
+P-03067,Blue Road Logistics,Helen Engel,Chief Accounting Officer,helen.engel@blueroadlogistics.example,0,,0,1
+P-03069,Blue Road Logistics,Omar Fontaine,CEO,omar.fontaine@blueroadlogistics.example,0,,0,1
+P-03071,Blue Road Logistics,Ruth Gupta,"Chair, Audit Committee",ruth.gupta@blueroadlogistics.example,0,,1,1
+P-03073,Blue Road Logistics,Gavin Holt,Treasurer,gavin.holt@blueroadlogistics.example,0,,0,1
+P-03075,Blue Bay Energy,Amara Patel,CFO,amara.patel@bluebayenergy.example,0,,1,1
+P-03077,Blue Bay Energy,Seth Brooks,General Counsel,seth.brooks@bluebayenergy.example,0,,1,1
+P-03079,Blue Bay Energy,Bianca Adler,Controller,bianca.adler@bluebayenergy.example,0,,0,1
+P-03081,Blue Bay Energy,Carlos Kim,VP Finance,carlos.kim@bluebayenergy.example,0,,0,1
+P-03083,Blue Bay Energy,Dalia Santos,Chief Accounting Officer,dalia.santos@bluebayenergy.example,0,,0,1
+P-03085,Blue Bay Energy,Edwin Doyle,CEO,edwin.doyle@bluebayenergy.example,0,,0,1
+P-03087,Blue Bay Energy,Farah Frost,"Chair, Audit Committee",farah.frost@bluebayenergy.example,0,,1,1
+P-03089,Blue Bay Energy,Owen Ibarra,Treasurer,owen.ibarra@bluebayenergy.example,0,,0,1
+P-03091,Blue Park Foods,Sana Fischer,CFO,sana.fischer@blueparkfoods.example,0,,1,1
+P-03095,Blue Gate Retail,Gloria Vargas,CFO,gloria.vargas@bluegateretail.example,0,,1,1
+P-03099,Blue Hill Mining,Seth Lund,CFO,seth.lund@bluehillmining.example,0,,1,1
+P-03103,Blue Wood Holdings,Tariq Abbott,CFO,tariq.abbott@bluewoodholdings.example,0,,1,1
+P-03107,Blue Shore Software,Quentin Qureshi,CFO,quentin.qureshi@blueshoresoftware.example,0,,1,1
+P-03111,Blue Glen Clinics,Bianca Gupta,CFO,bianca.gupta@blueglenclinics.example,0,,1,1
+P-03113,Red Harbor Mills,Uma Frost,CFO,uma.frost@redharbormills.example,0,,1,1
+P-03115,Red Field Systems,Rosa Lambert,CFO,rosa.lambert@redfieldsystems.example,0,,1,1
+P-03117,Red Peak Health,Carlos Bell,CFO,carlos.bell@redpeakhealth.example,0,,1,1
+P-03119,Red Line Bank,Felix Brooks,CFO,felix.brooks@redlinebank.example,0,,1,1
+P-03121,Red Line Bank,Vera Adler,General Counsel,vera.adler@redlinebank.example,0,,1,1
+P-03123,Red Line Bank,Xavier Kim,Controller,xavier.kim@redlinebank.example,0,,0,1
+P-03125,Red Line Bank,Wendy Santos,VP Finance,wendy.santos@redlinebank.example,0,,0,1
+P-03127,Red Line Bank,Yusuf Doyle,Chief Accounting Officer,yusuf.doyle@redlinebank.example,0,,0,1
+P-03129,Red Line Bank,Zoe Frost,CEO,zoe.frost@redlinebank.example,0,,0,1
+P-03131,Red Line Bank,Anton Ibarra,"Chair, Audit Committee",anton.ibarra@redlinebank.example,0,,1,1
+P-03133,Red Line Bank,Beatrice Quan,Treasurer,beatrice.quan@redlinebank.example,0,,0,1
+P-03135,Red Line Bank,Caleb Berg,VP Procurement,caleb.berg@redlinebank.example,0,,0,1
+P-03137,Red Line Bank,Diane Meyer,Director of Internal Audit,diane.meyer@redlinebank.example,0,,0,1
+P-03139,Red Line Bank,Henrik Abbott,Finance Manager,henrik.abbott@redlinebank.example,0,,0,1
+P-03141,Red Line Bank,Esther Banerjee,Chief Information Officer,esther.banerjee@redlinebank.example,0,,0,1
+P-03143,Red Line Bank,Kofi Castillo,Head of Compliance,kofi.castillo@redlinebank.example,0,,0,1
+P-03145,Red Line Bank,Gloria Dawson,Outside counsel,gloria.dawson@redlinebank.example,0,,1,1
+P-03147,Red Line Bank,Quentin Eze,Technology partner,quentin.eze@redlinebank.example,0,,1,1
+P-03148,Red Line Bank,Rosa Fischer,Independent consultant,rosa.fischer@redlinebank.example,0,,1,1
+P-03149,Red Road Logistics,Helen Greene,CFO,helen.greene@redroadlogistics.example,0,,1,1
+P-03151,Red Road Logistics,Omar Haddad,General Counsel,omar.haddad@redroadlogistics.example,0,,1,1
+P-03153,Red Road Logistics,Ruth Ito,Controller,ruth.ito@redroadlogistics.example,0,,0,1
+P-03155,Red Road Logistics,Gavin Jensen,VP Finance,gavin.jensen@redroadlogistics.example,0,,0,1
+P-03157,Red Road Logistics,Nadia Kowalski,Chief Accounting Officer,nadia.kowalski@redroadlogistics.example,0,,0,1
+P-03159,Red Road Logistics,Colin Lambert,CEO,colin.lambert@redroadlogistics.example,0,,0,1
+P-03161,Red Road Logistics,Irene Mbeki,"Chair, Audit Committee",irene.mbeki@redroadlogistics.example,0,,1,1
+P-03163,Red Road Logistics,Victor Novak,Treasurer,victor.novak@redroadlogistics.example,0,,0,1
+P-03165,Red Road Logistics,Grace Osei,VP Procurement,grace.osei@redroadlogistics.example,0,,0,1
+P-03167,Red Road Logistics,Hugh Petrov,Director of Internal Audit,hugh.petrov@redroadlogistics.example,0,,0,1
+P-03169,Red Road Logistics,Leah Qureshi,Finance Manager,leah.qureshi@redroadlogistics.example,0,,0,1
+P-03171,Red Road Logistics,Peter Rossi,Chief Information Officer,peter.rossi@redroadlogistics.example,0,,0,1
+P-03173,Red Road Logistics,Amara Silva,Head of Compliance,amara.silva@redroadlogistics.example,0,,0,1
+P-03175,Red Road Logistics,Seth Tanaka,Outside counsel,seth.tanaka@redroadlogistics.example,0,,1,1
+P-03177,Red Road Logistics,Bianca Ueda,Technology partner,bianca.ueda@redroadlogistics.example,0,,1,1
+P-03178,Red Road Logistics,Carlos Vargas,Independent consultant,carlos.vargas@redroadlogistics.example,0,,1,1
+P-03179,Red Bay Energy,Dalia Walsh,CFO,dalia.walsh@redbayenergy.example,0,,1,1
+P-03181,Red Park Foods,Vera Moreno,CFO,vera.moreno@redparkfoods.example,0,,1,1
+P-03183,Red Gate Retail,Omar Banerjee,CFO,omar.banerjee@redgateretail.example,0,,1,1
+P-03185,Red Hill Mining,Edwin Rossi,CFO,edwin.rossi@redhillmining.example,0,,1,1
+P-03187,Red Wood Holdings,Xavier Holt,CFO,xavier.holt@redwoodholdings.example,0,,1,1
+P-03189,Red Shore Software,Ruth Ibarra,CFO,ruth.ibarra@redshoresoftware.example,0,,1,1
+P-03191,Red Glen Clinics,Farah Mbeki,CFO,farah.mbeki@redglenclinics.example,0,,1,1
+P-03193,Oak Harbor Mills,Wendy Clarke,CFO,wendy.clarke@oakharbormills.example,0,,1,1
+P-03195,Oak Field Systems,Gavin Adler,CFO,gavin.adler@oakfieldsystems.example,0,,1,1
+P-03197,Oak Peak Health,Owen Haddad,CFO,owen.haddad@oakpeakhealth.example,0,,1,1
+P-03199,Oak Line Bank,Yusuf Xu,CFO,yusuf.xu@oaklinebank.example,0,,1,1
+P-03201,Oak Road Logistics,Nadia Cho,CFO,nadia.cho@oakroadlogistics.example,0,,1,1
+P-03203,Oak Bay Energy,Ingrid Castillo,CFO,ingrid.castillo@oakbayenergy.example,0,,1,1
+P-03205,Oak Park Foods,Zoe Silva,CFO,zoe.silva@oakparkfoods.example,0,,1,1
+P-03207,Oak Gate Retail,Colin Iyer,CFO,colin.iyer@oakgateretail.example,0,,1,1
+P-03209,Oak Hill Mining,Jamal Quan,CFO,jamal.quan@oakhillmining.example,0,,1,1
+P-03211,Oak Wood Holdings,Anton Novak,CFO,anton.novak@oakwoodholdings.example,0,,1,1
+P-03213,Oak Shore Software,Irene Duarte,CFO,irene.duarte@oakshoresoftware.example,0,,1,1
+P-03215,Oak Glen Clinics,Keiko Kim,CFO,keiko.kim@oakglenclinics.example,0,,1,1
+P-03217,River Harbor Mills,Beatrice Ito,CFO,beatrice.ito@riverharbormills.example,0,,1,1
+P-03219,River Field Systems,Victor Yilmaz,CFO,victor.yilmaz@riverfieldsystems.example,0,,1,1
+P-03221,River Peak Health,Caleb Dawson,CFO,caleb.dawson@riverpeakhealth.example,0,,1,1
+P-03223,River Line Bank,Grace Tanaka,CFO,grace.tanaka@riverlinebank.example,0,,1,1
+P-03225,River Road Logistics,Mei Joshi,CFO,mei.joshi@riverroadlogistics.example,0,,1,1
+P-03227,River Bay Energy,Diane Berg,CFO,diane.berg@riverbayenergy.example,0,,1,1
+P-03229,Lantern & Coe,Alex Ruiz,VP Finance,alex.ruiz@lanterncoe.example,0,,0,1
+P-03231,Lantern & Coe,Leah Petrov,CFO,leah.petrov@lanterncoe.example,0,,1,1
+P-03233,Lantern & Coe,Peter Qureshi,General Counsel,peter.qureshi@lanterncoe.example,0,,1,1
+P-03235,Lantern & Coe,Amara Rossi,Controller,amara.rossi@lanterncoe.example,0,,0,1
+P-03237,Lantern & Coe,Seth Silva,Chief Accounting Officer,seth.silva@lanterncoe.example,0,,0,1
+P-03239,Lantern & Coe,Bianca Tanaka,CEO,bianca.tanaka@lanterncoe.example,0,,0,1
+P-03241,Lantern & Coe,Carlos Ueda,"Chair, Audit Committee",carlos.ueda@lanterncoe.example,0,,1,1
+P-03243,Lantern & Coe,Dalia Vargas,Treasurer,dalia.vargas@lanterncoe.example,0,,0,1
+P-03245,Lantern & Coe,Edwin Walsh,VP Procurement,edwin.walsh@lanterncoe.example,0,,0,1
+P-03247,Lantern & Coe,Farah Xu,Director of Internal Audit,farah.xu@lanterncoe.example,0,,0,1
+P-03249,Lantern & Coe,Owen Yilmaz,Finance Manager,owen.yilmaz@lanterncoe.example,0,,0,1
+P-03251,Lantern & Coe,Ingrid Zamora,Chief Information Officer,ingrid.zamora@lanterncoe.example,0,,0,1
+P-03253,Lantern & Coe,Jamal Archer,Head of Compliance,jamal.archer@lanterncoe.example,0,,0,1
+P-03255,Lantern & Coe,Keiko Bell,Outside counsel,keiko.bell@lanterncoe.example,0,,1,1
+P-03257,Lantern & Coe,Lucas Clarke,Technology partner,lucas.clarke@lanterncoe.example,0,,1,1
+P-03258,Lantern & Coe,Mei Duarte,Independent consultant,mei.duarte@lanterncoe.example,0,,1,1
+P-03259,Barrow Kiln Studios,Simon Engel,CFO,simon.engel@barrowkilnstudios.example,0,,1,1
+P-03261,Nash & Pinion,Henrik Santos,CFO,henrik.santos@nashpinion.example,0,,1,1

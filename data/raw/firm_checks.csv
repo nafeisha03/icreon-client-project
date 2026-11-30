@@ -1,0 +1,315 @@
+check_id,company_name,opportunity_id,check_type,status,occurred_at,received_at,detail
+CK-00008,ABC Corp,ACC-001-1,acceptance,opened,2025-10-24,2025-10-24,Acceptance opened.
+CK-00009,ABC Corp,ACC-001-1,acceptance,cleared,2025-10-28,2025-10-28,Acceptance cleared.
+CK-00010,ABC Corp,ACC-001-1,conflict,opened,2025-10-24,2025-10-24,Conflict check opened.
+CK-00011,ABC Corp,ACC-001-1,conflict,cleared,2025-10-29,2025-10-29,Conflict check cleared.
+CK-00030,Ivenbrook Energy,ACC-002-1,acceptance,opened,2025-12-30,2025-12-30,Acceptance opened.
+CK-00031,Ivenbrook Energy,ACC-002-1,acceptance,cleared,2026-01-03,2026-01-03,Acceptance cleared.
+CK-00032,Ivenbrook Energy,ACC-002-1,conflict,opened,2025-12-30,2025-12-30,Conflict check opened.
+CK-00033,Ivenbrook Energy,ACC-002-1,conflict,cleared,2026-01-04,2026-01-04,Conflict check cleared.
+CK-00050,Alcott Insurance,ACC-003-1,acceptance,opened,2025-05-01,2025-05-01,Acceptance opened.
+CK-00051,Alcott Insurance,ACC-003-1,acceptance,cleared,2025-05-05,2025-05-05,Acceptance cleared.
+CK-00052,Alcott Insurance,ACC-003-1,conflict,opened,2025-05-01,2025-05-01,Conflict check opened.
+CK-00053,Alcott Insurance,ACC-003-1,conflict,cleared,2025-05-06,2025-05-06,Conflict check cleared.
+CK-00066,Pellam Industries,ACC-004-1,acceptance,opened,2025-06-17,2025-06-17,Acceptance opened.
+CK-00067,Pellam Industries,ACC-004-1,acceptance,cleared,2025-06-21,2025-06-21,Acceptance cleared.
+CK-00068,Pellam Industries,ACC-004-1,conflict,opened,2025-06-17,2025-06-17,Conflict check opened.
+CK-00069,Pellam Industries,ACC-004-1,conflict,cleared,2025-06-22,2025-06-22,Conflict check cleared.
+CK-00070,Pellam Industries,ACC-004-1,independence,opened,2025-06-17,2025-06-17,Independence check opened.
+CK-00071,Pellam Industries,ACC-004-1,independence,blocked,2025-06-27,2025-06-27,Audit client. Advisory work is off limits.
+CK-00077,Hart & Voss Logistics,ACC-005-1,acceptance,opened,2026-06-25,2026-06-25,Acceptance opened.
+CK-00078,Hart & Voss Logistics,ACC-005-1,acceptance,cleared,2026-06-29,2026-06-29,Acceptance cleared.
+CK-00079,Hart & Voss Logistics,ACC-005-1,conflict,opened,2026-06-25,2026-06-25,Conflict check opened.
+CK-00080,Hart & Voss Logistics,ACC-005-1,conflict,open,2026-06-30,2026-06-30,The conflict check is still open.
+CK-00088,Sable Harbor Bank,ACC-006-1,acceptance,opened,2026-05-01,2026-05-01,Acceptance opened.
+CK-00089,Sable Harbor Bank,ACC-006-1,acceptance,held,2026-05-05,2026-05-05,Acceptance is still open.
+CK-00090,Sable Harbor Bank,ACC-006-1,conflict,opened,2026-05-01,2026-05-01,Conflict check opened.
+CK-00091,Sable Harbor Bank,ACC-006-1,conflict,cleared,2026-05-06,2026-05-06,Conflict check cleared.
+CK-00103,Quarry Health System,ACC-007-1,acceptance,opened,2026-04-03,2026-04-03,Acceptance opened.
+CK-00104,Quarry Health System,ACC-007-1,acceptance,cleared,2026-04-07,2026-04-07,Acceptance cleared.
+CK-00105,Quarry Health System,ACC-007-1,conflict,opened,2026-04-03,2026-04-03,Conflict check opened.
+CK-00106,Quarry Health System,ACC-007-1,conflict,cleared,2026-04-08,2026-04-08,Conflict check cleared.
+CK-00118,Redcedar Municipal,ACC-008-1,acceptance,opened,2025-10-30,2025-10-30,Acceptance opened.
+CK-00119,Redcedar Municipal,ACC-008-1,acceptance,cleared,2025-11-03,2025-11-03,Acceptance cleared.
+CK-00120,Redcedar Municipal,ACC-008-1,conflict,opened,2025-10-30,2025-10-30,Conflict check opened.
+CK-00121,Redcedar Municipal,ACC-008-1,conflict,cleared,2025-11-04,2025-11-04,Conflict check cleared.
+CK-00130,Brightspan Utilities,ACC-009-1,acceptance,opened,2025-04-01,2025-04-01,Acceptance opened.
+CK-00131,Brightspan Utilities,ACC-009-1,acceptance,cleared,2025-04-05,2025-04-05,Acceptance cleared.
+CK-00132,Brightspan Utilities,ACC-009-1,conflict,opened,2025-04-01,2025-04-01,Conflict check opened.
+CK-00133,Brightspan Utilities,ACC-009-1,conflict,cleared,2025-04-06,2025-04-06,Conflict check cleared.
+CK-00147,Marrow Street Holdings,ACC-010-1,acceptance,opened,2026-04-13,2026-04-13,Acceptance opened.
+CK-00148,Marrow Street Holdings,ACC-010-1,acceptance,cleared,2026-04-17,2026-04-17,Acceptance cleared.
+CK-00149,Marrow Street Holdings,ACC-010-1,conflict,opened,2026-04-13,2026-04-13,Conflict check opened.
+CK-00150,Marrow Street Holdings,ACC-010-1,conflict,cleared,2026-04-18,2026-04-18,Conflict check cleared.
+CK-00151,Marrow Street Holdings,ACC-010-1,independence,opened,2026-04-13,2026-04-13,Independence check opened.
+CK-00152,Marrow Street Holdings,ACC-010-1,independence,cleared,2026-04-19,2026-04-19,Independence cleared.
+CK-00167,Drumlin Foods,ACC-013-1,acceptance,opened,2026-05-27,2026-05-27,Acceptance opened.
+CK-00168,Drumlin Foods,ACC-013-1,acceptance,cleared,2026-05-31,2026-05-31,Acceptance cleared.
+CK-00169,Drumlin Foods,ACC-013-1,conflict,opened,2026-05-27,2026-05-27,Conflict check opened.
+CK-00170,Drumlin Foods,ACC-013-1,conflict,cleared,2026-06-01,2026-06-01,Conflict check cleared.
+CK-00175,Keswick Retail Group,ACC-014-1,acceptance,opened,2026-05-01,2026-05-01,Acceptance opened.
+CK-00176,Keswick Retail Group,ACC-014-1,acceptance,cleared,2026-05-05,2026-05-05,Acceptance cleared.
+CK-00177,Keswick Retail Group,ACC-014-1,conflict,opened,2026-05-01,2026-05-01,Conflict check opened.
+CK-00178,Keswick Retail Group,ACC-014-1,conflict,cleared,2026-05-06,2026-05-06,Conflict check cleared.
+CK-00210,Latefile Industries,ACC-031-1,acceptance,opened,2025-08-01,2025-08-01,Acceptance opened.
+CK-00211,Latefile Industries,ACC-031-1,acceptance,cleared,2025-08-05,2025-08-05,Acceptance cleared.
+CK-00212,Latefile Industries,ACC-031-1,conflict,opened,2025-08-01,2025-08-01,Conflict check opened.
+CK-00213,Latefile Industries,ACC-031-1,conflict,cleared,2025-08-06,2025-08-06,Conflict check cleared.
+CK-00226,Reasonless Logistics,ACC-034-1,acceptance,opened,2026-01-21,2026-01-21,Acceptance opened.
+CK-00227,Reasonless Logistics,ACC-034-1,acceptance,cleared,2026-01-25,2026-01-25,Acceptance cleared.
+CK-00228,Reasonless Logistics,ACC-034-1,conflict,opened,2026-01-21,2026-01-21,Conflict check opened.
+CK-00229,Reasonless Logistics,ACC-034-1,conflict,cleared,2026-01-26,2026-01-26,Conflict check cleared.
+CK-00236,Umber Transit Authority,ACC-036-1,acceptance,opened,2025-10-22,2025-10-22,Acceptance opened.
+CK-00237,Umber Transit Authority,ACC-036-1,acceptance,cleared,2025-10-26,2025-10-26,Acceptance cleared.
+CK-00238,Umber Transit Authority,ACC-036-1,conflict,opened,2025-10-22,2025-10-22,Conflict check opened.
+CK-00239,Umber Transit Authority,ACC-036-1,conflict,cleared,2025-10-27,2025-10-27,Conflict check cleared.
+CK-00247,Elm & Darrow,ACC-040-1,acceptance,opened,2025-06-13,2025-06-13,Acceptance opened.
+CK-00248,Elm & Darrow,ACC-040-1,acceptance,cleared,2025-06-17,2025-06-17,Acceptance cleared.
+CK-00249,Elm & Darrow,ACC-040-1,conflict,opened,2025-06-13,2025-06-13,Conflict check opened.
+CK-00250,Elm & Darrow,ACC-040-1,conflict,cleared,2025-06-18,2025-06-18,Conflict check cleared.
+CK-00251,Elm & Darrow,ACC-040-1,independence,opened,2025-06-13,2025-06-13,Independence check opened.
+CK-00252,Elm & Darrow,ACC-040-1,independence,cleared,2025-06-19,2025-06-19,Independence cleared.
+CK-00273,North Harbor Mills,ACC-023-1,acceptance,opened,2025-05-05,2025-05-05,Acceptance opened.
+CK-00274,North Harbor Mills,ACC-023-1,acceptance,cleared,2025-05-09,2025-05-09,Acceptance cleared.
+CK-00275,North Harbor Mills,ACC-023-1,conflict,opened,2025-05-05,2025-05-05,Conflict check opened.
+CK-00276,North Harbor Mills,ACC-023-1,conflict,cleared,2025-05-10,2025-05-10,Conflict check cleared.
+CK-00277,North Harbor Mills,ACC-023-1,independence,opened,2025-05-05,2025-05-05,Independence check opened.
+CK-00278,North Harbor Mills,ACC-023-1,independence,cleared,2025-05-11,2025-05-11,Independence cleared.
+CK-00290,North Field Systems,ACC-024-1,acceptance,opened,2025-05-16,2025-05-16,Acceptance opened.
+CK-00291,North Field Systems,ACC-024-1,acceptance,cleared,2025-05-20,2025-05-20,Acceptance cleared.
+CK-00292,North Field Systems,ACC-024-1,conflict,opened,2025-05-16,2025-05-16,Conflict check opened.
+CK-00293,North Field Systems,ACC-024-1,conflict,cleared,2025-05-21,2025-05-21,Conflict check cleared.
+CK-00294,North Field Systems,ACC-024-1,independence,opened,2025-05-16,2025-05-16,Independence check opened.
+CK-00295,North Field Systems,ACC-024-1,independence,cleared,2025-05-22,2025-05-22,Independence cleared.
+CK-00307,North Peak Health,ACC-025-1,acceptance,opened,2025-05-27,2025-05-27,Acceptance opened.
+CK-00308,North Peak Health,ACC-025-1,acceptance,cleared,2025-05-31,2025-05-31,Acceptance cleared.
+CK-00309,North Peak Health,ACC-025-1,conflict,opened,2025-05-27,2025-05-27,Conflict check opened.
+CK-00310,North Peak Health,ACC-025-1,conflict,cleared,2025-06-01,2025-06-01,Conflict check cleared.
+CK-00311,North Peak Health,ACC-025-1,independence,opened,2025-05-27,2025-05-27,Independence check opened.
+CK-00312,North Peak Health,ACC-025-1,independence,cleared,2025-06-02,2025-06-02,Independence cleared.
+CK-00324,North Line Bank,ACC-026-1,acceptance,opened,2025-06-07,2025-06-07,Acceptance opened.
+CK-00325,North Line Bank,ACC-026-1,acceptance,cleared,2025-06-11,2025-06-11,Acceptance cleared.
+CK-00326,North Line Bank,ACC-026-1,conflict,opened,2025-06-07,2025-06-07,Conflict check opened.
+CK-00327,North Line Bank,ACC-026-1,conflict,cleared,2025-06-12,2025-06-12,Conflict check cleared.
+CK-00328,North Line Bank,ACC-026-1,independence,opened,2025-06-07,2025-06-07,Independence check opened.
+CK-00329,North Line Bank,ACC-026-1,independence,cleared,2025-06-13,2025-06-13,Independence cleared.
+CK-00340,North Road Logistics,ACC-027-1,acceptance,opened,2025-06-18,2025-06-18,Acceptance opened.
+CK-00341,North Road Logistics,ACC-027-1,acceptance,cleared,2025-06-22,2025-06-22,Acceptance cleared.
+CK-00342,North Road Logistics,ACC-027-1,conflict,opened,2025-06-18,2025-06-18,Conflict check opened.
+CK-00343,North Road Logistics,ACC-027-1,conflict,cleared,2025-06-23,2025-06-23,Conflict check cleared.
+CK-00344,North Road Logistics,ACC-027-1,independence,opened,2025-06-18,2025-06-18,Independence check opened.
+CK-00345,North Road Logistics,ACC-027-1,independence,cleared,2025-06-24,2025-06-24,Independence cleared.
+CK-00356,North Bay Energy,ACC-028-1,acceptance,opened,2025-06-29,2025-06-29,Acceptance opened.
+CK-00357,North Bay Energy,ACC-028-1,acceptance,cleared,2025-07-03,2025-07-03,Acceptance cleared.
+CK-00358,North Bay Energy,ACC-028-1,conflict,opened,2025-06-29,2025-06-29,Conflict check opened.
+CK-00359,North Bay Energy,ACC-028-1,conflict,cleared,2025-07-04,2025-07-04,Conflict check cleared.
+CK-00360,North Bay Energy,ACC-028-1,independence,opened,2025-06-29,2025-06-29,Independence check opened.
+CK-00361,North Bay Energy,ACC-028-1,independence,cleared,2025-07-05,2025-07-05,Independence cleared.
+CK-00372,North Park Foods,ACC-029-1,acceptance,opened,2025-07-10,2025-07-10,Acceptance opened.
+CK-00373,North Park Foods,ACC-029-1,acceptance,cleared,2025-07-14,2025-07-14,Acceptance cleared.
+CK-00374,North Park Foods,ACC-029-1,conflict,opened,2025-07-10,2025-07-10,Conflict check opened.
+CK-00375,North Park Foods,ACC-029-1,conflict,cleared,2025-07-15,2025-07-15,Conflict check cleared.
+CK-00376,North Park Foods,ACC-029-1,independence,opened,2025-07-10,2025-07-10,Independence check opened.
+CK-00377,North Park Foods,ACC-029-1,independence,cleared,2025-07-16,2025-07-16,Independence cleared.
+CK-00388,North Gate Retail,ACC-030-1,acceptance,opened,2025-07-21,2025-07-21,Acceptance opened.
+CK-00389,North Gate Retail,ACC-030-1,acceptance,cleared,2025-07-25,2025-07-25,Acceptance cleared.
+CK-00390,North Gate Retail,ACC-030-1,conflict,opened,2025-07-21,2025-07-21,Conflict check opened.
+CK-00391,North Gate Retail,ACC-030-1,conflict,cleared,2025-07-26,2025-07-26,Conflict check cleared.
+CK-00392,North Gate Retail,ACC-030-1,independence,opened,2025-07-21,2025-07-21,Independence check opened.
+CK-00393,North Gate Retail,ACC-030-1,independence,cleared,2025-07-27,2025-07-27,Independence cleared.
+CK-00404,North Hill Mining,ACC-035-1,acceptance,opened,2025-03-18,2025-03-18,Acceptance opened.
+CK-00405,North Hill Mining,ACC-035-1,acceptance,cleared,2025-03-22,2025-03-22,Acceptance cleared.
+CK-00406,North Hill Mining,ACC-035-1,conflict,opened,2025-03-18,2025-03-18,Conflict check opened.
+CK-00407,North Hill Mining,ACC-035-1,conflict,cleared,2025-03-23,2025-03-23,Conflict check cleared.
+CK-00408,North Hill Mining,ACC-035-1,independence,opened,2025-03-18,2025-03-18,Independence check opened.
+CK-00409,North Hill Mining,ACC-035-1,independence,cleared,2025-03-24,2025-03-24,Independence cleared.
+CK-00421,North Wood Holdings,ACC-037-1,acceptance,opened,2025-04-09,2025-04-09,Acceptance opened.
+CK-00422,North Wood Holdings,ACC-037-1,acceptance,cleared,2025-04-13,2025-04-13,Acceptance cleared.
+CK-00423,North Wood Holdings,ACC-037-1,conflict,opened,2025-04-09,2025-04-09,Conflict check opened.
+CK-00424,North Wood Holdings,ACC-037-1,conflict,cleared,2025-04-14,2025-04-14,Conflict check cleared.
+CK-00425,North Wood Holdings,ACC-037-1,independence,opened,2025-04-09,2025-04-09,Independence check opened.
+CK-00426,North Wood Holdings,ACC-037-1,independence,cleared,2025-04-15,2025-04-15,Independence cleared.
+CK-00435,North Shore Software,ACC-038-1,acceptance,opened,2025-04-20,2025-04-20,Acceptance opened.
+CK-00436,North Shore Software,ACC-038-1,acceptance,cleared,2025-04-24,2025-04-24,Acceptance cleared.
+CK-00437,North Shore Software,ACC-038-1,conflict,opened,2025-04-20,2025-04-20,Conflict check opened.
+CK-00438,North Shore Software,ACC-038-1,conflict,cleared,2025-04-25,2025-04-25,Conflict check cleared.
+CK-00439,North Shore Software,ACC-038-1,independence,opened,2025-04-20,2025-04-20,Independence check opened.
+CK-00440,North Shore Software,ACC-038-1,independence,cleared,2025-04-26,2025-04-26,Independence cleared.
+CK-00449,North Glen Clinics,ACC-039-1,acceptance,opened,2025-05-01,2025-05-01,Acceptance opened.
+CK-00450,North Glen Clinics,ACC-039-1,acceptance,cleared,2025-05-05,2025-05-05,Acceptance cleared.
+CK-00451,North Glen Clinics,ACC-039-1,conflict,opened,2025-05-01,2025-05-01,Conflict check opened.
+CK-00452,North Glen Clinics,ACC-039-1,conflict,cleared,2025-05-06,2025-05-06,Conflict check cleared.
+CK-00453,North Glen Clinics,ACC-039-1,independence,opened,2025-05-01,2025-05-01,Independence check opened.
+CK-00454,North Glen Clinics,ACC-039-1,independence,cleared,2025-05-07,2025-05-07,Independence cleared.
+CK-00466,South Harbor Mills,ACC-042-1,acceptance,opened,2025-06-03,2025-06-03,Acceptance opened.
+CK-00467,South Harbor Mills,ACC-042-1,acceptance,cleared,2025-06-07,2025-06-07,Acceptance cleared.
+CK-00468,South Harbor Mills,ACC-042-1,conflict,opened,2025-06-03,2025-06-03,Conflict check opened.
+CK-00469,South Harbor Mills,ACC-042-1,conflict,cleared,2025-06-08,2025-06-08,Conflict check cleared.
+CK-00470,South Harbor Mills,ACC-042-1,independence,opened,2025-06-03,2025-06-03,Independence check opened.
+CK-00471,South Harbor Mills,ACC-042-1,independence,cleared,2025-06-09,2025-06-09,Independence cleared.
+CK-00485,South Field Systems,ACC-043-1,acceptance,opened,2025-06-14,2025-06-14,Acceptance opened.
+CK-00486,South Field Systems,ACC-043-1,acceptance,cleared,2025-06-18,2025-06-18,Acceptance cleared.
+CK-00487,South Field Systems,ACC-043-1,conflict,opened,2025-06-14,2025-06-14,Conflict check opened.
+CK-00488,South Field Systems,ACC-043-1,conflict,cleared,2025-06-19,2025-06-19,Conflict check cleared.
+CK-00489,South Field Systems,ACC-043-1,independence,opened,2025-06-14,2025-06-14,Independence check opened.
+CK-00490,South Field Systems,ACC-043-1,independence,cleared,2025-06-20,2025-06-20,Independence cleared.
+CK-00504,South Peak Health,ACC-044-1,acceptance,opened,2025-06-25,2025-06-25,Acceptance opened.
+CK-00505,South Peak Health,ACC-044-1,acceptance,cleared,2025-06-29,2025-06-29,Acceptance cleared.
+CK-00506,South Peak Health,ACC-044-1,conflict,opened,2025-06-25,2025-06-25,Conflict check opened.
+CK-00507,South Peak Health,ACC-044-1,conflict,cleared,2025-06-30,2025-06-30,Conflict check cleared.
+CK-00508,South Peak Health,ACC-044-1,independence,opened,2025-06-25,2025-06-25,Independence check opened.
+CK-00509,South Peak Health,ACC-044-1,independence,cleared,2025-07-01,2025-07-01,Independence cleared.
+CK-00518,South Line Bank,ACC-045-1,acceptance,opened,2025-07-06,2025-07-06,Acceptance opened.
+CK-00519,South Line Bank,ACC-045-1,acceptance,cleared,2025-07-10,2025-07-10,Acceptance cleared.
+CK-00520,South Line Bank,ACC-045-1,conflict,opened,2025-07-06,2025-07-06,Conflict check opened.
+CK-00521,South Line Bank,ACC-045-1,conflict,cleared,2025-07-11,2025-07-11,Conflict check cleared.
+CK-00522,South Line Bank,ACC-045-1,independence,opened,2025-07-06,2025-07-06,Independence check opened.
+CK-00523,South Line Bank,ACC-045-1,independence,cleared,2025-07-12,2025-07-12,Independence cleared.
+CK-00532,South Road Logistics,ACC-046-1,acceptance,opened,2025-07-17,2025-07-17,Acceptance opened.
+CK-00533,South Road Logistics,ACC-046-1,acceptance,cleared,2025-07-21,2025-07-21,Acceptance cleared.
+CK-00534,South Road Logistics,ACC-046-1,conflict,opened,2025-07-17,2025-07-17,Conflict check opened.
+CK-00535,South Road Logistics,ACC-046-1,conflict,cleared,2025-07-22,2025-07-22,Conflict check cleared.
+CK-00536,South Road Logistics,ACC-046-1,independence,opened,2025-07-17,2025-07-17,Independence check opened.
+CK-00537,South Road Logistics,ACC-046-1,independence,cleared,2025-07-23,2025-07-23,Independence cleared.
+CK-00548,South Bay Energy,ACC-047-1,acceptance,opened,2025-07-14,2025-07-14,Acceptance opened.
+CK-00549,South Bay Energy,ACC-047-1,acceptance,cleared,2025-07-18,2025-07-18,Acceptance cleared.
+CK-00550,South Bay Energy,ACC-047-1,conflict,opened,2025-07-14,2025-07-14,Conflict check opened.
+CK-00551,South Bay Energy,ACC-047-1,conflict,cleared,2025-07-19,2025-07-19,Conflict check cleared.
+CK-00552,South Bay Energy,ACC-047-1,independence,opened,2025-07-14,2025-07-14,Independence check opened.
+CK-00553,South Bay Energy,ACC-047-1,independence,cleared,2025-07-20,2025-07-20,Independence cleared.
+CK-00561,South Park Foods,ACC-048-1,acceptance,opened,2025-07-25,2025-07-25,Acceptance opened.
+CK-00562,South Park Foods,ACC-048-1,acceptance,cleared,2025-07-29,2025-07-29,Acceptance cleared.
+CK-00563,South Park Foods,ACC-048-1,conflict,opened,2025-07-25,2025-07-25,Conflict check opened.
+CK-00564,South Park Foods,ACC-048-1,conflict,cleared,2025-07-30,2025-07-30,Conflict check cleared.
+CK-00565,South Park Foods,ACC-048-1,independence,opened,2025-07-25,2025-07-25,Independence check opened.
+CK-00566,South Park Foods,ACC-048-1,independence,cleared,2025-07-31,2025-07-31,Independence cleared.
+CK-00573,South Wood Holdings,ACC-051-1,acceptance,opened,2025-06-04,2025-06-04,Acceptance opened.
+CK-00574,South Wood Holdings,ACC-051-1,acceptance,cleared,2025-06-08,2025-06-08,Acceptance cleared.
+CK-00575,South Wood Holdings,ACC-051-1,conflict,opened,2025-06-04,2025-06-04,Conflict check opened.
+CK-00576,South Wood Holdings,ACC-051-1,conflict,cleared,2025-06-09,2025-06-09,Conflict check cleared.
+CK-00586,South Shore Software,ACC-052-1,acceptance,opened,2025-06-25,2025-06-25,Acceptance opened.
+CK-00587,South Shore Software,ACC-052-1,acceptance,cleared,2025-06-29,2025-06-29,Acceptance cleared.
+CK-00588,South Shore Software,ACC-052-1,conflict,opened,2025-06-25,2025-06-25,Conflict check opened.
+CK-00589,South Shore Software,ACC-052-1,conflict,cleared,2025-06-30,2025-06-30,Conflict check cleared.
+CK-00599,South Glen Clinics,ACC-053-1,acceptance,opened,2025-07-16,2025-07-16,Acceptance opened.
+CK-00600,South Glen Clinics,ACC-053-1,acceptance,cleared,2025-07-20,2025-07-20,Acceptance cleared.
+CK-00601,South Glen Clinics,ACC-053-1,conflict,opened,2025-07-16,2025-07-16,Conflict check opened.
+CK-00602,South Glen Clinics,ACC-053-1,conflict,cleared,2025-07-21,2025-07-21,Conflict check cleared.
+CK-00612,Silver Harbor Mills,ACC-054-1,acceptance,opened,2025-01-29,2025-01-29,Acceptance opened.
+CK-00613,Silver Harbor Mills,ACC-054-1,acceptance,cleared,2025-02-02,2025-02-02,Acceptance cleared.
+CK-00614,Silver Harbor Mills,ACC-054-1,conflict,opened,2025-01-29,2025-01-29,Conflict check opened.
+CK-00615,Silver Harbor Mills,ACC-054-1,conflict,cleared,2025-02-03,2025-02-03,Conflict check cleared.
+CK-00625,Silver Field Systems,ACC-055-1,acceptance,opened,2025-02-19,2025-02-19,Acceptance opened.
+CK-00626,Silver Field Systems,ACC-055-1,acceptance,cleared,2025-02-23,2025-02-23,Acceptance cleared.
+CK-00627,Silver Field Systems,ACC-055-1,conflict,opened,2025-02-19,2025-02-19,Conflict check opened.
+CK-00628,Silver Field Systems,ACC-055-1,conflict,cleared,2025-02-24,2025-02-24,Conflict check cleared.
+CK-00635,Silver Peak Health,ACC-056-1,acceptance,opened,2025-03-12,2025-03-12,Acceptance opened.
+CK-00636,Silver Peak Health,ACC-056-1,acceptance,cleared,2025-03-16,2025-03-16,Acceptance cleared.
+CK-00637,Silver Peak Health,ACC-056-1,conflict,opened,2025-03-12,2025-03-12,Conflict check opened.
+CK-00638,Silver Peak Health,ACC-056-1,conflict,cleared,2025-03-17,2025-03-17,Conflict check cleared.
+CK-00649,Silver Bay Energy,ACC-059-1,acceptance,opened,2025-05-14,2025-05-14,Acceptance opened.
+CK-00650,Silver Bay Energy,ACC-059-1,acceptance,cleared,2025-05-18,2025-05-18,Acceptance cleared.
+CK-00651,Silver Bay Energy,ACC-059-1,conflict,opened,2025-05-14,2025-05-14,Conflict check opened.
+CK-00652,Silver Bay Energy,ACC-059-1,conflict,cleared,2025-05-19,2025-05-19,Conflict check cleared.
+CK-00662,Silver Park Foods,ACC-060-1,acceptance,opened,2025-06-04,2025-06-04,Acceptance opened.
+CK-00663,Silver Park Foods,ACC-060-1,acceptance,cleared,2025-06-08,2025-06-08,Acceptance cleared.
+CK-00664,Silver Park Foods,ACC-060-1,conflict,opened,2025-06-04,2025-06-04,Conflict check opened.
+CK-00665,Silver Park Foods,ACC-060-1,conflict,cleared,2025-06-09,2025-06-09,Conflict check cleared.
+CK-00675,Silver Gate Retail,ACC-061-1,acceptance,opened,2025-06-25,2025-06-25,Acceptance opened.
+CK-00676,Silver Gate Retail,ACC-061-1,acceptance,cleared,2025-06-29,2025-06-29,Acceptance cleared.
+CK-00677,Silver Gate Retail,ACC-061-1,conflict,opened,2025-06-25,2025-06-25,Conflict check opened.
+CK-00678,Silver Gate Retail,ACC-061-1,conflict,cleared,2025-06-30,2025-06-30,Conflict check cleared.
+CK-00688,Silver Hill Mining,ACC-062-1,acceptance,opened,2025-07-16,2025-07-16,Acceptance opened.
+CK-00689,Silver Hill Mining,ACC-062-1,acceptance,cleared,2025-07-20,2025-07-20,Acceptance cleared.
+CK-00690,Silver Hill Mining,ACC-062-1,conflict,opened,2025-07-16,2025-07-16,Conflict check opened.
+CK-00691,Silver Hill Mining,ACC-062-1,conflict,cleared,2025-07-21,2025-07-21,Conflict check cleared.
+CK-00702,Silver Wood Holdings,ACC-063-1,acceptance,opened,2025-01-29,2025-01-29,Acceptance opened.
+CK-00703,Silver Wood Holdings,ACC-063-1,acceptance,cleared,2025-02-02,2025-02-02,Acceptance cleared.
+CK-00704,Silver Wood Holdings,ACC-063-1,conflict,opened,2025-01-29,2025-01-29,Conflict check opened.
+CK-00705,Silver Wood Holdings,ACC-063-1,conflict,cleared,2025-02-03,2025-02-03,Conflict check cleared.
+CK-00718,Silver Shore Software,ACC-064-1,acceptance,opened,2025-07-29,2025-07-29,Acceptance opened.
+CK-00719,Silver Shore Software,ACC-064-1,acceptance,cleared,2025-08-02,2025-08-02,Acceptance cleared.
+CK-00720,Silver Shore Software,ACC-064-1,conflict,opened,2025-07-29,2025-07-29,Conflict check opened.
+CK-00721,Silver Shore Software,ACC-064-1,conflict,cleared,2025-08-03,2025-08-03,Conflict check cleared.
+CK-00722,Silver Shore Software,ACC-064-1,independence,opened,2025-07-29,2025-07-29,Independence check opened.
+CK-00723,Silver Shore Software,ACC-064-1,independence,cleared,2025-08-04,2025-08-04,Independence cleared.
+CK-00732,Silver Glen Clinics,ACC-065-1,acceptance,opened,2025-08-09,2025-08-09,Acceptance opened.
+CK-00733,Silver Glen Clinics,ACC-065-1,acceptance,cleared,2025-08-13,2025-08-13,Acceptance cleared.
+CK-00734,Silver Glen Clinics,ACC-065-1,conflict,opened,2025-08-09,2025-08-09,Conflict check opened.
+CK-00735,Silver Glen Clinics,ACC-065-1,conflict,cleared,2025-08-14,2025-08-14,Conflict check cleared.
+CK-00736,Silver Glen Clinics,ACC-065-1,independence,opened,2025-08-09,2025-08-09,Independence check opened.
+CK-00737,Silver Glen Clinics,ACC-065-1,independence,cleared,2025-08-15,2025-08-15,Independence cleared.
+CK-00744,Golden Harbor Mills,ACC-066-1,acceptance,opened,2025-02-21,2025-02-21,Acceptance opened.
+CK-00745,Golden Harbor Mills,ACC-066-1,acceptance,cleared,2025-02-25,2025-02-25,Acceptance cleared.
+CK-00746,Golden Harbor Mills,ACC-066-1,conflict,opened,2025-02-21,2025-02-21,Conflict check opened.
+CK-00747,Golden Harbor Mills,ACC-066-1,conflict,cleared,2025-02-26,2025-02-26,Conflict check cleared.
+CK-00748,Golden Harbor Mills,ACC-066-1,independence,opened,2025-02-21,2025-02-21,Independence check opened.
+CK-00749,Golden Harbor Mills,ACC-066-1,independence,cleared,2025-02-27,2025-02-27,Independence cleared.
+CK-00759,Golden Field Systems,ACC-067-1,acceptance,opened,2025-02-18,2025-02-18,Acceptance opened.
+CK-00760,Golden Field Systems,ACC-067-1,acceptance,cleared,2025-02-22,2025-02-22,Acceptance cleared.
+CK-00761,Golden Field Systems,ACC-067-1,conflict,opened,2025-02-18,2025-02-18,Conflict check opened.
+CK-00762,Golden Field Systems,ACC-067-1,conflict,cleared,2025-02-23,2025-02-23,Conflict check cleared.
+CK-00763,Golden Field Systems,ACC-067-1,independence,opened,2025-02-18,2025-02-18,Independence check opened.
+CK-00764,Golden Field Systems,ACC-067-1,independence,cleared,2025-02-24,2025-02-24,Independence cleared.
+CK-00771,Golden Peak Health,ACC-068-1,acceptance,opened,2025-03-01,2025-03-01,Acceptance opened.
+CK-00772,Golden Peak Health,ACC-068-1,acceptance,cleared,2025-03-05,2025-03-05,Acceptance cleared.
+CK-00773,Golden Peak Health,ACC-068-1,conflict,opened,2025-03-01,2025-03-01,Conflict check opened.
+CK-00774,Golden Peak Health,ACC-068-1,conflict,cleared,2025-03-06,2025-03-06,Conflict check cleared.
+CK-00775,Golden Peak Health,ACC-068-1,independence,opened,2025-03-01,2025-03-01,Independence check opened.
+CK-00776,Golden Peak Health,ACC-068-1,independence,cleared,2025-03-07,2025-03-07,Independence cleared.
+CK-00784,Golden Hill Mining,ACC-074-1,acceptance,opened,2025-04-18,2025-04-18,Acceptance opened.
+CK-00785,Golden Hill Mining,ACC-074-1,acceptance,cleared,2025-04-22,2025-04-22,Acceptance cleared.
+CK-00786,Golden Hill Mining,ACC-074-1,conflict,opened,2025-04-18,2025-04-18,Conflict check opened.
+CK-00787,Golden Hill Mining,ACC-074-1,conflict,cleared,2025-04-23,2025-04-23,Conflict check cleared.
+CK-00792,Golden Wood Holdings,ACC-075-1,acceptance,opened,2025-04-19,2025-04-19,Acceptance opened.
+CK-00793,Golden Wood Holdings,ACC-075-1,acceptance,cleared,2025-04-23,2025-04-23,Acceptance cleared.
+CK-00794,Golden Wood Holdings,ACC-075-1,conflict,opened,2025-04-19,2025-04-19,Conflict check opened.
+CK-00795,Golden Wood Holdings,ACC-075-1,conflict,cleared,2025-04-24,2025-04-24,Conflict check cleared.
+CK-00800,Golden Shore Software,ACC-076-1,acceptance,opened,2025-04-20,2025-04-20,Acceptance opened.
+CK-00801,Golden Shore Software,ACC-076-1,acceptance,cleared,2025-04-24,2025-04-24,Acceptance cleared.
+CK-00802,Golden Shore Software,ACC-076-1,conflict,opened,2025-04-20,2025-04-20,Conflict check opened.
+CK-00803,Golden Shore Software,ACC-076-1,conflict,cleared,2025-04-25,2025-04-25,Conflict check cleared.
+CK-00808,Golden Glen Clinics,ACC-077-1,acceptance,opened,2025-04-21,2025-04-21,Acceptance opened.
+CK-00809,Golden Glen Clinics,ACC-077-1,acceptance,cleared,2025-04-25,2025-04-25,Acceptance cleared.
+CK-00810,Golden Glen Clinics,ACC-077-1,conflict,opened,2025-04-21,2025-04-21,Conflict check opened.
+CK-00811,Golden Glen Clinics,ACC-077-1,conflict,cleared,2025-04-26,2025-04-26,Conflict check cleared.
+CK-00822,Blue Harbor Mills,ACC-078-1,acceptance,opened,2025-07-13,2025-07-13,Acceptance opened.
+CK-00823,Blue Harbor Mills,ACC-078-1,acceptance,cleared,2025-07-17,2025-07-17,Acceptance cleared.
+CK-00824,Blue Harbor Mills,ACC-078-1,conflict,opened,2025-07-13,2025-07-13,Conflict check opened.
+CK-00825,Blue Harbor Mills,ACC-078-1,conflict,cleared,2025-07-18,2025-07-18,Conflict check cleared.
+CK-00835,Blue Field Systems,ACC-079-1,acceptance,opened,2025-07-24,2025-07-24,Acceptance opened.
+CK-00836,Blue Field Systems,ACC-079-1,acceptance,cleared,2025-07-28,2025-07-28,Acceptance cleared.
+CK-00837,Blue Field Systems,ACC-079-1,conflict,opened,2025-07-24,2025-07-24,Conflict check opened.
+CK-00838,Blue Field Systems,ACC-079-1,conflict,cleared,2025-07-29,2025-07-29,Conflict check cleared.
+CK-00848,Blue Peak Health,ACC-080-1,acceptance,opened,2025-08-04,2025-08-04,Acceptance opened.
+CK-00849,Blue Peak Health,ACC-080-1,acceptance,cleared,2025-08-08,2025-08-08,Acceptance cleared.
+CK-00850,Blue Peak Health,ACC-080-1,conflict,opened,2025-08-04,2025-08-04,Conflict check opened.
+CK-00851,Blue Peak Health,ACC-080-1,conflict,cleared,2025-08-09,2025-08-09,Conflict check cleared.
+CK-00859,Blue Line Bank,ACC-081-1,acceptance,opened,2025-08-15,2025-08-15,Acceptance opened.
+CK-00860,Blue Line Bank,ACC-081-1,acceptance,cleared,2025-08-19,2025-08-19,Acceptance cleared.
+CK-00861,Blue Line Bank,ACC-081-1,conflict,opened,2025-08-15,2025-08-15,Conflict check opened.
+CK-00862,Blue Line Bank,ACC-081-1,conflict,cleared,2025-08-20,2025-08-20,Conflict check cleared.
+CK-00870,Blue Road Logistics,ACC-082-1,acceptance,opened,2025-02-27,2025-02-27,Acceptance opened.
+CK-00871,Blue Road Logistics,ACC-082-1,acceptance,cleared,2025-03-03,2025-03-03,Acceptance cleared.
+CK-00872,Blue Road Logistics,ACC-082-1,conflict,opened,2025-02-27,2025-02-27,Conflict check opened.
+CK-00873,Blue Road Logistics,ACC-082-1,conflict,cleared,2025-03-04,2025-03-04,Conflict check cleared.
+CK-00882,Blue Bay Energy,ACC-083-1,acceptance,opened,2025-03-10,2025-03-10,Acceptance opened.
+CK-00883,Blue Bay Energy,ACC-083-1,acceptance,cleared,2025-03-14,2025-03-14,Acceptance cleared.
+CK-00884,Blue Bay Energy,ACC-083-1,conflict,opened,2025-03-10,2025-03-10,Conflict check opened.
+CK-00885,Blue Bay Energy,ACC-083-1,conflict,cleared,2025-03-15,2025-03-15,Conflict check cleared.
+CK-00904,Red Line Bank,ACC-093-1,acceptance,opened,2025-06-28,2025-06-28,Acceptance opened.
+CK-00905,Red Line Bank,ACC-093-1,acceptance,cleared,2025-07-02,2025-07-02,Acceptance cleared.
+CK-00906,Red Line Bank,ACC-093-1,conflict,opened,2025-06-28,2025-06-28,Conflict check opened.
+CK-00907,Red Line Bank,ACC-093-1,conflict,cleared,2025-07-03,2025-07-03,Conflict check cleared.
+CK-00916,Red Road Logistics,ACC-094-1,acceptance,opened,2025-07-09,2025-07-09,Acceptance opened.
+CK-00917,Red Road Logistics,ACC-094-1,acceptance,cleared,2025-07-13,2025-07-13,Acceptance cleared.
+CK-00918,Red Road Logistics,ACC-094-1,conflict,opened,2025-07-09,2025-07-09,Conflict check opened.
+CK-00919,Red Road Logistics,ACC-094-1,conflict,cleared,2025-07-14,2025-07-14,Conflict check cleared.
+CK-00975,Lantern & Coe,LANTERN-1,acceptance,opened,2025-04-03,2025-04-03,Acceptance opened.
+CK-00976,Lantern & Coe,LANTERN-1,acceptance,cleared,2025-04-07,2025-04-07,Acceptance cleared.
+CK-00977,Lantern & Coe,LANTERN-1,conflict,opened,2025-04-03,2025-04-03,Conflict check opened.
+CK-00978,Lantern & Coe,LANTERN-1,conflict,cleared,2025-04-08,2025-04-08,Conflict check cleared.
+CK-00983,Lantern & Coe,LANTERN-2,acceptance,opened,2025-09-25,2025-09-25,Acceptance opened.
+CK-00984,Lantern & Coe,LANTERN-2,acceptance,cleared,2025-09-29,2025-09-29,Acceptance cleared.
+CK-00985,Lantern & Coe,LANTERN-2,conflict,opened,2025-09-25,2025-09-25,Conflict check opened.
+CK-00986,Lantern & Coe,LANTERN-2,conflict,cleared,2025-09-30,2025-09-30,Conflict check cleared.

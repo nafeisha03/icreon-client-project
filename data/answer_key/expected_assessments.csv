@@ -1,0 +1,33 @@
+account_name,review_date,stage,trend,confidence,attention,action_id
+ABC Corp,2026-11-11,Proposal / RFP,Progressing,High,Act now,A5
+Ivenbrook Energy,2026-11-11,Verbal Commitment,Slowing,Medium,Act now,A6
+Alcott Insurance,2025-11-11,Verbal Commitment,Slowing,Low,,A6
+Alcott Insurance,2026-11-11,Lost,,,Reduce spend,
+Pellam Industries,2026-11-11,Lost,,,,A3
+Hart & Voss Logistics,2026-11-11,Active Conversation,Slowing,,Find out,A4
+Sable Harbor Bank,2026-11-11,Verbal Commitment,Slowing,,,A8
+Quarry Health System,2026-11-11,Verbal Commitment,Progressing,High,Act now,A7
+Redcedar Municipal,2026-11-11,Lost,,,,
+Brightspan Utilities,2026-11-11,Signed Agreement,,,Won,A1
+Marrow Street Holdings,2026-11-11,Verbal Commitment,Slowing,,,A10
+Oldwick Mutual,2026-11-11,Target,Unclear,,Find out,A11
+Vesper Analytics,2026-11-11,Aware,,,,A19
+Drumlin Foods,2026-11-11,Stalled,,,Reduce spend,
+Keswick Retail Group,2026-11-11,Stalled,,,,
+Hollisby Transit,2026-11-11,Lost,,,,
+Yarrow Chemicals,2026-11-11,Stalled,,,,
+Bramble Payments,2026-11-11,Interested,,,,
+Cinder Peak Mining,2026-11-11,Interested,,,,
+Lowland Textiles,2026-11-11,Aware,,,,
+Ostler Packaging,2026-11-11,Stalled,Stalled,,Reduce spend,A12
+Nimblepath Software,2026-11-11,Qualified Lead,,,Find out,A13
+Greycote Mutual,2026-11-11,Target,,Insufficient evidence,Find out,A14
+Botopen Retail,2026-11-11,Target,,,,
+Plover Remarks,2026-11-11,Interested,,,,
+Reasonless Logistics,2026-11-11,Lost,,,,
+Umber Transit Authority,2026-11-11,Lost,,,,
+Elm & Darrow,2026-11-11,Signed Agreement,,,Won,
+Exposure Only Metals,2026-11-11,Aware,,,,
+Fenwick Goods,2026-11-11,Interested,,Insufficient evidence,Find out,A14
+Lantern & Coe,2025-11-11,Active Conversation,,,,
+Lantern & Coe,2026-11-11,Signed Agreement,,,Won,

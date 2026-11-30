@@ -1,0 +1,153 @@
+proposal_id,company_name,opportunity_id,occurred_at,received_at,fee,contract_type,event,detail
+PR-00019,ABC Corp,ACC-001-1,2026-06-01,2026-06-01,360000,Engagement letter,sent,Proposal sent to ABC Corp.
+PR-00020,ABC Corp,ACC-001-1,2026-06-01,2026-06-01,360000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00021,ABC Corp,ACC-001-1,2026-09-23,2026-09-23,360000,Engagement letter,second_quote_received,The second quote is in.
+PR-00040,Ivenbrook Energy,ACC-002-1,2026-06-09,2026-06-09,340000,Engagement letter,sent,Proposal sent.
+PR-00041,Ivenbrook Energy,ACC-002-1,2026-06-09,2026-06-09,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00042,Ivenbrook Energy,ACC-002-1,2026-06-21,2026-06-21,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00055,Alcott Insurance,ACC-003-1,2025-07-24,2025-07-24,340000,Engagement letter,sent,Proposal sent.
+PR-00056,Alcott Insurance,ACC-003-1,2025-07-24,2025-07-24,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00057,Alcott Insurance,ACC-003-1,2025-08-05,2025-08-05,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00092,Sable Harbor Bank,ACC-006-1,2026-07-09,2026-07-09,340000,Engagement letter,sent,Proposal sent.
+PR-00093,Sable Harbor Bank,ACC-006-1,2026-07-09,2026-07-09,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00094,Sable Harbor Bank,ACC-006-1,2026-07-21,2026-07-21,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00107,Quarry Health System,ACC-007-1,2026-05-14,2026-05-14,380000,Engagement letter,sent,Proposal sent.
+PR-00108,Quarry Health System,ACC-007-1,2026-05-14,2026-05-14,380000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00122,Redcedar Municipal,ACC-008-1,2025-12-16,2025-12-16,340000,Engagement letter,sent,Proposal sent.
+PR-00123,Redcedar Municipal,ACC-008-1,2025-12-16,2025-12-16,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00124,Redcedar Municipal,ACC-008-1,2025-12-28,2025-12-28,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00125,Redcedar Municipal,ACC-008-1,2026-01-20,2026-01-20,340000,Engagement letter,shortlist,Shortlisted two firms.
+PR-00126,Redcedar Municipal,ACC-008-1,2026-03-25,2026-03-25,340000,Engagement letter,orals,Orals held.
+PR-00136,Brightspan Utilities,ACC-009-1,2025-05-27,2025-05-27,360000,Master agreement and statement of work,sent,Proposal under the RFP.
+PR-00137,Brightspan Utilities,ACC-009-1,2025-05-27,2025-05-27,360000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00138,Brightspan Utilities,ACC-009-1,2025-06-08,2025-06-08,360000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00139,Brightspan Utilities,ACC-009-1,2025-06-17,2025-06-17,360000,Master agreement and statement of work,shortlist,Shortlist of two.
+PR-00140,Brightspan Utilities,ACC-009-1,2025-07-29,2025-07-29,360000,Master agreement and statement of work,orals,Orals.
+PR-00153,Marrow Street Holdings,ACC-010-1,2026-06-17,2026-06-17,340000,Engagement letter,sent,Proposal sent.
+PR-00154,Marrow Street Holdings,ACC-010-1,2026-06-17,2026-06-17,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00155,Marrow Street Holdings,ACC-010-1,2026-06-29,2026-06-29,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00214,Latefile Industries,ACC-031-1,2025-09-12,2025-09-12,340000,Engagement letter,sent,Proposal sent.
+PR-00215,Latefile Industries,ACC-031-1,2025-09-12,2025-09-12,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00216,Latefile Industries,ACC-031-1,2025-09-24,2025-09-24,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00230,Reasonless Logistics,ACC-034-1,2026-03-03,2026-03-03,340000,Engagement letter,sent,Proposal sent.
+PR-00231,Reasonless Logistics,ACC-034-1,2026-03-03,2026-03-03,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00232,Reasonless Logistics,ACC-034-1,2026-03-15,2026-03-15,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00240,Umber Transit Authority,ACC-036-1,2025-12-03,2025-12-03,340000,Engagement letter,sent,Proposal sent.
+PR-00241,Umber Transit Authority,ACC-036-1,2026-01-16,2026-01-16,340000,Engagement letter,shortlist,Shortlist review.
+PR-00253,Elm & Darrow,ACC-040-1,2025-08-01,2025-08-01,340000,Engagement letter,sent,Proposal sent.
+PR-00254,Elm & Darrow,ACC-040-1,2025-08-01,2025-08-01,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00255,Elm & Darrow,ACC-040-1,2025-08-13,2025-08-13,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00279,North Harbor Mills,ACC-023-1,2025-06-10,2025-06-10,340000,Engagement letter,sent,Proposal sent.
+PR-00280,North Harbor Mills,ACC-023-1,2025-06-10,2025-06-10,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00281,North Harbor Mills,ACC-023-1,2025-06-22,2025-06-22,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00296,North Field Systems,ACC-024-1,2025-06-21,2025-06-21,340000,Engagement letter,sent,Proposal sent.
+PR-00297,North Field Systems,ACC-024-1,2025-06-21,2025-06-21,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00298,North Field Systems,ACC-024-1,2025-07-03,2025-07-03,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00313,North Peak Health,ACC-025-1,2025-07-02,2025-07-02,340000,Engagement letter,sent,Proposal sent.
+PR-00314,North Peak Health,ACC-025-1,2025-07-02,2025-07-02,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00315,North Peak Health,ACC-025-1,2025-07-14,2025-07-14,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00330,North Line Bank,ACC-026-1,2025-07-13,2025-07-13,340000,Engagement letter,sent,Proposal sent.
+PR-00331,North Line Bank,ACC-026-1,2025-07-13,2025-07-13,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00332,North Line Bank,ACC-026-1,2025-07-25,2025-07-25,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00346,North Road Logistics,ACC-027-1,2025-07-24,2025-07-24,340000,Engagement letter,sent,Proposal sent.
+PR-00347,North Road Logistics,ACC-027-1,2025-07-24,2025-07-24,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00348,North Road Logistics,ACC-027-1,2025-08-05,2025-08-05,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00362,North Bay Energy,ACC-028-1,2025-08-04,2025-08-04,340000,Engagement letter,sent,Proposal sent.
+PR-00363,North Bay Energy,ACC-028-1,2025-08-04,2025-08-04,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00364,North Bay Energy,ACC-028-1,2025-08-16,2025-08-16,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00378,North Park Foods,ACC-029-1,2025-08-15,2025-08-15,340000,Engagement letter,sent,Proposal sent.
+PR-00379,North Park Foods,ACC-029-1,2025-08-15,2025-08-15,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00380,North Park Foods,ACC-029-1,2025-08-27,2025-08-27,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00394,North Gate Retail,ACC-030-1,2025-08-26,2025-08-26,340000,Engagement letter,sent,Proposal sent.
+PR-00395,North Gate Retail,ACC-030-1,2025-08-26,2025-08-26,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00396,North Gate Retail,ACC-030-1,2025-09-07,2025-09-07,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00410,North Hill Mining,ACC-035-1,2025-04-23,2025-04-23,340000,Engagement letter,sent,Proposal sent.
+PR-00411,North Hill Mining,ACC-035-1,2025-04-23,2025-04-23,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00412,North Hill Mining,ACC-035-1,2025-05-05,2025-05-05,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00427,North Wood Holdings,ACC-037-1,2025-05-15,2025-05-15,340000,Engagement letter,sent,Proposal sent.
+PR-00428,North Wood Holdings,ACC-037-1,2025-05-15,2025-05-15,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00429,North Wood Holdings,ACC-037-1,2025-05-27,2025-05-27,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00441,North Shore Software,ACC-038-1,2025-05-26,2025-05-26,340000,Engagement letter,sent,Proposal sent.
+PR-00442,North Shore Software,ACC-038-1,2025-05-26,2025-05-26,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00443,North Shore Software,ACC-038-1,2025-06-07,2025-06-07,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00455,North Glen Clinics,ACC-039-1,2025-06-06,2025-06-06,340000,Engagement letter,sent,Proposal sent.
+PR-00456,North Glen Clinics,ACC-039-1,2025-06-06,2025-06-06,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00457,North Glen Clinics,ACC-039-1,2025-06-18,2025-06-18,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00472,South Harbor Mills,ACC-042-1,2025-07-09,2025-07-09,340000,Engagement letter,sent,Proposal sent.
+PR-00473,South Harbor Mills,ACC-042-1,2025-07-09,2025-07-09,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00474,South Harbor Mills,ACC-042-1,2025-07-21,2025-07-21,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00491,South Field Systems,ACC-043-1,2025-07-20,2025-07-20,340000,Engagement letter,sent,Proposal sent.
+PR-00492,South Field Systems,ACC-043-1,2025-07-20,2025-07-20,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00493,South Field Systems,ACC-043-1,2025-08-01,2025-08-01,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00578,South Wood Holdings,ACC-051-1,2025-08-03,2025-08-03,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00579,South Wood Holdings,ACC-051-1,2025-08-03,2025-08-03,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00580,South Wood Holdings,ACC-051-1,2025-08-15,2025-08-15,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00591,South Shore Software,ACC-052-1,2025-08-24,2025-08-24,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00592,South Shore Software,ACC-052-1,2025-08-24,2025-08-24,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00593,South Shore Software,ACC-052-1,2025-09-05,2025-09-05,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00604,South Glen Clinics,ACC-053-1,2025-09-14,2025-09-14,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00605,South Glen Clinics,ACC-053-1,2025-09-14,2025-09-14,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00606,South Glen Clinics,ACC-053-1,2025-09-26,2025-09-26,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00617,Silver Harbor Mills,ACC-054-1,2025-03-30,2025-03-30,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00618,Silver Harbor Mills,ACC-054-1,2025-03-30,2025-03-30,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00619,Silver Harbor Mills,ACC-054-1,2025-04-11,2025-04-11,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00630,Silver Field Systems,ACC-055-1,2025-04-20,2025-04-20,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00631,Silver Field Systems,ACC-055-1,2025-04-20,2025-04-20,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00632,Silver Field Systems,ACC-055-1,2025-05-02,2025-05-02,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00640,Silver Peak Health,ACC-056-1,2025-05-11,2025-05-11,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00641,Silver Peak Health,ACC-056-1,2025-05-11,2025-05-11,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00642,Silver Peak Health,ACC-056-1,2025-05-23,2025-05-23,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00654,Silver Bay Energy,ACC-059-1,2025-07-13,2025-07-13,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00655,Silver Bay Energy,ACC-059-1,2025-07-13,2025-07-13,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00656,Silver Bay Energy,ACC-059-1,2025-07-25,2025-07-25,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00667,Silver Park Foods,ACC-060-1,2025-08-03,2025-08-03,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00668,Silver Park Foods,ACC-060-1,2025-08-03,2025-08-03,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00669,Silver Park Foods,ACC-060-1,2025-08-15,2025-08-15,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00680,Silver Gate Retail,ACC-061-1,2025-08-24,2025-08-24,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00681,Silver Gate Retail,ACC-061-1,2025-08-24,2025-08-24,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00682,Silver Gate Retail,ACC-061-1,2025-09-05,2025-09-05,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00693,Silver Hill Mining,ACC-062-1,2025-09-14,2025-09-14,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00694,Silver Hill Mining,ACC-062-1,2025-09-14,2025-09-14,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00695,Silver Hill Mining,ACC-062-1,2025-09-26,2025-09-26,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00707,Silver Wood Holdings,ACC-063-1,2025-03-30,2025-03-30,340000,Master agreement and statement of work,sent,Proposal sent.
+PR-00708,Silver Wood Holdings,ACC-063-1,2025-03-30,2025-03-30,340000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00709,Silver Wood Holdings,ACC-063-1,2025-04-11,2025-04-11,340000,Master agreement and statement of work,second_quote_received,The second quote is in.
+PR-00724,Silver Shore Software,ACC-064-1,2025-09-03,2025-09-03,340000,Engagement letter,sent,Proposal sent.
+PR-00725,Silver Shore Software,ACC-064-1,2025-09-03,2025-09-03,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00726,Silver Shore Software,ACC-064-1,2025-09-15,2025-09-15,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00738,Silver Glen Clinics,ACC-065-1,2025-09-14,2025-09-14,340000,Engagement letter,sent,Proposal sent.
+PR-00739,Silver Glen Clinics,ACC-065-1,2025-09-14,2025-09-14,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00740,Silver Glen Clinics,ACC-065-1,2025-09-26,2025-09-26,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00750,Golden Harbor Mills,ACC-066-1,2025-03-29,2025-03-29,340000,Engagement letter,sent,Proposal sent.
+PR-00751,Golden Harbor Mills,ACC-066-1,2025-03-29,2025-03-29,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00752,Golden Harbor Mills,ACC-066-1,2025-04-10,2025-04-10,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00788,Golden Hill Mining,ACC-074-1,2025-04-18,2025-04-18,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00789,Golden Hill Mining,ACC-074-1,2025-04-30,2025-04-30,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00796,Golden Wood Holdings,ACC-075-1,2025-04-19,2025-04-19,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00797,Golden Wood Holdings,ACC-075-1,2025-05-01,2025-05-01,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00804,Golden Shore Software,ACC-076-1,2025-04-20,2025-04-20,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00805,Golden Shore Software,ACC-076-1,2025-05-02,2025-05-02,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00812,Golden Glen Clinics,ACC-077-1,2025-04-21,2025-04-21,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00813,Golden Glen Clinics,ACC-077-1,2025-05-03,2025-05-03,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00826,Blue Harbor Mills,ACC-078-1,2025-08-18,2025-08-18,340000,Engagement letter,sent,Proposal sent.
+PR-00827,Blue Harbor Mills,ACC-078-1,2025-08-18,2025-08-18,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00828,Blue Harbor Mills,ACC-078-1,2025-08-30,2025-08-30,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00839,Blue Field Systems,ACC-079-1,2025-08-29,2025-08-29,340000,Engagement letter,sent,Proposal sent.
+PR-00840,Blue Field Systems,ACC-079-1,2025-08-29,2025-08-29,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00841,Blue Field Systems,ACC-079-1,2025-09-10,2025-09-10,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00852,Blue Peak Health,ACC-080-1,2025-09-09,2025-09-09,340000,Engagement letter,sent,Proposal sent.
+PR-00853,Blue Peak Health,ACC-080-1,2025-09-09,2025-09-09,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00854,Blue Peak Health,ACC-080-1,2025-09-21,2025-09-21,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00863,Blue Line Bank,ACC-081-1,2025-09-20,2025-09-20,340000,Engagement letter,sent,Proposal sent.
+PR-00864,Blue Line Bank,ACC-081-1,2025-09-20,2025-09-20,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00865,Blue Line Bank,ACC-081-1,2025-10-02,2025-10-02,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00908,Red Line Bank,ACC-093-1,2025-08-03,2025-08-03,340000,Engagement letter,sent,Proposal sent.
+PR-00909,Red Line Bank,ACC-093-1,2025-08-03,2025-08-03,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00910,Red Line Bank,ACC-093-1,2025-08-15,2025-08-15,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00920,Red Road Logistics,ACC-094-1,2025-08-14,2025-08-14,340000,Engagement letter,sent,Proposal sent.
+PR-00921,Red Road Logistics,ACC-094-1,2025-08-14,2025-08-14,340000,Engagement letter,second_quote_required,"A second quote is required above $250,000."
+PR-00922,Red Road Logistics,ACC-094-1,2025-08-26,2025-08-26,340000,Engagement letter,second_quote_received,The second quote is in.
+PR-00980,Lantern & Coe,LANTERN-1,2025-06-03,2025-06-03,72000,Engagement letter,sent,Proposal for a six-week discovery.
+PR-00987,Lantern & Coe,LANTERN-2,2025-12-18,2025-12-18,355000,Master agreement and statement of work,sent,Proposal for the follow-on.
+PR-00988,Lantern & Coe,LANTERN-2,2025-12-18,2025-12-18,355000,Master agreement and statement of work,second_quote_required,"A second quote is required above $250,000."
+PR-00989,Lantern & Coe,LANTERN-2,2025-12-30,2025-12-30,355000,Master agreement and statement of work,second_quote_received,The second quote is in.

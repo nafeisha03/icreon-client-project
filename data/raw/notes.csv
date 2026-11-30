@@ -1,0 +1,135 @@
+note_id,company_name,person_name,role,occurred_at,received_at,body,author,opportunity_id,note_class
+NOTE-00006,ABC Corp,Elena Voss,CFO,2025-07-30,2025-07-30,They need an AI controls review before the year is out.,Engagement partner,ACC-001-1,known
+NOTE-00017,ABC Corp,Elena Voss,CFO,2026-04-21,2026-04-21,The budget is approved.,Engagement partner,ACC-001-1,known
+NOTE-00018,ABC Corp,Elena Voss,CFO,2026-04-21,2026-04-21,They want to decide by November 2026.,Engagement partner,ACC-001-1,known
+NOTE-00025,ABC Corp,Jordan Hale,General Counsel,2026-10-20,2026-10-20,The general counsel is reviewing the terms.,Engagement partner,ACC-001-1,known
+NOTE-00028,Ivenbrook Energy,Marcus Ellery,CFO,2025-11-19,2025-11-19,They need an AI controls review.,Engagement partner,ACC-002-1,known
+NOTE-00043,Ivenbrook Energy,Marcus Ellery,CFO,2026-10-17,2026-10-17,They said yes.,Engagement partner,ACC-002-1,known
+NOTE-00045,Ivenbrook Energy,Marcus Ellery,CFO,2026-11-02,2026-11-02,Procurement is delaying the decision.,Engagement partner,ACC-002-1,known
+NOTE-00048,Alcott Insurance,Omar Iyer,CFO,2025-04-01,2025-04-01,They need an AI controls review.,Engagement partner,ACC-003-1,known
+NOTE-00059,Alcott Insurance,Omar Iyer,CFO,2025-10-09,2025-10-09,They said yes.,Engagement partner,ACC-003-1,known
+NOTE-00060,Alcott Insurance,Omar Iyer,CFO,2025-10-24,2025-10-24,The budget is frozen.,Engagement partner,ACC-003-1,known
+NOTE-00064,Pellam Industries,Edwin Quan,CFO,2025-05-27,2025-05-27,They need an AI controls review.,Engagement partner,ACC-004-1,known
+NOTE-00072,Pellam Industries,Edwin Quan,CFO,2025-07-01,2025-07-01,Advisory work is off limits for this audit client.,Engagement partner,ACC-004-1,known
+NOTE-00075,Hart & Voss Logistics,Xavier Novak,CFO,2026-05-14,2026-05-14,They need an AI controls review.,Engagement partner,ACC-005-1,known
+NOTE-00084,Hart & Voss Logistics,Xavier Novak,CFO,2026-10-27,2026-10-27,The conflict check is still open.,Engagement partner,ACC-005-1,known
+NOTE-00086,Sable Harbor Bank,Ruth Duarte,CFO,2026-03-26,2026-03-26,They need an AI controls review.,Engagement partner,ACC-006-1,known
+NOTE-00096,Sable Harbor Bank,Ruth Duarte,CFO,2026-10-06,2026-10-06,They said yes.,Engagement partner,ACC-006-1,known
+NOTE-00098,Sable Harbor Bank,Ruth Duarte,CFO,2026-10-09,2026-10-09,The acceptance check is still open.,Engagement partner,ACC-006-1,known
+NOTE-00101,Quarry Health System,Farah Kim,CFO,2026-02-26,2026-02-26,They need an AI controls review.,Engagement partner,ACC-007-1,known
+NOTE-00113,Quarry Health System,Farah Kim,CFO,2026-09-21,2026-09-21,They said yes.,Engagement partner,ACC-007-1,known
+NOTE-00116,Redcedar Municipal,Wendy Ito,CFO,2025-10-01,2025-10-01,They need an AI controls review.,Engagement partner,ACC-008-1,known
+NOTE-00127,Redcedar Municipal,Wendy Ito,CFO,2026-03-25,2026-03-25,They lost at orals.,Engagement partner,ACC-008-1,known
+NOTE-00134,Brightspan Utilities,Gavin Yilmaz,CFO,2025-04-01,2025-04-01,They need an AI controls review.,Engagement partner,ACC-009-1,known
+NOTE-00135,Brightspan Utilities,Gavin Yilmaz,CFO,2025-05-01,2025-05-01,A formal RFP was issued.,Engagement partner,ACC-009-1,known
+NOTE-00141,Brightspan Utilities,Gavin Yilmaz,CFO,2025-08-26,2025-08-26,They said yes.,Engagement partner,ACC-009-1,known
+NOTE-00145,Marrow Street Holdings,Owen Ward,CFO,2026-03-03,2026-03-03,They need an AI controls review.,Engagement partner,ACC-010-1,known
+NOTE-00157,Marrow Street Holdings,Owen Ward,CFO,2026-08-31,2026-08-31,They said yes.,Engagement partner,ACC-010-1,known
+NOTE-00159,Marrow Street Holdings,Owen Ward,CFO,2026-09-29,2026-09-29,The engagement letter is still with their counsel.,Engagement partner,ACC-010-1,known
+NOTE-00161,Oldwick Mutual,Priya Shah,CFO,2024-12-14,2024-12-14,Our champion left the company.,Engagement partner,,known
+NOTE-00163,Vesper Analytics,Nadia Tanaka,CFO,2025-12-14,2025-12-14,We found you through an AI assistant.,Engagement partner,,known
+NOTE-00165,Drumlin Foods,Ingrid Joshi,CFO,2026-04-21,2026-04-21,They need an AI controls review.,Engagement partner,ACC-013-1,known
+NOTE-00171,Drumlin Foods,Ingrid Joshi,CFO,2026-06-15,2026-06-15,The budget is frozen.,Engagement partner,ACC-013-1,known
+NOTE-00173,Keswick Retail Group,Zoe Berg,CFO,2026-03-24,2026-03-24,They need an AI controls review.,Engagement partner,ACC-014-1,known
+NOTE-00179,Keswick Retail Group,Zoe Berg,CFO,2026-06-13,2026-06-13,The CFO left and a new CFO has not started.,Engagement partner,ACC-014-1,known
+NOTE-00181,Hollisby Transit,Colin Osei,CFO,2025-12-24,2025-12-24,They need an AI controls review.,Engagement partner,ACC-015-1,known
+NOTE-00182,Hollisby Transit,Colin Osei,CFO,2026-02-26,2026-02-26,Changed priorities.,Engagement partner,ACC-015-1,known
+NOTE-00185,Yarrow Chemicals,Jamal Engel,CFO,2025-11-12,2025-11-12,They need an AI controls review.,Engagement partner,ACC-016-1,known
+NOTE-00186,Yarrow Chemicals,Jamal Engel,CFO,2026-01-01,2026-01-01,A contact left the company.,Engagement partner,ACC-016-1,known
+NOTE-00189,Bramble Payments,Anton Santos,CFO,2026-10-14,2026-10-14,The meeting was cancelled.,Engagement partner,ACC-017-1,known
+NOTE-00191,Cinder Peak Mining,Irene Jensen,CFO,2026-05-16,2026-05-16,They are not interested.,Engagement partner,,known
+NOTE-00195,Lowland Textiles,Keiko Zamora,CFO,2026-01-12,2026-01-12,Please unsubscribe.,Engagement partner,,known
+NOTE-00198,Ostler Packaging,Beatrice Ng,CFO,2026-07-13,2026-07-13,They need an AI controls review.,Engagement partner,ACC-020-1,known
+NOTE-00200,Nimblepath Software,Lena Ortiz,Director of IT,2026-06-17,2026-06-17,They need an AI controls review.,Engagement partner,ACC-021-1,known
+NOTE-00208,Latefile Industries,Nora Fischer,CFO,2025-06-21,2025-06-21,They need an AI controls review.,Engagement partner,ACC-031-1,known
+NOTE-00217,Latefile Industries,Nora Fischer,CFO,2025-10-13,2025-10-13,They said yes.,Engagement partner,ACC-031-1,known
+NOTE-00221,Plover Remarks,Peter Lund,CFO,2025-09-12,2025-09-12,They might have budget this year.,Engagement partner,,hedge
+NOTE-00222,Plover Remarks,Peter Lund,CFO,2025-09-26,2025-09-26,Money has been set aside for outside help.,Engagement partner,,paraphrase
+NOTE-00224,Reasonless Logistics,Rafael Abbott,CFO,2025-12-16,2025-12-16,They need an AI controls review.,Engagement partner,ACC-034-1,known
+NOTE-00234,Umber Transit Authority,Amara Gupta,CFO,2025-09-15,2025-09-15,They need an AI controls review.,Engagement partner,ACC-036-1,known
+NOTE-00242,Umber Transit Authority,Amara Gupta,CFO,2026-01-16,2026-01-16,Lost at the shortlist.,Engagement partner,ACC-036-1,known
+NOTE-00245,Elm & Darrow,Tariq Brooks,CFO,2025-04-29,2025-04-29,They need an AI controls review.,Engagement partner,ACC-040-1,known
+NOTE-00256,Elm & Darrow,Tariq Brooks,CFO,2025-09-12,2025-09-12,They said yes.,Engagement partner,ACC-040-1,known
+NOTE-00271,North Harbor Mills,Caleb Khan,CFO,2025-04-01,2025-04-01,They need an AI controls review.,Engagement partner,ACC-023-1,known
+NOTE-00282,North Harbor Mills,Caleb Khan,CFO,2025-07-08,2025-07-08,They said yes.,Engagement partner,ACC-023-1,known
+NOTE-00288,North Field Systems,Grace Meyer,CFO,2025-04-12,2025-04-12,They need an AI controls review.,Engagement partner,ACC-024-1,known
+NOTE-00299,North Field Systems,Grace Meyer,CFO,2025-07-19,2025-07-19,They said yes.,Engagement partner,ACC-024-1,known
+NOTE-00305,North Peak Health,Mei Petrov,CFO,2025-04-23,2025-04-23,They need an AI controls review.,Engagement partner,ACC-025-1,known
+NOTE-00316,North Peak Health,Mei Petrov,CFO,2025-07-30,2025-07-30,They said yes.,Engagement partner,ACC-025-1,known
+NOTE-00322,North Line Bank,Diane Fontaine,CFO,2025-05-04,2025-05-04,They need an AI controls review.,Engagement partner,ACC-026-1,known
+NOTE-00333,North Line Bank,Diane Fontaine,CFO,2025-08-10,2025-08-10,They said yes.,Engagement partner,ACC-026-1,known
+NOTE-00338,North Road Logistics,Hugh Doyle,CFO,2025-05-15,2025-05-15,They need an AI controls review.,Engagement partner,ACC-027-1,known
+NOTE-00349,North Road Logistics,Hugh Doyle,CFO,2025-08-21,2025-08-21,They said yes.,Engagement partner,ACC-027-1,known
+NOTE-00354,North Bay Energy,Simon Kowalski,CFO,2025-05-26,2025-05-26,They need an AI controls review.,Engagement partner,ACC-028-1,known
+NOTE-00365,North Bay Energy,Simon Kowalski,CFO,2025-09-01,2025-09-01,They said yes.,Engagement partner,ACC-028-1,known
+NOTE-00370,North Park Foods,Henrik Archer,CFO,2025-06-06,2025-06-06,They need an AI controls review.,Engagement partner,ACC-029-1,known
+NOTE-00381,North Park Foods,Henrik Archer,CFO,2025-09-12,2025-09-12,They said yes.,Engagement partner,ACC-029-1,known
+NOTE-00386,North Gate Retail,Leah Patel,CFO,2025-06-17,2025-06-17,They need an AI controls review.,Engagement partner,ACC-030-1,known
+NOTE-00397,North Gate Retail,Leah Patel,CFO,2025-09-23,2025-09-23,They said yes.,Engagement partner,ACC-030-1,known
+NOTE-00402,North Hill Mining,Kofi Qureshi,CFO,2025-02-12,2025-02-12,They need an AI controls review.,Engagement partner,ACC-035-1,known
+NOTE-00413,North Hill Mining,Kofi Qureshi,CFO,2025-05-21,2025-05-21,They said yes.,Engagement partner,ACC-035-1,known
+NOTE-00419,North Wood Holdings,Sana Frost,CFO,2025-03-06,2025-03-06,They need an AI controls review.,Engagement partner,ACC-037-1,known
+NOTE-00433,North Shore Software,Gloria Lambert,CFO,2025-03-17,2025-03-17,They need an AI controls review.,Engagement partner,ACC-038-1,known
+NOTE-00447,North Glen Clinics,Seth Bell,CFO,2025-03-28,2025-03-28,They need an AI controls review.,Engagement partner,ACC-039-1,known
+NOTE-00464,South Harbor Mills,Bianca Walsh,CFO,2025-04-30,2025-04-30,They need an AI controls review.,Engagement partner,ACC-042-1,known
+NOTE-00475,South Harbor Mills,Bianca Walsh,CFO,2025-08-06,2025-08-06,They said yes.,Engagement partner,ACC-042-1,known
+NOTE-00483,South Field Systems,Uma Moreno,CFO,2025-05-11,2025-05-11,They need an AI controls review.,Engagement partner,ACC-043-1,known
+NOTE-00494,South Field Systems,Uma Moreno,CFO,2025-08-17,2025-08-17,They said yes.,Engagement partner,ACC-043-1,known
+NOTE-00502,South Peak Health,Rosa Banerjee,CFO,2025-05-22,2025-05-22,They need an AI controls review.,Engagement partner,ACC-044-1,known
+NOTE-00516,South Line Bank,Carlos Rossi,CFO,2025-06-02,2025-06-02,They need an AI controls review.,Engagement partner,ACC-045-1,known
+NOTE-00530,South Road Logistics,Felix Holt,CFO,2025-06-13,2025-06-13,They need an AI controls review.,Engagement partner,ACC-046-1,known
+NOTE-00544,South Bay Energy,Helen Ibarra,CFO,2025-06-24,2025-06-24,They need an AI controls review.,Engagement partner,ACC-047-1,known
+NOTE-00557,South Park Foods,Dalia Mbeki,CFO,2025-07-05,2025-07-05,They need an AI controls review.,Engagement partner,ACC-048-1,known
+NOTE-00577,South Wood Holdings,Edwin Haddad,CFO,2025-06-04,2025-06-04,They need an AI controls review.,Engagement partner,ACC-051-1,known
+NOTE-00581,South Wood Holdings,Edwin Haddad,CFO,2025-10-02,2025-10-02,They said yes.,Engagement partner,ACC-051-1,known
+NOTE-00590,South Shore Software,Xavier Xu,CFO,2025-06-25,2025-06-25,They need an AI controls review.,Engagement partner,ACC-052-1,known
+NOTE-00594,South Shore Software,Xavier Xu,CFO,2025-10-23,2025-10-23,They said yes.,Engagement partner,ACC-052-1,known
+NOTE-00603,South Glen Clinics,Ruth Cho,CFO,2025-07-16,2025-07-16,They need an AI controls review.,Engagement partner,ACC-053-1,known
+NOTE-00607,South Glen Clinics,Ruth Cho,CFO,2025-11-13,2025-11-13,They said yes.,Engagement partner,ACC-053-1,known
+NOTE-00616,Silver Harbor Mills,Farah Castillo,CFO,2025-01-29,2025-01-29,They need an AI controls review.,Engagement partner,ACC-054-1,known
+NOTE-00620,Silver Harbor Mills,Farah Castillo,CFO,2025-05-29,2025-05-29,They said yes.,Engagement partner,ACC-054-1,known
+NOTE-00629,Silver Field Systems,Wendy Silva,CFO,2025-02-19,2025-02-19,They need an AI controls review.,Engagement partner,ACC-055-1,known
+NOTE-00639,Silver Peak Health,Gavin Iyer,CFO,2025-03-12,2025-03-12,They need an AI controls review.,Engagement partner,ACC-056-1,known
+NOTE-00644,Silver Line Bank,Owen Quan,CFO,2025-03-11,2025-03-11,They declined.,Engagement partner,ACC-057-1,known
+NOTE-00646,Silver Road Logistics,Yusuf Novak,CFO,2025-04-01,2025-04-01,They declined.,Engagement partner,ACC-058-1,known
+NOTE-00653,Silver Bay Energy,Nadia Duarte,CFO,2025-05-14,2025-05-14,They need an AI controls review.,Engagement partner,ACC-059-1,known
+NOTE-00666,Silver Park Foods,Ingrid Kim,CFO,2025-06-04,2025-06-04,They need an AI controls review.,Engagement partner,ACC-060-1,known
+NOTE-00679,Silver Gate Retail,Zoe Ito,CFO,2025-06-25,2025-06-25,They need an AI controls review.,Engagement partner,ACC-061-1,known
+NOTE-00692,Silver Hill Mining,Colin Yilmaz,CFO,2025-07-16,2025-07-16,They need an AI controls review.,Engagement partner,ACC-062-1,known
+NOTE-00696,Silver Hill Mining,Colin Yilmaz,CFO,2025-11-13,2025-11-13,They said yes.,Engagement partner,ACC-062-1,known
+NOTE-00706,Silver Wood Holdings,Jamal Ward,CFO,2025-01-29,2025-01-29,They need an AI controls review.,Engagement partner,ACC-063-1,known
+NOTE-00710,Silver Wood Holdings,Jamal Ward,CFO,2025-05-29,2025-05-29,They said yes.,Engagement partner,ACC-063-1,known
+NOTE-00716,Silver Shore Software,Anton Dawson,CFO,2025-06-25,2025-06-25,They need an AI controls review.,Engagement partner,ACC-064-1,known
+NOTE-00727,Silver Shore Software,Anton Dawson,CFO,2025-10-01,2025-10-01,They said yes.,Engagement partner,ACC-064-1,known
+NOTE-00730,Silver Glen Clinics,Irene Tanaka,CFO,2025-07-06,2025-07-06,They need an AI controls review.,Engagement partner,ACC-065-1,known
+NOTE-00742,Golden Harbor Mills,Keiko Joshi,CFO,2025-01-18,2025-01-18,They need an AI controls review.,Engagement partner,ACC-066-1,known
+NOTE-00754,Golden Field Systems,Beatrice Berg,CFO,2025-01-29,2025-01-29,They need an AI controls review.,Engagement partner,ACC-067-1,known
+NOTE-00766,Golden Peak Health,Victor Osei,CFO,2025-02-09,2025-02-09,They need an AI controls review.,Engagement partner,ACC-068-1,known
+NOTE-00783,Golden Hill Mining,Hugh Eze,CFO,2025-04-18,2025-04-18,A formal RFP was issued.,Engagement partner,ACC-074-1,known
+NOTE-00791,Golden Wood Holdings,Simon Ueda,CFO,2025-04-19,2025-04-19,A formal RFP was issued.,Engagement partner,ACC-075-1,known
+NOTE-00799,Golden Shore Software,Henrik Khan,CFO,2025-04-20,2025-04-20,A formal RFP was issued.,Engagement partner,ACC-076-1,known
+NOTE-00807,Golden Glen Clinics,Leah Meyer,CFO,2025-04-21,2025-04-21,A formal RFP was issued.,Engagement partner,ACC-077-1,known
+NOTE-00820,Blue Harbor Mills,Nora Petrov,CFO,2025-06-09,2025-06-09,They need an AI controls review.,Engagement partner,ACC-078-1,known
+NOTE-00829,Blue Harbor Mills,Nora Petrov,CFO,2025-09-15,2025-09-15,They said yes.,Engagement partner,ACC-078-1,known
+NOTE-00833,Blue Field Systems,Esther Fontaine,CFO,2025-06-20,2025-06-20,They need an AI controls review.,Engagement partner,ACC-079-1,known
+NOTE-00842,Blue Field Systems,Esther Fontaine,CFO,2025-09-26,2025-09-26,They said yes.,Engagement partner,ACC-079-1,known
+NOTE-00846,Blue Peak Health,Peter Doyle,CFO,2025-07-01,2025-07-01,They need an AI controls review.,Engagement partner,ACC-080-1,known
+NOTE-00857,Blue Line Bank,Rafael Kowalski,CFO,2025-07-12,2025-07-12,They need an AI controls review.,Engagement partner,ACC-081-1,known
+NOTE-00868,Blue Road Logistics,Kofi Archer,CFO,2025-01-24,2025-01-24,They need an AI controls review.,Engagement partner,ACC-082-1,known
+NOTE-00880,Blue Bay Energy,Amara Patel,CFO,2025-02-04,2025-02-04,They need an AI controls review.,Engagement partner,ACC-083-1,known
+NOTE-00902,Red Line Bank,Felix Brooks,CFO,2025-05-25,2025-05-25,They need an AI controls review.,Engagement partner,ACC-093-1,known
+NOTE-00914,Red Road Logistics,Helen Greene,CFO,2025-06-05,2025-06-05,They need an AI controls review.,Engagement partner,ACC-094-1,known
+NOTE-00979,Lantern & Coe,Alex Ruiz,VP Finance,2025-04-03,2025-04-03,They need an AI controls review.,Engagement partner,LANTERN-1,known
+NOTE-00990,Lantern & Coe,Alex Ruiz,VP Finance,2026-01-20,2026-01-20,They said yes.,Engagement partner,LANTERN-2,known
+NOTE-01004,Ivenbrook Energy,Marcus Ellery,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-002-1,paraphrase
+NOTE-01009,Alcott Insurance,Omar Iyer,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-003-1,paraphrase
+NOTE-01018,Hart & Voss Logistics,Xavier Novak,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-005-1,paraphrase
+NOTE-01021,Sable Harbor Bank,Ruth Duarte,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-006-1,paraphrase
+NOTE-01026,Quarry Health System,Farah Kim,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-007-1,paraphrase
+NOTE-01029,Redcedar Municipal,Wendy Ito,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-008-1,paraphrase
+NOTE-01034,Brightspan Utilities,Gavin Yilmaz,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-009-1,paraphrase
+NOTE-01038,Marrow Street Holdings,Owen Ward,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-010-1,paraphrase
+NOTE-01042,Drumlin Foods,Ingrid Joshi,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-013-1,paraphrase
+NOTE-01045,Keswick Retail Group,Zoe Berg,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-014-1,paraphrase
+NOTE-01048,Hollisby Transit,Colin Osei,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-015-1,paraphrase
+NOTE-01050,Yarrow Chemicals,Jamal Engel,CFO,2026-02-16,2026-02-16,The team wants help checking their AI controls.,Engagement partner,ACC-016-1,paraphrase
