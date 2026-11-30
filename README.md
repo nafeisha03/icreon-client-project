@@ -59,7 +59,7 @@ The full record, with what worked and what did not, is in the project book and i
 ### Start it
 
 ```bash
-git clone https://github.com/Prithvi-1/calder-hollis-abm.git
+git clone https://github.com/nafeisha03/icreon-client-project.git
 cd calder-hollis-abm
 bash start.sh
 ```
