@@ -1,0 +1,57 @@
+# How each record is traced, and the words the trace uses. Nothing here changes a decision.
+# basis: who or what produced the record. seller: true when a person at the firm typed it.
+# column: the field the signal was read from. Notes are read by the phrase list or the AI instead.
+# assertion: whose statement the record is. A seller's note that says "they said yes" is still the seller
+# reporting it; the data cannot show that the buyer said it, so nothing here claims that.
+sources:
+  notes.csv: {basis: "Seller's note", seller: true, column: body, assertion: "Reported by the seller"}
+  crm_activities.csv: {basis: "Activity logged by the seller in the CRM", seller: true, column: activity_type, assertion: "Reported by the seller"}
+  crm_opportunities.csv: {basis: "CRM deal record", seller: true, column: crm_stage, assertion: "Reported by the seller"}
+  crm_contacts.csv: {basis: "CRM contact record", seller: true, column: left_date, assertion: "Reported by the seller"}
+  referrals.csv: {basis: "Referral logged by the firm", seller: true, column: referral_type, assertion: "Reported by the firm"}
+  proposals.csv: {basis: "Proposal record", seller: false, column: event, assertion: "Recorded by a firm system"}
+  firm_checks.csv: {basis: "Firm check record", seller: false, column: status, assertion: "Recorded by a firm system"}
+  email_events.csv: {basis: "Email system event", seller: false, column: event_type, assertion: "Recorded by a system"}
+  web_visits.csv: {basis: "Website analytics event", seller: false, column: page, assertion: "Recorded by a system"}
+  event_attendance.csv: {basis: "Event attendance record", seller: false, column: event_kind, assertion: "Recorded by a system"}
+  ad_events.csv: {basis: "Ad platform event", seller: false, column: event_type, assertion: "Recorded by a system"}
+  content_events.csv: {basis: "Content download record", seller: false, column: content_type, assertion: "Recorded by a system"}
+  billing.csv: {basis: "Billing record", seller: false, column: amount, assertion: "Recorded by a firm system"}
+  market_context.csv: {basis: "Public news item", seller: false, column: context_type, assertion: "Public source"}
+crm_claim_basis: "CRM deal record. The stage a seller picked is a claim, not proof."
+crm_claim_assertion: "A seller's claim"
+crm_outcome_column: signal_hint
+
+# Which facts each playbook match rests on, and the condition in plain words.
+actions:
+  signed: {facts: [stage], text: "A signed agreement is on the record."}
+  independence_blocked: {facts: [blocked], text: "Independence blocks the work for an audit client."}
+  lost: {facts: [loss], text: "A loss is on the record."}
+  conflict_open: {facts: [conflict], text: "A conflict check is still open."}
+  proposal_legal: {facts: [proposal, legal], text: "At Proposal, the client's legal team is reviewing the terms."}
+  contracting_delay: {facts: [contracting], text: "At a verbal win, the engagement letter or statement of work is delayed."}
+  acceptance_open: {facts: [acceptance, verbal], text: "At a verbal win, the firm's acceptance check is still open."}
+  verbal_warning: {facts: [warning, verbal], text: "At a verbal win, a warning came after the verbal yes, and nothing has moved toward a signature since."}
+  second_quote_open: {facts: [stage, claim], text: "At Proposal or a verbal win, the fee is above the second-quote limit and no second quote is on the record."}
+  verbal: {facts: [verbal], text: "A verbal yes is on the record and nothing blocks it."}
+  champion_left_former: {facts: [champion], text: "A former client whose champion left is back at Identified."}
+  stalled: {facts: [last_step], text: "The pursuit reached Qualified or later and then went quiet."}
+  no_decider: {facts: [stage], text: "No decision maker has appeared on this pursuit."}
+  insufficient: {facts: [confidence], text: "The evidence is too thin or contradictory to act on the stage."}
+  proposal: {facts: [stage], text: "A proposal is on the record."}
+  discovery: {facts: [stage], text: "A discovery conversation is on the record."}
+  qualified: {facts: [stage], text: "The company is qualified on the record."}
+  interested: {facts: [stage], text: "Someone at the company showed interest."}
+  default: {facts: [stage], text: "No later step applies yet."}
+
+words:
+  heading: "How we got here"
+  lede: "Every line below points to the record it came from. Traced is not the same as verified: a seller's note can still be wrong, and two entries made at the firm are not two confirmations."
+  not_independent: "These {n} records were all entered at the firm, so they are not independent confirmation."
+  not_independent_page: "These records were all entered at the firm, so they are not independent confirmation."
+  no_record: "No single record: this rests on what is missing from the file."
+  opportunity_missing: "not in the deal file"
+  conf_clear: "Every confidence check passed."
+  ai_method: "Read by AI from the note (needs review)"
+  phrase_method: "Phrase list: “{phrase}”"
+  column_method: "The {column} field"

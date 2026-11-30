@@ -1,0 +1,89 @@
+# Tone of the words in a message or a note, read with a written word list. No model is used.
+#
+# What this is: a reading of the words. It is not a fact about the client and it is not evidence.
+# It never changes a stage, a trend, a confidence level, the attention points or the next step.
+# A message the client wrote says more than a note written at the firm: our own note shows how we felt.
+#
+# How one text is read: every listed word or phrase found in it counts once. A "not" word within
+# `negation_reach` words before a positive word turns it negative ("not convinced" is listed itself;
+# "not happy" is caught here). A "not" word before a negative word removes it ("no concerns" counts
+# as nothing, not as praise). More positive than negative is Positive, more negative is Negative,
+# the same number of each is Mixed, and no listed word at all is Neutral.
+
+method: word_list
+
+window_days: 180        # a company's tone uses texts from this many days before the review date
+min_readings: 2         # fewer texts than this is "Too little to say"; with this many client messages, only the client's are used
+tone_threshold: 0.34    # average of +1 / 0 / -1 per text: at or above is Positive, at or below the negative is Negative
+direction_step: 1.0     # the newest text against the average of the earlier ones: this far down is Cooling, this far up is Warming
+negation_reach: 3
+negations: ["not", "no", "never", "without", "isn't", "aren't", "wasn't", "weren't", "don't", "doesn't", "didn't", "can't", "cannot", "won't"]
+
+positive:
+  - thank you
+  - thanks
+  - pleased
+  - delighted
+  - glad
+  - happy
+  - excited
+  - keen
+  - impressed
+  - helpful
+  - great
+  - excellent
+  - strong
+  - confident
+  - look forward
+  - looking forward
+  - appreciate
+  - valuable
+  - on track
+  - good fit
+  - smooth
+  - move forward
+  - go ahead
+  - ready to sign
+
+negative:
+  - concern
+  - concerns
+  - concerned
+  - worried
+  - frustrated
+  - disappointed
+  - unhappy
+  - delay
+  - delays
+  - delayed
+  - delaying
+  - stuck
+  - problem
+  - problems
+  - difficult
+  - expensive
+  - hesitant
+  - reluctant
+  - unsure
+  - doubt
+  - doubts
+  - cannot commit
+  - on hold
+  - paused
+  - postponed
+  - pushed back
+  - slow
+  - no update
+  - sorry
+  - apologies
+  - not convinced
+  - declined
+  - cancelled
+  - frozen
+  - freeze
+
+labels:
+  client_reply: The client wrote
+  our_note: Our note
+  too_little: Too little to say
+  caveat: "A reading of the words from a written list. It is not evidence, and it never changes the stage, the attention points or the next step. A note written at the firm shows how we felt, not how the client felt."

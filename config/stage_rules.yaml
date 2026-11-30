@@ -1,134 +1,154 @@
-# Stage, trend and confidence rules.
-#
-# The wording, order and thresholds of every rule live here. The conditions
-# themselves are short, named Python functions in calder_abm/stages.py and
-# calder_abm/uncertainty.py, one per rule ID, so each rule can be tested on its own.
+stall_quiet_days: 45
+progress_recent_days: 30
+slowing_window_days: 120
+steady_window_days: 90
+confidence_recent_days: 90
+second_quote_fee: 250000
+confidence_levels: [High, Medium, Low]
+insufficient_label: Insufficient evidence
 
-thresholds:
-  stalled_after_quiet_days: 45        # Qualified Lead or later, no meaningful activity
-  progressing_lookback_days: 30       # a forward move or a Strong signal this recently = Progressing
-  negative_lookback_days: 30          # a negative signal this recently = Slowing
-  slowing_quiet_days_pipeline: 30     # quiet this long at Qualified Lead or later = Slowing
-  slowing_quiet_days_marketing: 60    # quiet this long at Aware or Interested = Slowing
-  recent_signal_days: 30              # confidence check "Recent"
-  conflict_quiet_days: 60             # CRM claims a later stage, and nothing recorded this long
+# Checked from the top. The first match sets the trend.
+trend_rules:
+  - id: TRD-STEADY
+    when: signed_or_lost
+    trend: Steady
+    text: "The result is already recorded, so the trend is steady as of this review."
+  - id: TRD-STALLED
+    when: stalled
+    trend: Stalled
+    text: "The pursuit reached Qualified or later and then went quiet."
+  - id: TRD-WARNING
+    when: warning_after_verbal
+    trend: Slowing
+    text: "A warning was recorded after the verbal yes, and nothing has moved toward a signature since."
+  - id: TRD-PROGRESSING
+    when: recent_positive
+    trend: Progressing
+    text: "There is a recent step forward, and no new warning in that window."
+  - id: TRD-SLOWING
+    when: recent_warning
+    trend: Slowing
+    text: "A warning sign was recorded and the pursuit has not picked up."
+  - id: TRD-STEADY
+    when: some_activity
+    trend: Steady
+    text: "Activity is still showing up, without a new stage or a new warning."
+  - id: TRD-UNCLEAR
+    when: otherwise
+    trend: Unclear
+    text: "There is not enough recent activity to judge the pace."
 
-# The stage is the furthest step the account has evidence for, on or before the review point.
+confidence_checks:
+  - id: CONF-RECENT
+    text: "The latest evidence for this stage is older than the recent-evidence window."
+  - id: CONF-CORROBORATED
+    text: "This stage rests on a single source."
+  - id: CONF-IDENTITY
+    text: "At least one linked record is only a probable company match."
+  - id: CONF-STRUCTURED
+    text: "The step that sets this stage was read from a note, not from a structured field."
+  - id: CONF-GAPS
+    text: "The record skips a step on the way to this stage."
+  - id: CONF-DECIDER
+    text: "No decision maker has appeared on this pursuit."
+  - id: CONF-WARNING
+    text: "A warning sign followed the verbal yes, and nothing has moved toward a signature since."
+
+insufficient:
+  - id: INS-CONFLICT
+    text: "The CRM stage is ahead of the evidence. The stage shown is the furthest one the evidence supports."
+  - id: INS-PROBABLE
+    text: "A later stage rests only on a probable company match, so it is not shown. Confidence is insufficient."
+
+unknowns:
+  - id: UNK-NEED
+    applies: from_interested
+    closes_on: [need_confirmed]
+    question: "Has the company said it needs this work?"
+  - id: UNK-DECIDER
+    applies: from_qualified
+    closes_on: [decision_maker_seen]
+    question: "Who can approve the engagement?"
+  - id: UNK-BUDGET
+    applies: from_qualified
+    closes_on: [budget_confirmed]
+    question: "Is budget set aside for this work?"
+  - id: UNK-TIMELINE
+    applies: from_qualified
+    closes_on: [timeline_confirmed]
+    question: "When do they want to decide?"
+  - id: UNK-COMPETITION
+    applies: from_qualified
+    closes_on: [competition_known]
+    question: "Who else is in the process?"
+  - id: UNK-REVIEW
+    applies: from_proposal
+    closes_on: [legal_review, review_known]
+    question: "Who still has to review the terms?"
+  - id: UNK-SIGNATURE
+    applies: from_verbal
+    closes_on: [agreement_signed, signature_date_known]
+    question: "When will this be signed?"
+  - id: UNK-INDEPENDENCE
+    applies: current_client_or_open_independence
+    closes_on: [independence_cleared, independence_blocked]
+    question: "Has independence been cleared? Some advisory work is off limits for audit clients."
+  - id: UNK-RELATIONSHIP
+    applies: relationship_unknown
+    closes_on: [relationship_known]
+    question: "Is this a current client, a former client, or a new logo?"
+  - id: UNK-ACCEPTANCE
+    applies: from_discovery
+    closes_on: [acceptance_cleared]
+    question: "Has client acceptance been cleared? This check applies once a pursuit reaches Discovery."
+  - id: UNK-CONFLICT
+    applies: from_discovery
+    closes_on: [conflict_cleared]
+    question: "Has the conflict check been cleared? This check applies once a pursuit reaches Discovery."
+  - id: UNK-SECOND-QUOTE
+    applies: high_fee_proposal
+    closes_on: [second_quote_received]
+    question: "A second quote is required above $250,000. Has it been received?"
+  - id: UNK-HEDGED
+    applies: hedged_note
+    closes_on: []
+    question: "A note uses a doubt word, so it does not answer the question."
+  - id: UNK-DENIED
+    applies: denied_note
+    closes_on: []
+    question: "A note names a step but says it has not happened, or ties it to a condition. It was not counted."
+
 stage_rules:
   - id: STG-TARGET
     stage: Target
-    rule: It is on the target list and nothing else is recorded
+    text: "The company is on the target list and there is no confident sign of awareness yet."
   - id: STG-AWARE
     stage: Aware
-    rule: A signal that supports Aware, such as an identified visit or an email open
+    text: "Someone at the company has been exposed. Outreach and ads count as exposure, not interest."
   - id: STG-INTERESTED
     stage: Interested
-    rule: A deliberate step, such as attending, downloading, replying or accepting an introduction
+    text: "Someone at the company took a step that shows interest."
   - id: STG-QUALIFIED
     stage: Qualified Lead
-    rule: A business need is identified in a note, a referral or a request
-  - id: STG-CONVERSATION
+    text: "A referral, a decision-maker meeting, or a real inquiry moved this to Qualified."
+  - id: STG-DISCOVERY
     stage: Active Conversation
-    rule: A discovery, scoping or executive meeting was held
+    text: "A discovery meeting is on the record."
   - id: STG-PROPOSAL
     stage: Proposal / RFP
-    rule: A proposal or pricing request, an RFP, a proposal we sent, or legal or procurement review
+    text: "A proposal was sent, or a formal RFP, shortlist, orals, or legal review is on the record."
   - id: STG-VERBAL
     stage: Verbal Commitment
-    rule: They said they intend to proceed, or contract terms are being negotiated
+    text: "A verbal yes is on the record."
   - id: STG-SIGNED
     stage: Signed Agreement
-    rule: The engagement letter was signed
-  - id: STG-STALLED
-    stage: Stalled
-    rule: Qualified Lead or later, then no meaningful activity for 45 days or more
+    text: "A signed agreement is on the record."
   - id: STG-LOST
     stage: Lost
-    rule: The CRM marks it lost, or they said they chose another firm or are not going ahead
-
-# Checked top to bottom; the first one that fits wins.
-trend_rules:
-  - id: TRD-STALLED
-    trend: Stalled
-    rule: The stage is Stalled
-  - id: TRD-CLOSED
-    trend: Steady
-    rule: Signed Agreement or Lost, with nothing newer
-  - id: TRD-PROGRESSING
-    trend: Progressing
-    rule: In the last 30 days, the stage moved forward or a Strong or stronger positive signal arrived
-  - id: TRD-SLOWING
-    trend: Slowing
-    rule: A negative signal in the last 30 days; quiet for 30+ days at Qualified Lead or later; or quiet for 60+ days at Aware or Interested
-  - id: TRD-STEADY
-    trend: Steady
-    rule: Still active, without moving forward
-  - id: TRD-UNCLEAR
-    trend: Unclear
-    rule: No recorded activity to judge from, or confidence is Insufficient evidence
-
-# Confidence starts at High and drops one level (to Low at most) for each failed check.
-confidence_checks:
-  - id: CONF-RECENT
-    check: Recent
-    fails_when: The key signal is more than 30 days old
-  - id: CONF-CORROBORATED
-    check: Corroborated
-    fails_when: The key fact comes from one source and one person only
-  - id: CONF-IDENTITY
-    check: Solid identity
-    fails_when: The key signal was linked through a probable match
-  - id: CONF-STRUCTURED
-    check: Structured record
-    fails_when: The key signal was read from free text rather than a structured field
-  - id: CONF-GAPS
-    check: No gaps
-    fails_when: A step is missing on the way here, such as a proposal with no meeting on record
-  - id: CONF-DECIDER
-    check: Decision maker seen
-    fails_when: At Active Conversation or later, no Decision Maker or Executive Sponsor has appeared in any interaction
-
-# These two force "Insufficient evidence", whatever the checks say.
-insufficient_evidence:
-  - id: INS-CONFLICT
-    rule: Sources contradict each other about the stage, for example the CRM says Verbal Commitment but nothing has been recorded for 60 days
-  - id: INS-PROBABLE
-    rule: Every signal behind the stage came through a probable match
-
-# Each question shows as UNKNOWN until a recorded fact answers it. From Qualified Lead on,
-# the classic qualification questions apply: who decides, budget and timeline.
-unknowns:
-  - id: UNK-NEED
-    question: Is there a real project or need?
-    from_stage: Interested
-    answered_by_signals: [need_identified, tech_partner_referral, rfp_received, proposal_requested]
-  - id: UNK-DECIDER
-    question: Who decides, and have we met them?
-    from_stage: Qualified Lead
-    answered_by_roles: [Decision Maker, Executive Sponsor]
-    answered_by_signals: [decision_process_confirmed]
-  - id: UNK-BUDGET
-    question: Is budget approved?
-    from_stage: Qualified Lead
-    answered_by_signals: [budget_confirmed]
-    answered_by_roles: [Finance Approver]
-  - id: UNK-TIMELINE
-    question: When do they plan to decide?
-    from_stage: Qualified Lead
-    answered_by_signals: [timeline_confirmed]
-    answered_by_crm: expected_close_date
-  - id: UNK-COMPETITION
-    question: Are they considering other firms?
-    from_stage: Proposal / RFP
-    answered_by_signals: [competitor_mentioned, no_competitor_confirmed, rfp_received]
-  - id: UNK-REVIEW
-    question: Where is legal and procurement review?
-    from_stage: Proposal / RFP
-    only_if_signals: [legal_joined, procurement_started]
-    answered_within_days: 14
-    answered_by_signals: [legal_joined, procurement_started, procurement_delay, contract_negotiation]
-  - id: UNK-SIGNATURE
-    question: What stands between the verbal yes and a signature?
-    from_stage: Verbal Commitment
-    answered_by_signals: [contract_negotiation]
-    answered_by_crm: expected_close_date
+    text: "A loss is on the record."
+  - id: STG-STALLED
+    stage: Stalled
+    text: "The pursuit reached Qualified or later, then went quiet for 45 days or more."
+  - id: STG-LAND
+    stage: Signed Agreement
+    text: "Another opportunity at this company is already signed. The stage shown is the open pursuit."

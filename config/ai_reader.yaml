@@ -1,0 +1,93 @@
+# The AI reads. The rules decide. reader_model was empty until the comparison picked one.
+# Picked by the written rule on November 8, 2026: google:gemini-3.1-flash-lite, 120 of 120 known notes in
+# three complete runs. The record is in docs/ai-model-decision.md. Nothing else in this file changed.
+reader_model: "google:gemini-3.1-flash-lite"
+max_output_tokens: 1024        # the same limit for every provider
+max_calls_per_run: 300
+pace_seconds: 0.4
+prompt_version: reader-v1
+answers_file: ai_answers/reader.jsonl
+runs_dir: ai_answers/runs      # one file per model and run; never overwritten
+fixture: tests/fixtures/notes_reworded.csv
+fixture_sha256: 4e069844b0aba57a4d8d91b682a59f3d333252b63f52f067435a70a195810910
+fixture_rows: 134
+
+# Reasoning policy, fixed on November 6, 2026 before any result. Each model uses the lowest
+# reasoning setting its provider documents for that model. Nothing is tuned after a result.
+#   anthropic: output_config.effort = low, and thinking.type = disabled (Haiku 5.5 and Sonnet 5.5
+#              otherwise decide per request whether to think). No temperature: Haiku 5.5 does not take one.
+#   openai:    reasoning.effort = none for gpt-6-luna, with temperature 0 (allowed only with none).
+#              gpt-6.1-sol does not accept none, so it uses low, its documented minimum, and no temperature.
+#   google:    thinking_config.thinking_level = minimal, the documented minimum for Gemini 3.x.
+#              The older thinking_budget is not sent.
+# Cost estimate: every prompt-side token (input, cache read, cache write) is priced at the input
+# rate and every answer-side token (output, thinking) at the output rate. That is an upper bound
+# applied the same way to every provider. Providers do not report a billed amount per call.
+candidates:
+  anthropic:claude-haiku-5-5:
+    key_env: ANTHROPIC_API_KEY
+    price_per_million: {input: 0.10, output: 0.50}
+    reasoning: {effort: low, thinking: disabled}
+  openai:gpt-6-luna:
+    key_env: OPENAI_API_KEY
+    price_per_million: {input: 0.10, output: 0.50}
+    reasoning: {effort: none, temperature: 0}
+  google:gemini-3.1-flash-lite:
+    key_env: GEMINI_API_KEY
+    price_per_million: {input: 0.25, output: 1.50}
+    reasoning: {thinking_level: minimal}
+step_up:
+  anthropic:claude-sonnet-5-5:
+    key_env: ANTHROPIC_API_KEY
+    price_per_million: {input: 2.00, output: 10.00}
+    reasoning: {effort: low, thinking: disabled}
+  openai:gpt-6.1-sol:
+    key_env: OPENAI_API_KEY
+    price_per_million: {input: 2.00, output: 10.00}
+    reasoning: {effort: low}
+  google:gemini-3.8-flash:
+    key_env: GEMINI_API_KEY
+    price_per_million: {input: 0.75, output: 3.75}
+    reasoning: {thinking_level: minimal}
+
+# The pick rule's numbers. The wording is in docs/ai-model-decision.md.
+pick_rule:
+  known_total: 120
+  pass_mark: 108          # a model must find at least this many known notes (median of 3 runs)
+  close_call: 3           # within this many notes, the cheaper model wins
+  max_invalid: 2          # more than this in any run and the model is out
+  max_wrong_extras: 2     # more than this wrong flagged extra in any run and the model is out
+  runs: 3
+  cost_decimals: 4
+
+# Quote checker. A suggested signal is dropped when one of these words sits within four words
+# before the quote in the same sentence. For a signal that moves a stage forward, a negation
+# inside the quote also drops it, and the quote must be at least three words.
+negation_words:
+  - not
+  - "no"
+  - never
+  - without
+  - nor
+  - neither
+  - cannot
+  - can't
+  - isn't
+  - wasn't
+  - aren't
+  - weren't
+  - hasn't
+  - haven't
+  - hadn't
+  - didn't
+  - doesn't
+  - don't
+  - won't
+min_quote_words_for_stage: 3
+
+instructions: |
+  You read one short note that someone at an accounting firm wrote about a client company.
+  Report only facts the note states as true. A hope, a plan, a possibility, a rumour, or a condition is not a fact. Words such as if, could, and may mean the statement is not certain, so set certain to false.
+  For each fact, copy the shortest exact words from the note that state it, character for character.
+  Use only the listed signal types. If nothing fits, return no findings.
+  Do not use outside knowledge. Do not guess a date or an amount.

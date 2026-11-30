@@ -1,280 +1,453 @@
-# Which column in each source file means what.
-#
-# This is the file to change when a real export arrives with different column
-# names, or when the system is pointed at another industry's data. Nothing in
-# the code refers to a source's own column names directly.
-#
-#   file          the file name inside data/raw (or data/clean)
-#   source        the source name stored with every row
-#   kind          what the rows are: master_list, campaign_list, spend, crm_accounts,
-#                 crm_contacts, opportunities, or activity (rows that become signals)
-#   date_column   when it happened; date_format tells the cleaner how to read
-#                 ambiguous dates: iso, us (month first), day_first, unix, month, any
-#   received_column  when the row reached us, if the export says so
-#   fields        standard field name: the source's column name
-#   event         the column(s) whose value decides the signal type, joined by ":"
-#   signal_map    event value: signal type ("*" matches anything)
-#   campaign      a fixed campaign for every row, if the source is one program
+# Source column names live only in this file. The pipeline maps them to logical names.
 
-sources:
-  target_accounts:
-    file: target_accounts.csv
-    source: target_list
-    kind: master_list
-    fields:
-      account_id: account_id
-      company_name: company_name
-      domain: website
-      industry: industry
-      company_size: employees
-      city: city
-      region: state_or_region
-      country: country
-      owner: owner
-      tier: tier
-      relationship: existing_relationship
+relationship_aliases:
+  Current:
+    - Current
+    - Current Client
+    - current
+    - Existing
+    - Client - Tax
+    - Client - Audit
+    - ACTIVE CLIENT
+    - Audit client
+    - Tax client
+    - Y
+    - "yes"
+    - "1"
+  Former:
+    - Former
+    - Past Client
+    - Ex-Client
+    - Alumni
+    - Lost client
+    - prior client
+  New:
+    - New
+    - Prospect
+    - Non-client
+    - "n/a"
+    - none
+    - ""
+  Unknown:
+    - Unknown
+    - Unclear
+    - TBD
 
-  campaigns:
-    file: campaigns.csv
-    source: marketing
-    kind: campaign_list
-    fields:
-      campaign_id: campaign_id
-      name: campaign_name
-      channel: channel
-      start_date: start_date
-      end_date: end_date
-      planned_budget: planned_budget_usd
-      description: description
+canonical_relationship:
+  - Current
+  - Former
+  - New
 
-  marketing_spend:
-    file: marketing_spend.csv
-    source: finance
-    kind: spend
-    fields:
-      invoice_id: invoice_id
-      month: month
-      campaign_id: campaign_id
-      category: category
-      amount: amount_usd
-      vendor: vendor
-      memo: memo
-
-  crm_accounts:
-    file: crm_accounts.csv
-    source: crm
-    kind: crm_accounts
-    date_format: us
-    fields:
-      crm_account_id: crm_account_id
+files:
+  target_accounts.csv:
+    record_type: target_account
+    columns:
+      account_id: source_account_id
       company_name: account_name
-      domain: website
-      country: billing_country
-      target_account_id: target_account_id
-      owner: owner
-      created: created_date
-
-  crm_contacts:
-    file: crm_contacts.csv
-    source: crm
-    kind: crm_contacts
-    date_format: us
-    fields:
-      crm_contact_id: crm_contact_id
-      crm_account_id: crm_account_id
-      first_name: first_name
-      last_name: last_name
+      website_domain: domain
+      tier: tier
+      client_status: relationship_raw
+      industry: industry
+      annual_revenue: annual_revenue
+      employee_count: employee_count
+      geography: geography
+      tech_budget: tech_budget
+      company_size: company_size
+      account_owner: owner
+  crm_contacts.csv:
+    record_type: contact
+    columns:
+      contact_id: contact_id
+      company_name: account_name
+      person_name: person_name
+      role: role
       email: email
-      job_title: title
-      modified: last_modified
-
-  crm_opportunities:
-    file: crm_opportunities.csv
-    source: crm
-    kind: opportunities
-    date_format: us
-    fields:
+      stale: stale
+      left_date: left_date
+      influential: influential
+      marketing_visible: marketing_visible
+  crm_opportunities.csv:
+    record_type: opportunity
+    date_column: occurred_at
+    received_column: received_at
+    columns:
       opportunity_id: opportunity_id
-      crm_account_id: crm_account_id
-      name: opportunity_name
-      service_line: service_line
-      amount: amount_usd
-      crm_stage: stage
-      lead_source: lead_source
-      status: status
+      company_name: account_name
+      opportunity_name: opportunity_name
+      crm_stage: crm_stage
+      occurred_at: occurred_at
+      received_at: received_at
+      fee: fee
+      outcome: outcome
       loss_reason: loss_reason
-      created: created_date
-      expected_close: expected_close_date
-      closed: closed_date
-
-  crm_activities:
-    file: crm_activities.csv
-    source: crm
-    kind: activity
-    date_column: activity_date
-    date_format: us
-    fields:
-      crm_account_id: crm_account_id
-      crm_contact_id: crm_contact_id
-      details: subject
-    event: activity_type
-    campaign_by_event:      # some activity types belong to a marketing program
-      Introduction: CMP-09
-    signal_map:
-      Discovery meeting: discovery_meeting
-      Follow-up meeting: follow_up_meeting
-      Executive meeting: executive_meeting
-      Meeting cancelled: meeting_cancelled
-      Call: informal_conversation
-      Introduction: personal_introduction
-      Outreach: outreach_sent
-      Proposal requested: proposal_requested
-      Pricing requested: pricing_requested
-      RFP received: rfp_received
-      Proposal sent: proposal_sent
-      Legal review: legal_joined
-      Procurement started: procurement_started
-      Verbal commitment: verbal_commitment
-      Negotiation: contract_negotiation
-      Contract signed: contract_signed
-
-  meetings:
-    file: meetings.csv
-    source: meetings
-    kind: activity
-    date_column: start_time
-    date_format: iso
-    fields:
-      details: subject
-      attendees: attendees
-    event: [status, category]
-    signal_map:
-      held:Discovery: discovery_meeting
-      held:Follow-up: follow_up_meeting
-      held:Executive: executive_meeting
-      cancelled:*: meeting_cancelled
-      scheduled:*: meeting_scheduled
-
-  meeting_notes:
-    file: meeting_notes.jsonl
-    source: notes
-    kind: activity
-    date_column: note_date
-    date_format: any
-    fields:
-      crm_account_id: crm_account_id
-      company_name: company
-      email: contact_email
-      details: note_type
-      text: text
-    event: note_type
-    signal_map: {}          # notes become signals only through the notes reader
-
-  email_events:
-    file: email_events.csv
-    source: email
-    kind: activity
-    date_column: event_time
-    date_format: unix
-    fields:
-      email: recipient_email
-      campaign_id: campaign_id
-      text: reply_text
-    event: event_type
-    signal_map:
-      sent: outreach_sent
-      opened: email_opened
-      replied: email_replied
-      unsubscribed: unsubscribed
-
-  web_visits:
-    file: web_visits.csv
-    source: website
-    kind: activity
-    date_column: visit_time
-    date_format: iso
-    fields:
-      company_name: visitor_company
-      domain: visitor_domain
-      email: form_email
-      details: page
-      asset: asset
-      campaign_id: utm_campaign
-    default_campaign: CMP-10   # identified visits with no campaign tag count toward the website program
-    event: action
-    signal_map:
-      page_view: website_visit
-      download: content_downloaded
-
-  event_attendance:
-    file: event_attendance.csv
-    source: events
-    kind: activity
-    date_column: event_date
-    date_format: day_first
-    received_column: exported_at
-    fields:
-      person_name: registrant_name
+      contract_type: contract_type
+      practice: practice
+      signal_hint: signal_hint
+  crm_activities.csv:
+    record_type: activity
+    columns:
+      activity_id: source_id
+      company_name: account_name
+      person_name: person_name
+      role: role
+      activity_type: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      opportunity_id: opportunity_id
+      subject: detail
+  email_events.csv:
+    record_type: email
+    columns:
+      event_id: source_id
+      company_name: account_name
       email: email
-      company_name: company
-      job_title: job_title
-      campaign_id: campaign_id
-      details: event_name
-    event: [event_type, status]
-    signal_map:
-      Webinar:registered: webinar_registered
-      Webinar:attended: webinar_attended
-      Webinar:no-show: webinar_registered
-      Roundtable:attended: event_attended
-      Conference:attended: conference_conversation
+      person_name: person_name
+      event_type: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      is_bot: is_bot
+      user_agent: user_agent
+      opportunity_id: opportunity_id
+  web_visits.csv:
+    record_type: web
+    columns:
+      visit_id: source_id
+      company_name: account_name
+      domain: domain
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      referrer: referrer
+      page: detail
+  event_attendance.csv:
+    record_type: event
+    columns:
+      event_id: source_id
+      company_name: account_name
+      person_name: person_name
+      role: role
+      event_name: detail
+      event_kind: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      opportunity_id: opportunity_id
+  ad_events.csv:
+    record_type: ad
+    columns:
+      ad_id: source_id
+      company_name: account_name
+      domain: domain
+      event_type: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+  content_events.csv:
+    record_type: content
+    columns:
+      content_id: source_id
+      company_name: account_name
+      person_name: person_name
+      email: email
+      content_type: signal_hint
+      title: detail
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      opportunity_id: opportunity_id
+  referrals.csv:
+    record_type: referral
+    columns:
+      referral_id: source_id
+      company_name: account_name
+      partner_name: detail
+      referral_type: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      program_id: program_id
+      opportunity_id: opportunity_id
+      notes: note_body
+  billing.csv:
+    record_type: billing
+    columns:
+      invoice_id: source_id
+      company_name: account_name
+      occurred_at: occurred_at
+      received_at: received_at
+      amount: fee
+      service: detail
+  firm_checks.csv:
+    record_type: firm_check
+    columns:
+      check_id: source_id
+      company_name: account_name
+      opportunity_id: opportunity_id
+      check_type: check_type
+      status: check_status
+      occurred_at: occurred_at
+      received_at: received_at
+      detail: detail
+  proposals.csv:
+    record_type: proposal
+    columns:
+      proposal_id: source_id
+      company_name: account_name
+      opportunity_id: opportunity_id
+      occurred_at: occurred_at
+      received_at: received_at
+      fee: fee
+      contract_type: contract_type
+      event: signal_hint
+      detail: detail
+  notes.csv:
+    record_type: note
+    columns:
+      note_id: source_id
+      company_name: account_name
+      person_name: person_name
+      role: role
+      occurred_at: occurred_at
+      received_at: received_at
+      body: note_body
+      author: detail
+      opportunity_id: opportunity_id
+      note_class: note_class
+  market_context.csv:
+    record_type: context
+    columns:
+      context_id: source_id
+      company_name: account_name
+      context_type: signal_hint
+      occurred_at: occurred_at
+      received_at: received_at
+      headline: detail
+  # Messages the client wrote (email replies). Read for tone only (calder_abm/tone.py): they make no
+  # signal, add no contact, and never move a stage.
+  client_replies.csv:
+    record_type: client_reply
+    columns:
+      reply_id: source_id
+      company_name: account_name
+      person_name: person_name
+      role: role
+      occurred_at: occurred_at
+      received_at: received_at
+      body: reply_body
 
-  partner_referrals:
-    file: partner_referrals.csv
-    source: partners
-    kind: activity
-    date_column: referral_date
-    date_format: any
-    campaign: CMP-06
-    fields:
-      company_name: company_name
-      domain: company_website
-      person_name: contact_name
-      job_title: contact_title
-      email: contact_email
-      details: partner_name
-      text: stated_need
-      consent: client_agreed
-    event: "*"
-    signal_map:
-      "*": tech_partner_referral
-
-  external_signals:
-    file: external_signals.json
-    source: external
-    kind: activity
-    date_column: date
-    date_format: iso
-    fields:
-      company_name: company_name
-      domain: company_website
-      details: headline
-    event: kind
-    signal_map:
-      news: news_trigger
-      job posting: job_posting
-
-  linkedin_ads:
-    file: linkedin_ads.csv
-    source: marketing
-    kind: activity
-    date_column: report_month
-    date_format: month
-    fields:
-      company_name: company_name
-      domain: company_website
-      campaign_id: campaign_id
-      impressions: impressions
-      engagements: engagements
-    event: "*"
-    signal_map:
-      "*": ad_shown          # an engagement count above zero also creates a LinkedIn engagement signal
+# Names the one-command run accepts. A heading here is a supported rename.
+# Anything else is reported and not used.
+intake:
+  file_aliases:
+    accounts_export.csv: target_accounts.csv
+    deals.csv: crm_opportunities.csv
+    later_deals.csv: crm_opportunities.csv
+    updated_deals.csv: crm_opportunities.csv
+    meetings.csv: crm_activities.csv
+    proposals_export.csv: proposals.csv
+  column_aliases:
+    # Headings as common CRM and marketing exports write them. Matching ignores case and extra spaces.
+    # A heading that is not listed is reported as unused; nothing is guessed from it.
+    target_accounts.csv:
+      Account Name: company_name
+      Company: company_name
+      Company name: company_name
+      Account: company_name
+      Website: website_domain
+      Website URL: website_domain
+      Domain: website_domain
+      Client status: client_status
+      Relationship: client_status
+      Lifecycle stage: client_status
+      Annual revenue: annual_revenue
+      Annual Revenue (USD): annual_revenue
+      Revenue: annual_revenue
+      Employees: employee_count
+      Number of Employees: employee_count
+      Headcount: employee_count
+      Location: geography
+      Country: geography
+      Country/Region: geography
+      Region: geography
+      Tech budget: tech_budget
+      IT budget: tech_budget
+      Technology budget: tech_budget
+      Size: company_size
+      Company size: company_size
+      Industry: industry
+      Sector: industry
+      Tier: tier
+      Priority tier: tier
+      Account ID: account_id
+      ID: account_id
+      Owner: account_owner
+      Account Owner: account_owner
+      Company owner: account_owner
+      Account leader: account_owner
+    crm_opportunities.csv:
+      Company: company_name
+      Company name: company_name
+      Account Name: company_name
+      Account: company_name
+      Client: company_name
+      Opportunity: opportunity_name
+      Opportunity Name: opportunity_name
+      Deal: opportunity_name
+      Deal name: opportunity_name
+      Opportunity ID: opportunity_id
+      Deal ID: opportunity_id
+      Stage: crm_stage
+      CRM stage: crm_stage
+      Deal Stage: crm_stage
+      Date: occurred_at
+      When: occurred_at
+      Close Date: occurred_at
+      Stage date: occurred_at
+      Received: received_at
+      Last Modified: received_at
+      Updated: received_at
+      Amount: fee
+      Amount (USD): fee
+      Deal value: fee
+      Fee: fee
+      Type: contract_type
+      Contract type: contract_type
+    crm_activities.csv:
+      Company: company_name
+      Company name: company_name
+      Account Name: company_name
+      Account: company_name
+      Client: company_name
+      Activity: activity_type
+      Activity Type: activity_type
+      When: occurred_at
+      Date: occurred_at
+      Activity Date: occurred_at
+      Received: received_at
+      Logged: received_at
+      Created: received_at
+      Subject: subject
+      Person: person_name
+      Contact: person_name
+      Contact name: person_name
+      Role: role
+      Title: role
+      Job title: role
+      Opportunity ID: opportunity_id
+    proposals.csv:
+      Company: company_name
+      Company name: company_name
+      Account Name: company_name
+      Account: company_name
+      Client: company_name
+      Opportunity ID: opportunity_id
+      Date: occurred_at
+      When: occurred_at
+      Sent on: occurred_at
+      Sent: occurred_at
+      Received: received_at
+      Logged: received_at
+      Amount: fee
+      Amount (USD): fee
+      Fee: fee
+      Event: event
+      Status: event
+      Detail: detail
+      Notes: detail
+      Note: detail
+    notes.csv:
+      Company: company_name
+      Company name: company_name
+      Account Name: company_name
+      Account: company_name
+      Client: company_name
+      Person: person_name
+      Contact: person_name
+      Contact name: person_name
+      Role: role
+      Title: role
+      Job title: role
+      Date: occurred_at
+      When: occurred_at
+      Received: received_at
+      Entered: received_at
+      Logged: received_at
+      Note: body
+      Notes: body
+      Body: body
+      Text: body
+      Author: author
+      Written by: author
+      Opportunity ID: opportunity_id
+      Note ID: note_id
+  # Values as common exports write them, mapped to the words the rules know. Matching ignores case,
+  # spaces, hyphens and underscores. An activity type or a proposal event that is not listed makes no
+  # signal and is logged (UNKNOWN_ACTIVITY_TYPE, UNKNOWN_PROPOSAL_EVENT), never guessed. A deal stage
+  # that is not one of the tool's own stage names is kept as the CRM's claim, shown as written, and
+  # logged (UNKNOWN_DEAL_STAGE): it cannot be compared with the evidence until a person decides which
+  # stage it means. There is no table for that yet.
+  value_aliases:
+    crm_activities.csv:
+      discovery meeting: discovery_meeting
+      meeting discovery: discovery_meeting
+      discovery call: discovery_meeting
+      scoping meeting: discovery_meeting
+      meeting with decision maker: meeting_decider
+      decision maker meeting: meeting_decider
+      executive meeting: meeting_decider
+      working session: meeting_decider
+      staff meeting: meeting_staff
+      meeting with staff: meeting_staff
+      cancelled meeting: meeting_cancelled
+      meeting cancelled: meeting_cancelled
+      meeting canceled: meeting_cancelled
+      meeting requested: meeting_requested
+      inbound inquiry: inbound_inquiry
+      inbound enquiry: inbound_inquiry
+      verbal yes: verbal_yes
+      verbal commitment: verbal_yes
+      oral go ahead: verbal_yes
+    proposals.csv:
+      proposal sent: sent
+      sent proposal: sent
+      submitted: sent
+      shortlisted: shortlist
+      short list: shortlist
+      oral presentation: orals
+      orals held: orals
+      presentation: orals
+      second quote required: second_quote_required
+      second quote needed: second_quote_required
+      second quote received: second_quote_received
+      second bid received: second_quote_received
+    crm_opportunities.csv:
+      # Used for the outcome column, and for the stage column when an export has no outcome column.
+      # Only a closed stage becomes an outcome; every other stage stays a claim, not proof.
+      closed won: signed
+      won: signed
+      signed: signed
+      signed agreement: signed
+      closed lost: lost
+      lost: lost
+      lost at orals: lost_orals
+      lost at shortlist: lost_shortlist
+  essential:
+    target_accounts.csv: [company_name]
+    crm_opportunities.csv: [company_name, opportunity_id, occurred_at, received_at]
+    crm_activities.csv: [company_name, occurred_at, received_at]
+    proposals.csv: [company_name, occurred_at, received_at, event]
+    notes.csv: [company_name, occurred_at, received_at, body]
+  # A file whose name is not listed above is recognised by its headings: the kind whose essential
+  # headings are all present and that matches the most headings wins. A tie, or no match, is reported
+  # and the file is not read.
+  recognise_by_headings: true
+  # An Excel workbook (.xlsx or .xlsm) is read as one table for each visible worksheet, by the same rules
+  # as a CSV file. A worksheet named like a supported export (Meetings, Notes, Target accounts) is read
+  # as that export; any other worksheet is recognised by its headings. A workbook that unpacks to more
+  # than this many megabytes is refused, so a damaged file cannot fill the computer's memory.
+  excel:
+    max_unpacked_mb: 200
+  fee_files:
+    - crm_opportunities.csv
+    - proposals.csv

@@ -1,134 +1,157 @@
-# Attention tiers and the next-best-action playbook.
-#
-# Rules are checked in the order listed; the first one that matches an account
-# produces its tier or its recommendation. Wording, roles, channels and day
-# thresholds live here. Each condition is a small named function in
-# calder_abm/prioritize.py or calder_abm/recommend.py, one per rule ID.
-#
-# Allowed channels: Email, Partner outreach, Meeting, Event or webinar, LinkedIn, Internal
+# First match wins. A5 is the walkthrough for a general counsel reviewing terms.
+# Attention tiers are checked in the order below, separately from the action.
 
-attention_tiers:
-  - tier: Won
-    when: "Signed Agreement: hand over to delivery; no further marketing spend"
-  - tier: Find out
-    when: Confidence is Insufficient evidence
-  - tier: Act now
-    when: At Proposal / RFP or Verbal Commitment, or a follow-up is overdue under rules A4 to A8
-  - tier: Push
-    when: At Qualified Lead or Active Conversation and Progressing; Stalled for under 90 days; a Tier 1 account with a new news or hiring trigger; or a current client of other services with no AI conversation yet
-  - tier: Reduce spend
-    when: Stalled for 90+ days, Lost, or no engagement after 3+ campaign exposures in the last 6 months for an account first reached more than one sales cycle (330 days) ago
-  - tier: Nurture
-    when: Everything else
+attention_order:
+  - id: ATT-WON
+    label: Won
+    text: "A goal-sized pursuit, or every open pursuit, is signed."
+  - id: ATT-FIND
+    label: Find out
+    text: "The evidence is thin, a decision maker is missing, a conflict check is open, or a past champion has left."
+  - id: ATT-ACT
+    label: Act now
+    text: "A proposal or a verbal yes is in motion and the evidence is strong enough to act."
+  - id: ATT-PUSH
+    label: Push
+    text: "The company is moving, and a meeting or a qualification step is the right push."
+  - id: ATT-REDUCE
+    label: Reduce spend
+    text: "The pursuit is lost, stalled, or blocked. Stop spending as if it were live."
+  - id: ATT-NURTURE
+    label: Nurture
+    text: "Keep a light touch. There is no live pursuit to push."
 
-tier_settings:
-  stalled_push_max_days: 90       # Stalled for fewer days than this = Push, more = Reduce spend
-  new_trigger_days: 30            # a news or hiring trigger this recent counts as "new"
-  exposure_lookback_days: 180     # "the last 6 months"
-  min_exposures_without_engagement: 3
-  min_days_since_first_exposure: 330   # one sales cycle: no account is written off for silence before then
-
-playbook:
+rules:
   - id: A1
-    when: Signed Agreement
-    action: Hand over to delivery and book a 90-day check-in
-    who: Executive Sponsor
-    channel: Meeting
-  - id: A2
-    when: Lost
-    action: Ask for feedback, pause spend, revisit in 6 months
-    who: Decision Maker
-    channel: Partner outreach
+    match: signed
+    tier: Won
+    channel: ""   # no channel: there is nothing to send
+    who: "the relationship partner"
+    title: "Nothing to chase. Record what was signed."
+    template: "{name} is signed as of {review}. {signed_note}"
   - id: A3
-    when: Confidence is Insufficient evidence
-    action: Confirm the real status and correct the CRM before spending more
-    who: Account owner
+    match: independence_blocked
+    tier: Reduce spend
     channel: Internal
+    who: "the relationship partner"
+    title: "Do not offer this advisory work."
+    template: "Do not pursue advisory work at {name}. The independence check blocked it on {block_date} because this is an audit client and the work is off limits."
+  - id: A2
+    match: lost
+    tier: Reduce spend
+    channel: ""   # no channel: there is nothing to send
+    who: "the relationship partner"
+    title: "Stop the campaign."
+    template: "Stop spending on {name}. The loss was recorded on {loss_date}. {loss_sentence}"
   - id: A4
-    when: Verbal Commitment, no progress toward signature for 14+ days
-    action: Partner call to clear what stands between the verbal yes and a signature; check for budget or leadership changes
-    who: Decision Maker or Executive Sponsor
-    channel: Partner outreach
-    days: 14
+    match: conflict_open
+    tier: Find out
+    channel: Internal
+    who: "the risk partner"
+    title: "Resolve the open conflict check before the next meeting."
+    template: "Do not push {name} while the conflict check is open. It was opened on {conflict_opened_date} and was still open on {review}."
   - id: A5
-    when: Proposal / RFP, legal involved, no legal follow-up for 14+ days
-    action: Offer the General Counsel a walkthrough of the terms
-    who: Legal Reviewer
-    channel: Partner outreach
-    days: 14
-  - id: A6
-    when: Proposal / RFP, procurement started, no follow-up for 10+ days
-    action: "Send the vendor pack: security answers, insurance, references"
-    who: Procurement
-    channel: Email
-    days: 10
-  - id: A7
-    when: Proposal requested but not sent within 7 days
-    action: Send the proposal; it is overdue
-    who: The person who asked
-    channel: Email
-    days: 7
-  - id: A8
-    when: Proposal sent, no response for 14+ days
-    action: Offer a 30-minute walkthrough of the proposal
-    who: Decision Maker
-    channel: Partner outreach
-    days: 14
-  - id: A9
-    when: Stalled
-    action: Re-engage with something new and relevant; after 90 days, reduce spend
-    who: Most senior engaged contact
-    channel: Partner outreach
+    match: proposal_legal
+    tier: Act now
+    channel: Meeting
+    who: "{gc_name}, General Counsel"
+    title: "Offer the General Counsel a walkthrough of the terms."
+    template: "Offer {gc_name}, the General Counsel, a walkthrough of the terms. The proposal was sent on {proposal_date}, and legal was still reviewing it on {legal_date}."
   - id: A10
-    when: Active Conversation, decision maker not yet seen
-    action: Ask the champion to bring the decision maker to a follow-up
-    who: Champion (Influencer)
-    channel: Meeting
+    match: contracting_delay
+    tier: Act now
+    channel: Email
+    who: "{person}"
+    title: "Clear the delay on the engagement letter or statement of work."
+    template: "Call {person} about the contracting delay at {name}. It was recorded on {warning_date}, after the verbal yes on {verbal_date}. Nothing has moved toward a signature since."
+  - id: A8
+    match: acceptance_open
+    tier: Act now
+    channel: Internal
+    who: "the acceptance partner"
+    title: "Clear client acceptance before sending paper."
+    template: "Hold the paper at {name}. The verbal yes was on {verbal_date}, and the acceptance check has been open since {acceptance_date}. Do not send an engagement letter until acceptance is cleared."
+  - id: A6
+    match: verbal_warning
+    tier: Act now
+    channel: Call
+    who: "{person}"
+    title: "Deal with the warning that followed the verbal yes."
+    template: "Talk with {person} at {name}. {warning_label} was recorded on {warning_date}, after the verbal yes on {verbal_date}. Nothing has moved toward a signature since."
+  - id: A7
+    match: second_quote_open
+    tier: Act now
+    channel: Email
+    who: "{person}"
+    title: "Get the required second quote."
+    template: "Ask {person} for the second quote at {name}. The fee is {fee_text}, which is over $250,000, and no second quote had been received by {review}."
+  - id: A9
+    match: verbal
+    tier: Act now
+    channel: Email
+    who: "{person}"
+    title: "Move the verbal yes to a signature."
+    template: "Send the signing paper to {person} at {name}. The verbal yes was on {verbal_date}, and no warning has been recorded since."
   - id: A11
-    when: Active Conversation, no follow-up meeting for 21+ days
-    action: Send a recap with a proposed next step
-    who: Discovery attendee
-    channel: Email
-    days: 21
+    match: champion_left_former
+    tier: Find out
+    channel: Call
+    who: "the new CFO or General Counsel"
+    title: "Find the new CFO or General Counsel before any campaign."
+    template: "Do not start a campaign at {name}. The champion had left by {left_date}, and the CRM contacts are stale. Find the new CFO or General Counsel first."
   - id: A12
-    when: Qualified Lead, no meeting yet
-    action: Partner asks for a meeting about the stated need
-    who: The person who stated the need, or the referrer
-    channel: Partner outreach
+    match: stalled
+    tier: Reduce spend
+    channel: Call
+    who: "{person}"
+    title: "One revival call, then stop spending."
+    template: "{name} reached a live stage and then went quiet for {quiet_days} days, as of {review}. Make one call to {person}. If there is no answer, stop the spend."
   - id: A13
-    when: Interested, 3+ people engaged in 30 days, no meeting yet
-    action: "A buying group may be forming: partner asks for a discovery meeting"
-    who: Most senior engaged contact
-    channel: Partner outreach
-    days: 30
-    people: 3
+    match: no_decider
+    tier: Find out
+    channel: Email
+    who: "a CFO or General Counsel"
+    title: "Find a decision maker before pushing the pursuit."
+    template: "Do not push {name} yet. The pursuit is at {stage_label} and no CFO, General Counsel, or other decision maker is on the record as of {review}."
   - id: A14
-    when: Interested, no meeting yet
-    action: Invite them to the next roundtable or webinar
-    who: Engaged contacts
-    channel: Event or webinar
+    match: insufficient
+    tier: Find out
+    channel: Internal
+    who: "the pursuit owner"
+    title: "Confirm the stage before acting."
+    template: "Do not act on {name} yet. The evidence is marked Insufficient evidence as of {review}. {insufficient_reason}"
   - id: A15
-    when: Current client of other services, no AI conversation yet
-    action: The engagement partner introduces the AI practice at the next client meeting
-    who: Main client contact
-    channel: Meeting
+    match: proposal
+    tier: Push
+    channel: Email
+    who: "{person}"
+    title: "Follow up on the proposal."
+    template: "Follow up with {person} at {name}. The proposal was sent on {proposal_date} and legal review is not the open issue."
   - id: A16
-    when: Aware
-    action: "Light nurture: add to the next webinar invitation"
-    who: Engaged contacts
-    channel: Email
+    match: discovery
+    tier: Push
+    channel: Meeting
+    who: "{person}"
+    title: "Keep discovery moving toward a proposal."
+    template: "Book the next discovery step with {person} at {name}. The last meeting on the record was {last_meeting_date}."
   - id: A17
-    when: Target with a news or hiring trigger
-    action: Warm introduction through a partner's network
-    who: Likely sponsor, such as the CFO or Chief Risk Officer
-    channel: LinkedIn
+    match: qualified
+    tier: Push
+    channel: Meeting
+    who: "{person}"
+    title: "Turn the qualified lead into a discovery meeting."
+    template: "Ask {person} at {name} for a discovery meeting. The company reached Qualified on {qualified_date}."
   - id: A18
-    when: Target, nothing else
-    action: Low-cost awareness only; no partner time yet
-    who: Role to identify
-    channel: LinkedIn
-  - id: A19
-    when: Any other open account, on track
-    action: Keep momentum; confirm the next step and its date
-    who: Most senior engaged contact
+    match: interested
+    tier: Nurture
     channel: Email
+    who: "{person}"
+    title: "Invite them to a useful next step."
+    template: "Send {person} at {name} one useful invitation. They have shown interest, and there is no qualified pursuit yet."
+  - id: A19
+    match: default
+    tier: Nurture
+    channel: Email
+    who: "a named contact, once you have one"
+    title: "Keep a light touch."
+    template: "Keep {name} on a light touch. As of {review} there is no live pursuit to push."

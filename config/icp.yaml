@@ -1,0 +1,74 @@
+# Ideal customer profile for this practice. Change the numbers here.
+# A miss does not remove a company and does not close a pursuit.
+name: Calder Hollis AI Assurance
+disclaimer: "A company outside this profile stays on the list. A valuable pursuit can sit outside the target market."
+min_known: 3
+outside_misses: 2
+criteria:
+  - id: ICP-REVENUE
+    field: annual_revenue
+    label: Annual revenue
+    min: 200000000
+  - id: ICP-EMPLOYEES
+    field: employee_count
+    label: Employee count
+    min: 500
+  - id: ICP-INDUSTRY
+    field: industry
+    label: Industry
+    any_of:
+      - Industrial
+      - Manufacturing
+      - Energy
+      - Insurance
+      - Banking
+      - Health
+      - Utilities
+      - Logistics
+      - Municipal
+      - Holdings
+      - Chemicals
+      - Foods
+      - Mining
+      - Metals
+      - Packaging
+      - Professional
+      - Software
+      - Transit
+      - Retail
+  - id: ICP-GEOGRAPHY
+    field: geography
+    label: Location
+    any_of:
+      - United States
+      - Canada
+  - id: ICP-TECH-BUDGET
+    field: tech_budget
+    label: Technology budget
+    min: 1000000
+  - id: ICP-SIZE
+    field: company_size
+    label: Company size
+    any_of:
+      - Medium
+      - Large
+  # Used only when a fee is already on the file. A missing fee is not a miss.
+  - id: ICP-DEAL
+    field: potential_fee
+    label: Potential deal value
+    min: 250000
+    skip_if_blank: true
+fits:
+  strong:
+    id: ICP-STRONG
+    label: Strong fit
+  partial:
+    id: ICP-PARTIAL
+    label: Partial fit
+  outside:
+    id: ICP-OUTSIDE
+    label: Outside the profile
+  thin:
+    id: ICP-THIN
+    label: Not enough profile data
+cycle_note: "Sales cycles of about a year are expected. Cycle length is not used to accept or reject a company."

@@ -1,341 +1,549 @@
-# The signal model: what each kind of signal means and how strong it is.
-#
-# Strengths are words, never numbers, and they are never added up into a score.
-# They decide which stage a signal can support and they explain decisions.
-#
-#   direction       Positive, Negative or Neutral
-#   strength        None, Very weak, Weak, Medium, Strong, Very strong, Decisive
-#   supports_stage  the furthest stage this signal can prove on its own (blank = none)
-#   meeting_held    true for meetings that actually took place
-#
-# "Meaningful activity" means a positive signal of Medium strength or above from
-# the account, or any meeting held. Our own actions are never meaningful activity.
+# counts_for_stage: the signal may set a stage
+# firm_action: the firm's own action. Only proposal_sent may move a stage past exposure.
+# resets_quiet: a real step that restarts the 45-day quiet clock
+# warning: a warning sign. After a verbal yes, an unresolved warning slows the trend.
+# closes: unknown questions this fact answers
+# marketing channel files are email, web, events, and ads. Meetings and notes are not.
 
-signal_types:
-  # --- Their engagement -------------------------------------------------------
-  website_visit:
-    label: Website visit
-    category: Engagement
-    direction: Positive
-    strength: Weak
-    supports_stage: Aware
-    explanation: Someone at a known company viewed our site
-  email_opened:
-    label: Email opened
-    category: Engagement
-    direction: Positive
-    strength: Very weak
-    supports_stage: Aware
-    explanation: An email was opened; unreliable, because some mail apps open emails automatically
-  linkedin_engagement:
-    label: LinkedIn engagement
-    category: Engagement
-    direction: Positive
-    strength: Weak
-    supports_stage: Aware
-    explanation: Liked, commented on or followed our content
-  webinar_registered:
-    label: Webinar registered
-    category: Engagement
-    direction: Positive
-    strength: Weak
-    supports_stage: Aware
-    explanation: Signed up for a webinar
-  webinar_attended:
-    label: Webinar attended
-    category: Engagement
-    direction: Positive
-    strength: Weak
-    supports_stage: Interested
-    explanation: Attended a webinar
-  content_downloaded:
-    label: Content downloaded
-    category: Engagement
-    direction: Positive
-    strength: Weak
-    supports_stage: Interested
-    explanation: Downloaded a report or guide
-  conference_conversation:
-    label: Conference conversation
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: Interested
-    explanation: Talked with our team at a conference
-  event_attended:
-    label: Event attended
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: Interested
-    explanation: Attended our roundtable, dinner or event
-  email_replied:
-    label: Email replied
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: Interested
-    explanation: Replied to us, not negatively
-  personal_introduction:
-    label: Personal introduction
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: Interested
-    explanation: Someone in our network introduced us, and they accepted
-  informal_conversation:
-    label: Informal conversation
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: Interested
-    explanation: A partner logged a call, dinner or chance meeting
-  tech_partner_referral:
-    label: Technology partner referral
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Interested
-    explanation: A technology partner, such as a software vendor, referred them to us; a stated need also creates a Need identified signal
-  need_identified:
-    label: Need identified
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Qualified Lead
-    explanation: A business need stated in a note, a referral or a request
-  meeting_scheduled:
-    label: Meeting scheduled
-    category: Engagement
-    direction: Positive
-    strength: Medium
-    supports_stage: null
-    explanation: A meeting was booked but has not happened yet
-  discovery_meeting:
-    label: Discovery meeting
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Active Conversation
-    meeting_held: true
-    explanation: First meeting about their requirements
-  executive_meeting:
-    label: Executive meeting
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Active Conversation
-    meeting_held: true
-    explanation: A meeting with a C-level sponsor
-  follow_up_meeting:
-    label: Follow-up meeting
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Active Conversation
-    meeting_held: true
-    explanation: A further meeting held
-  proposal_requested:
-    label: Proposal requested
-    category: Engagement
-    direction: Positive
-    strength: Very strong
-    supports_stage: Proposal / RFP
-    explanation: They asked for a proposal
-  pricing_requested:
-    label: Pricing requested
-    category: Engagement
-    direction: Positive
-    strength: Very strong
-    supports_stage: Proposal / RFP
-    explanation: They asked for pricing
-  rfp_received:
-    label: RFP received
-    category: Engagement
-    direction: Positive
-    strength: Very strong
-    supports_stage: Proposal / RFP
-    explanation: They issued a formal request for proposals
-  legal_joined:
-    label: Legal joined
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Proposal / RFP
-    explanation: Their legal team joined a meeting or began reviewing terms
-  procurement_started:
-    label: Procurement started
-    category: Engagement
-    direction: Positive
-    strength: Strong
-    supports_stage: Proposal / RFP
-    explanation: Procurement, vendor onboarding or a security questionnaire began
-  verbal_commitment:
-    label: Verbal commitment
-    category: Engagement
-    direction: Positive
-    strength: Very strong
-    supports_stage: Verbal Commitment
-    explanation: They said they intend to proceed
-  contract_negotiation:
-    label: Contract negotiation
-    category: Engagement
-    direction: Positive
-    strength: Very strong
-    supports_stage: Verbal Commitment
-    explanation: Terms or redlines are being negotiated
-  contract_signed:
-    label: Contract signed
-    category: Engagement
-    direction: Positive
-    strength: Decisive
-    supports_stage: Signed Agreement
-    explanation: The engagement letter was signed
-
-  # --- Our own actions (never move the stage, except a proposal we sent) -----
-  proposal_sent:
-    label: Proposal sent
-    category: Calder activity
-    direction: Neutral
-    strength: None
-    supports_stage: Proposal / RFP
-    explanation: We sent a proposal (our action)
+signals:
   outreach_sent:
+    group: Calder activity
     label: Outreach sent
-    category: Calder activity
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: We emailed, messaged, called or invited them (our action)
-  ad_shown:
-    label: Ad shown
-    category: Calder activity
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: Our ads were shown to people at the company, from a company-level report
-
-  # --- Warning signs ----------------------------------------------------------
-  meeting_cancelled:
-    label: Meeting cancelled
-    category: Negative
-    direction: Negative
-    strength: Medium
-    supports_stage: null
-    explanation: A meeting was cancelled
-  unsubscribed:
-    label: Unsubscribed
-    category: Negative
-    direction: Negative
-    strength: Weak
-    supports_stage: null
-    explanation: They opted out of email
-  negative_reply:
-    label: Negative reply
-    category: Negative
-    direction: Negative
-    strength: Strong
-    supports_stage: null
-    explanation: '"Not now", "no budget" or similar'
-  contact_left:
-    label: Contact left
-    category: Negative
-    direction: Negative
-    strength: Strong
-    supports_stage: null
-    explanation: A key contact left the company
-  leadership_change:
-    label: Leadership change
-    category: Negative
-    direction: Negative
-    strength: Strong
-    supports_stage: null
-    explanation: A new executive, or a reorganization where our sponsor sits
-  budget_cut:
-    label: Budget cut or freeze
-    category: Negative
-    direction: Negative
-    strength: Strong
-    supports_stage: null
-    explanation: Their budget was cut, frozen or moved elsewhere
-  priorities_changed:
-    label: Priorities changed
-    category: Negative
-    direction: Negative
-    strength: Strong
-    supports_stage: null
-    explanation: They paused the project or moved it down their list
-  procurement_delay:
-    label: Procurement delay
-    category: Negative
-    direction: Negative
-    strength: Medium
-    supports_stage: null
-    explanation: Their procurement or legal review is held up
-  no_response_45d:
-    label: No response, 45+ days
-    category: Negative
-    direction: Negative
-    strength: Medium
-    supports_stage: Stalled
-    explanation: "Made by the system: no meaningful activity from the account for 45 days or more"
+    stage: Aware
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "Calder Hollis sent outreach on {date}. That is exposure, not interest."
+  email_open_human:
+    group: Engagement
+    label: Email opened by a person
+    stage: Aware
+    counts_for_stage: true
+    firm_action: false
+    resets_quiet: false
+    warning: false
+    known: "A person opened an email on {date}."
+  email_open_bot:
+    group: Engagement
+    label: Email opened by a mail app or bot
+    stage:
+    counts_for_stage: false
+    firm_action: false
+    resets_quiet: false
+    warning: false
+    known: "An email open on {date} came from a mail app or bot, so it is not interest."
+  email_click:
+    group: Engagement
+    label: Email click
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone clicked an email on {date}."
+  email_reply:
+    group: Engagement
+    label: Email reply
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone replied to an email on {date}."
+  website_visit:
+    group: Engagement
+    label: Website visit
+    stage: Aware
+    counts_for_stage: true
+    resets_quiet: false
+    warning: false
+    known: "Someone visited the website on {date}."
+  content_download:
+    group: Engagement
+    label: Research report download
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone downloaded a research report on {date}."
+  webinar_attend:
+    group: Engagement
+    label: Webinar attendance
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone attended a webinar on {date}."
+  event_attend:
+    group: Engagement
+    label: Conference or event
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone attended an event on {date}."
+  roundtable_attend:
+    group: Engagement
+    label: Executive roundtable
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Someone attended an executive roundtable on {date}."
+  direct_mail:
+    group: Calder activity
+    label: Direct mail
+    stage: Aware
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "Direct mail was sent on {date}. That is exposure, not interest."
+  meeting_requested:
+    group: Engagement
+    label: Meeting requested
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A meeting was requested on {date}."
+  meeting_staff:
+    group: Engagement
+    label: Meeting with staff
+    stage: Interested
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A meeting with someone who is not a decision maker was held on {date}."
+  meeting_decider:
+    group: Engagement
+    label: Meeting with a decision maker
+    stage: Qualified Lead
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A meeting with a decision maker was held on {date}."
+  discovery_meeting:
+    group: Engagement
+    label: Discovery meeting
+    stage: Active Conversation
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A discovery meeting was held on {date}."
+  referral_received:
+    group: Engagement
+    label: Referral
+    stage: Qualified Lead
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A referral arrived on {date}."
+  inbound_inquiry:
+    group: Engagement
+    label: Inbound inquiry
+    stage: Qualified Lead
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "An inbound inquiry arrived on {date}."
+  champion_identified:
+    group: Engagement
+    label: Champion identified
+    stage: Qualified Lead
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A champion was named on {date}."
+  rfp_received:
+    group: Deal fact
+    label: Formal RFP
+    stage: Proposal / RFP
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A formal RFP was received on {date}."
+  proposal_sent:
+    group: Deal fact
+    label: Proposal sent
+    stage: Proposal / RFP
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: true
+    warning: false
+    known: "Calder Hollis sent a proposal on {date}."
+  shortlist:
+    group: Deal fact
+    label: Shortlist
+    stage: Proposal / RFP
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "The company made a shortlist on {date}."
+  orals_held:
+    group: Deal fact
+    label: Orals
+    stage: Proposal / RFP
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "Orals were held on {date}."
+  legal_review:
+    group: Deal fact
+    label: Legal review
+    stage: Proposal / RFP
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    closes: [UNK-REVIEW]
+    known: "Legal was reviewing the terms on {date}."
+  verbal_yes:
+    group: Deal fact
+    label: Verbal yes
+    stage: Verbal Commitment
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    known: "A verbal yes was recorded on {date}."
+  agreement_signed:
+    group: Deal fact
+    label: Agreement signed
+    stage: Signed Agreement
+    counts_for_stage: true
+    resets_quiet: true
+    warning: false
+    closes: [UNK-SIGNATURE]
+    known: "An agreement was signed on {date}."
   opportunity_lost:
-    label: Opportunity lost
-    category: Negative
-    direction: Negative
-    strength: Decisive
-    supports_stage: Lost
-    explanation: The CRM marks it lost, or they chose another firm
-
-  # --- Context (never moves the stage) ----------------------------------------
-  news_trigger:
-    label: News trigger
-    category: Context
-    direction: Positive
-    strength: Weak
-    supports_stage: null
-    explanation: Company news suggesting a need, such as an AI rollout or regulator attention
+    group: Deal fact
+    label: Loss
+    stage: Lost
+    counts_for_stage: true
+    resets_quiet: false
+    warning: false
+    known: "The pursuit was recorded as lost on {date}."
+  lost_at_orals:
+    group: Negative
+    label: Lost at orals
+    stage: Lost
+    counts_for_stage: true
+    resets_quiet: false
+    warning: true
+    known: "The company lost at orals on {date}."
+  lost_at_shortlist:
+    group: Negative
+    label: Lost at the shortlist
+    stage: Lost
+    counts_for_stage: true
+    resets_quiet: false
+    warning: true
+    known: "The company lost at the shortlist on {date}."
+  ad_impression:
+    group: Calder activity
+    label: Ad impression
+    stage: Aware
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "A LinkedIn ad was shown on {date}. That is exposure, not interest."
+  ad_click:
+    group: Calder activity
+    label: Ad click
+    stage: Aware
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "Someone clicked a LinkedIn ad on {date}. Ads count as exposure, not interest."
+  unsubscribe:
+    group: Negative
+    label: Unsubscribe
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "Someone unsubscribed on {date}."
+  negative_reply:
+    group: Negative
+    label: Negative reply
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A negative reply was recorded on {date}."
+  meeting_cancelled:
+    group: Negative
+    label: Cancelled meeting
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A meeting was cancelled on {date}."
+  contact_left:
+    group: Negative
+    label: Contact left
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A contact left the company on {date}."
+  champion_left:
+    group: Negative
+    label: Champion left
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "The champion had already left, as recorded on {date}."
+  budget_freeze:
+    group: Negative
+    label: Budget freeze
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A budget freeze was recorded on {date}."
+  leadership_change:
+    group: Negative
+    label: Leadership change
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A leadership change was recorded on {date}."
+  procurement_delay:
+    group: Negative
+    label: Procurement delay
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A procurement delay was recorded on {date}."
+  changed_priorities:
+    group: Negative
+    label: Changed priorities
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "Changed priorities were recorded on {date}."
+  contracting_delay:
+    group: Negative
+    label: Contracting delay
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: true
+    known: "A contracting delay was recorded on {date}."
+  acceptance_opened:
+    group: Calder activity
+    label: Acceptance check opened
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "A client acceptance check was opened on {date}."
+  acceptance_cleared:
+    group: Calder activity
+    label: Acceptance check cleared
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    closes: [UNK-ACCEPTANCE]
+    known: "Client acceptance was cleared on {date}."
+  acceptance_held:
+    group: Negative
+    label: Acceptance check still open
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: true
+    known: "The acceptance check was still open on {date}."
+  conflict_opened:
+    group: Calder activity
+    label: Conflict check opened
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "A conflict check was opened on {date}."
+  conflict_cleared:
+    group: Calder activity
+    label: Conflict check cleared
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    closes: [UNK-CONFLICT]
+    known: "The conflict check was cleared on {date}."
+  conflict_open:
+    group: Negative
+    label: Conflict check still open
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: true
+    known: "The conflict check was still open on {date}."
+  independence_opened:
+    group: Calder activity
+    label: Independence check opened
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    known: "An independence check was opened on {date}."
+  independence_cleared:
+    group: Calder activity
+    label: Independence check cleared
+    stage:
+    counts_for_stage: false
+    firm_action: true
+    resets_quiet: false
+    warning: false
+    closes: [UNK-INDEPENDENCE]
+    known: "Independence was cleared on {date}."
+  independence_blocked:
+    group: Deal fact
+    label: Independence block
+    stage: Lost
+    counts_for_stage: true
+    firm_action: true
+    resets_quiet: false
+    warning: true
+    closes: [UNK-INDEPENDENCE]
+    known: "Independence blocked the work on {date}. Advisory work is off limits for this audit client."
+  second_quote_required:
+    group: Deal fact
+    label: Second quote required
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "A second quote is required. That was recorded on {date}."
+  second_quote_received:
+    group: Deal fact
+    label: Second quote received
+    stage:
+    counts_for_stage: false
+    resets_quiet: true
+    warning: false
+    closes: [UNK-SECOND-QUOTE]
+    known: "A second quote was received on {date}."
+  news_mention:
+    group: Context
+    label: News mention
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "A news item was recorded on {date}. News does not move a stage."
   job_posting:
+    group: Context
     label: Job posting
-    category: Context
-    direction: Positive
-    strength: Weak
-    supports_stage: null
-    explanation: Hiring for AI governance, risk or controls roles
-
-  # --- Deal facts (never move the stage; they answer open questions) ---------
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "A job posting was recorded on {date}. Job posts do not move a stage."
+  billing_history:
+    group: Context
+    label: Billing history
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "A historical invoice was recorded on {date}. Past billing is not a new engagement."
+  ai_referral_note:
+    group: Context
+    label: AI referral
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "A note on {date} says the company found Calder Hollis through an AI assistant. An AI referral alone is not interest."
+  crm_stage_claim:
+    group: Deal fact
+    label: CRM stage
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    known: "The CRM listed the stage as {crm_stage} on {date}. The CRM is a claim, not evidence by itself."
+  need_confirmed:
+    group: Deal fact
+    label: Need confirmed
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-NEED]
+    known: "The company said it needs this work, in a note on {date}."
   budget_confirmed:
+    group: Deal fact
     label: Budget confirmed
-    category: Deal fact
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: Budget for the work is confirmed
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-BUDGET]
+    known: "Budget was confirmed in a note on {date}."
   timeline_confirmed:
+    group: Deal fact
     label: Timeline confirmed
-    category: Deal fact
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: They said when they plan to decide or start
-  competitor_mentioned:
-    label: Competitor mentioned
-    category: Deal fact
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: They are also talking to other firms
-  no_competitor_confirmed:
-    label: No other firms
-    category: Deal fact
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: They confirmed they are not talking to other firms
-  decision_process_confirmed:
-    label: Decision process confirmed
-    category: Deal fact
-    direction: Neutral
-    strength: None
-    supports_stage: null
-    explanation: Who decides and how the decision is made is confirmed
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-TIMELINE]
+    known: "A decision timing was recorded on {date}."
+  competition_known:
+    group: Deal fact
+    label: Competition known
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-COMPETITION]
+    known: "Other firms in the process were named on {date}."
+  review_known:
+    group: Deal fact
+    label: Reviewer known
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-REVIEW]
+    known: "The reviewer was named on {date}."
+  signature_date_known:
+    group: Deal fact
+    label: Signature timing
+    stage:
+    counts_for_stage: false
+    resets_quiet: false
+    warning: false
+    closes: [UNK-SIGNATURE]
+    known: "A path to signature was recorded on {date}."
+
+toward_signature:
+  - agreement_signed
+  - signature_date_known
+
+loss_types:
+  - opportunity_lost
+  - lost_at_orals
+  - lost_at_shortlist
+  - independence_blocked
+
+marketing_source_files:
+  - email_events.csv
+  - web_visits.csv
+  - event_attendance.csv
+  - ad_events.csv

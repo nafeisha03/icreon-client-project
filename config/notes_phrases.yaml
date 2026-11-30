@@ -1,0 +1,382 @@
+# A known phrase becomes a recorded fact. The same phrase beside a doubt word does not.
+# Facts written in other words are missed on purpose.
+#
+# A known phrase is also not counted when the sentence denies it or ties it to a condition:
+#   - a denial word sits within denial_window words before the phrase, in the same sentence.
+#     The denial words are negation_words in config/ai_reader.yaml: one list for both readers,
+#     and the same rule as the AI reader's quote checker;
+#   - one of other_party_cues follows the phrase (the sentence is about someone else's offer);
+#   - one of condition_words comes before the phrase (a plan or a question, not a fact).
+# A denial word inside the phrase itself ("they are not interested") is part of the phrase and
+# does not hold it back. A sentence that is held back stays in notes_findings as "denied" or
+# "conditional", makes no signal, and the page says a note was not counted (UNK-DENIED).
+# This is a word check, not understanding. A denial written another way still gets through.
+denial_window: 4
+other_party_cues:
+  - not ours
+  - not us
+  - not our
+  - not with us
+  - not for us
+condition_words:
+  - if
+  - unless
+  - whether
+  - provided
+  - assuming
+  - once
+  - as soon as
+  - in case
+doubt_words:
+  - maybe
+  - might
+  - possibly
+  - unclear
+  - not sure
+  - tentatively
+  - appears
+  - seems
+  - could
+  - uncertain
+  - allegedly
+  - perhaps
+  - reportedly
+phrases:
+  - phrase: "the general counsel is reviewing the terms"
+    signal: legal_review
+  - phrase: "general counsel is reviewing"
+    signal: legal_review
+  - phrase: "legal is reviewing the terms"
+    signal: legal_review
+  - phrase: "legal review of the proposal"
+    signal: legal_review
+  - phrase: "counsel is reviewing the draft"
+    signal: legal_review
+  - phrase: "they said yes"
+    signal: verbal_yes
+  - phrase: "verbal yes"
+    signal: verbal_yes
+  - phrase: "they gave a verbal yes"
+    signal: verbal_yes
+  - phrase: "we have a verbal commitment"
+    signal: verbal_yes
+  - phrase: "they agreed verbally"
+    signal: verbal_yes
+  - phrase: "the budget is frozen"
+    signal: budget_freeze
+  - phrase: "budget freeze"
+    signal: budget_freeze
+  - phrase: "budget is on hold"
+    signal: budget_freeze
+  - phrase: "spending is frozen"
+    signal: budget_freeze
+  - phrase: "the budget is approved"
+    signal: budget_confirmed
+  - phrase: "budget is approved"
+    signal: budget_confirmed
+  - phrase: "budget has been approved"
+    signal: budget_confirmed
+  - phrase: "finance approved the budget"
+    signal: budget_confirmed
+  - phrase: "have budget this year"
+    signal: budget_confirmed
+  - phrase: "they need an ai controls review"
+    signal: need_confirmed
+  - phrase: "they need this work"
+    signal: need_confirmed
+  - phrase: "they need an assurance review"
+    signal: need_confirmed
+  - phrase: "the need is real"
+    signal: need_confirmed
+  - phrase: "they asked for help with ai controls"
+    signal: need_confirmed
+  - phrase: "they want to decide by"
+    signal: timeline_confirmed
+  - phrase: "decision by november"
+    signal: timeline_confirmed
+  - phrase: "they want a decision this quarter"
+    signal: timeline_confirmed
+  - phrase: "target signature date"
+    signal: timeline_confirmed
+  - phrase: "they hope to sign in"
+    signal: signature_date_known
+  - phrase: "procurement is delaying"
+    signal: procurement_delay
+  - phrase: "procurement delay"
+    signal: procurement_delay
+  - phrase: "procurement is holding the decision"
+    signal: procurement_delay
+  - phrase: "stuck in procurement"
+    signal: procurement_delay
+  - phrase: "the engagement letter is still with their counsel"
+    signal: contracting_delay
+  - phrase: "the engagement letter is delayed"
+    signal: contracting_delay
+  - phrase: "the statement of work is not agreed"
+    signal: contracting_delay
+  - phrase: "the statement of work is delayed"
+    signal: contracting_delay
+  - phrase: "paper is stuck with counsel"
+    signal: contracting_delay
+  - phrase: "the acceptance check is still open"
+    signal: acceptance_held
+  - phrase: "acceptance is still open"
+    signal: acceptance_held
+  - phrase: "waiting on client acceptance"
+    signal: acceptance_held
+  - phrase: "the conflict check is still open"
+    signal: conflict_open
+  - phrase: "conflict check is open"
+    signal: conflict_open
+  - phrase: "waiting on the conflict check"
+    signal: conflict_open
+  - phrase: "advisory work is off limits"
+    signal: independence_blocked
+  - phrase: "independence blocked the work"
+    signal: independence_blocked
+  - phrase: "off limits for an audit client"
+    signal: independence_blocked
+  - phrase: "independence will not allow this"
+    signal: independence_blocked
+  - phrase: "our champion left the company"
+    signal: champion_left
+  - phrase: "the champion left"
+    signal: champion_left
+  - phrase: "our sponsor has left"
+    signal: champion_left
+  - phrase: "found you through an ai assistant"
+    signal: ai_referral_note
+  - phrase: "found us through an ai assistant"
+    signal: ai_referral_note
+  - phrase: "an ai assistant referred them"
+    signal: ai_referral_note
+  - phrase: "they used an ai tool to find us"
+    signal: ai_referral_note
+  - phrase: "lost at orals"
+    signal: lost_at_orals
+  - phrase: "lost the orals"
+    signal: lost_at_orals
+  - phrase: "they chose another firm at orals"
+    signal: lost_at_orals
+  - phrase: "lost at the shortlist"
+    signal: lost_at_shortlist
+  - phrase: "fell off the shortlist"
+    signal: lost_at_shortlist
+  - phrase: "not shortlisted"
+    signal: lost_at_shortlist
+  - phrase: "a second quote is required"
+    signal: second_quote_required
+  - phrase: "need a second quote"
+    signal: second_quote_required
+  - phrase: "second quote has not arrived"
+    signal: second_quote_required
+  - phrase: "the second quote is in"
+    signal: second_quote_received
+  - phrase: "second quote received"
+    signal: second_quote_received
+  - phrase: "we received the second quote"
+    signal: second_quote_received
+  - phrase: "changed priorities"
+    signal: changed_priorities
+  - phrase: "priorities have changed"
+    signal: changed_priorities
+  - phrase: "this is no longer a priority"
+    signal: changed_priorities
+  - phrase: "the cfo left and"
+    signal: leadership_change
+  - phrase: "leadership change"
+    signal: leadership_change
+  - phrase: "a new cfo has not started"
+    signal: leadership_change
+  - phrase: "the sponsor changed"
+    signal: leadership_change
+  - phrase: "not a priority"
+    signal: negative_reply
+  - phrase: "they declined"
+    signal: negative_reply
+  - phrase: "they are not interested"
+    signal: negative_reply
+  - phrase: "please do not contact"
+    signal: negative_reply
+  - phrase: "the meeting was cancelled"
+    signal: meeting_cancelled
+  - phrase: "meeting cancelled"
+    signal: meeting_cancelled
+  - phrase: "they cancelled the meeting"
+    signal: meeting_cancelled
+  - phrase: "please unsubscribe"
+    signal: unsubscribe
+  - phrase: "they unsubscribed"
+    signal: unsubscribe
+  - phrase: "remove us from the list"
+    signal: unsubscribe
+  - phrase: "a contact left the company"
+    signal: contact_left
+  - phrase: "our contact resigned"
+    signal: contact_left
+  - phrase: "the buyer left the role"
+    signal: contact_left
+  - phrase: "a formal rfp was issued"
+    signal: rfp_received
+  - phrase: "they issued an rfp"
+    signal: rfp_received
+  - phrase: "formal rfp"
+    signal: rfp_received
+  - phrase: "we have a competitor in the process"
+    signal: competition_known
+  - phrase: "two other firms are bidding"
+    signal: competition_known
+  - phrase: "another firm is in the process"
+    signal: competition_known
+  - phrase: "the audit committee will review"
+    signal: review_known
+  - phrase: "the cfo will review the draft"
+    signal: review_known
+  - phrase: "shortlisted two firms"
+    signal: shortlist
+  - phrase: "we made the shortlist"
+    signal: shortlist
+  - phrase: "orals are scheduled"
+    signal: orals_held
+  - phrase: "final presentation is set"
+    signal: orals_held
+  - phrase: "master agreement and statement of work"
+    signal: review_known
+  - phrase: "the contract is an engagement letter"
+    signal: review_known
+  - phrase: "paid discovery is signed"
+    signal: agreement_signed
+  - phrase: "the follow-on is signed"
+    signal: agreement_signed
+  - phrase: "they signed the engagement letter"
+    signal: agreement_signed
+  - phrase: "proposal went out"
+    signal: proposal_sent
+  - phrase: "we sent the proposal"
+    signal: proposal_sent
+  - phrase: "the cfo supports the work"
+    signal: need_confirmed
+  - phrase: "finance is behind this"
+    signal: need_confirmed
+  - phrase: "the controller asked for a scope"
+    signal: need_confirmed
+  - phrase: "internal audit wants the review"
+    signal: need_confirmed
+  - phrase: "the board asked about ai controls"
+    signal: need_confirmed
+  - phrase: "they have a deadline before the audit"
+    signal: timeline_confirmed
+  - phrase: "they want this done before year end"
+    signal: timeline_confirmed
+  - phrase: "signature is planned for"
+    signal: signature_date_known
+  - phrase: "they will sign once legal finishes"
+    signal: signature_date_known
+  - phrase: "acceptance was cleared"
+    signal: acceptance_cleared
+  - phrase: "conflict check cleared"
+    signal: conflict_cleared
+  - phrase: "independence was cleared"
+    signal: independence_cleared
+  - phrase: "the tax partner opened the door"
+    signal: champion_identified
+  - phrase: "a partner introduced us"
+    signal: referral_received
+  - phrase: "the technology partner referred them"
+    signal: referral_received
+  - phrase: "we met them at the booth"
+    signal: event_attend
+  - phrase: "hallway conversation was never written down"
+    signal: need_confirmed
+  - phrase: "they confirmed the need for controls work"
+    signal: need_confirmed
+  - phrase: "the use case is already funded"
+    signal: budget_confirmed
+  - phrase: "procurement asked for timing"
+    signal: timeline_confirmed
+  - phrase: "legal has the draft"
+    signal: legal_review
+  - phrase: "counsel asked for a walkthrough"
+    signal: legal_review
+  - phrase: "they want the general counsel involved"
+    signal: review_known
+  - phrase: "the fee was discussed"
+    signal: budget_confirmed
+  - phrase: "a competitor dropped out"
+    signal: competition_known
+  - phrase: "three firms were invited"
+    signal: competition_known
+  - phrase: "the rfp lists four firms"
+    signal: rfp_received
+  - phrase: "orals went poorly"
+    signal: lost_at_orals
+  - phrase: "we were not invited back after orals"
+    signal: lost_at_orals
+  - phrase: "shortlist of two"
+    signal: shortlist
+  - phrase: "they kept two firms"
+    signal: shortlist
+  - phrase: "verbal approval from the cfo"
+    signal: verbal_yes
+  - phrase: "the cfo said yes"
+    signal: verbal_yes
+  - phrase: "yes on the scope"
+    signal: verbal_yes
+  - phrase: "freeze on new vendors"
+    signal: budget_freeze
+  - phrase: "no new spend this quarter"
+    signal: budget_freeze
+  - phrase: "new ceo is revisiting vendors"
+    signal: leadership_change
+  - phrase: "the champion moved on"
+    signal: champion_left
+  - phrase: "stale contact in the crm"
+    signal: champion_left
+  - phrase: "chatgpt sent them to the site"
+    signal: ai_referral_note
+  - phrase: "perplexity suggested our name"
+    signal: ai_referral_note
+  - phrase: "they asked for a second bid"
+    signal: second_quote_required
+  - phrase: "second number is required by policy"
+    signal: second_quote_required
+  - phrase: "the comparison quote arrived"
+    signal: second_quote_received
+  - phrase: "sow redlines are open"
+    signal: contracting_delay
+  - phrase: "engagement letter redlines are open"
+    signal: contracting_delay
+  - phrase: "acceptance is not finished"
+    signal: acceptance_held
+  - phrase: "conflict team has not signed off"
+    signal: conflict_open
+  - phrase: "audit client so advisory stops"
+    signal: independence_blocked
+  - phrase: "they unsubscribed from the series"
+    signal: unsubscribe
+  - phrase: "take us off the emails"
+    signal: unsubscribe
+  - phrase: "the call was cancelled"
+    signal: meeting_cancelled
+  - phrase: "they pushed the meeting off"
+    signal: meeting_cancelled
+  - phrase: "our buyer resigned"
+    signal: contact_left
+  - phrase: "the controller left"
+    signal: contact_left
+  - phrase: "they said not now"
+    signal: negative_reply
+  - phrase: "they passed for this year"
+    signal: negative_reply
+  - phrase: "priorities shifted to tax"
+    signal: changed_priorities
+  - phrase: "ai controls slipped down the list"
+    signal: changed_priorities
+  - phrase: "buying group is forming"
+    signal: need_confirmed
+  - phrase: "thirteen people are involved"
+    signal: need_confirmed
+  - phrase: "the audit committee chair is aware"
+    signal: review_known
+  - phrase: "outside counsel is in the group"
+    signal: competition_known

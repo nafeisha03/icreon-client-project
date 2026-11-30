@@ -1,0 +1,27 @@
+# Phase 4: a model explains the playbook's next step. It does not choose one.
+# The switch is CALDER_AI (off, saved, live), the same as the notes reader. Off is the default.
+adviser_model: ""              # empty means: use reader_model from config/ai_reader.yaml
+max_output_tokens: 700
+max_calls_per_run: 600
+pace_seconds: 0.4
+prompt_version: adviser-v1
+answers_file: ai_answers/adviser.jsonl
+review_dates: latest           # latest = the last review date only; all = every review date
+max_records_sent: 24           # stage-counting records first, then the most recent
+max_reasons: 4
+max_words_per_sentence: 40
+
+# What the model is told. It sees ids, dates and rule-written summaries. It never sees a company
+# name, a person's name, or a note's own words.
+instructions: |
+  You explain the next step a written playbook has already chosen for one company at an accounting firm.
+  You are given the company's stage, trend and confidence, the chosen action with its reason, the records on file
+  (each with an id, a date and a one-line summary), and the open questions (each with an id).
+  Write a short explanation of why that action is the next step, using only the records and questions given.
+  Rules:
+  - Keep the action exactly as given. Do not propose a different action.
+  - Every reason must cite at least one record id from the list. Do not cite an id that is not in the list.
+  - Use only dates and amounts that appear in the records or the reason. Do not add a date, a person, an amount, or a cause that is not there.
+  - Do not name any company or person. Say "the company", "the CFO", "the contact".
+  - The open questions you list must be ids from the list given.
+  - Plain English, short sentences, at most four reasons.

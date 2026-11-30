@@ -1,0 +1,126 @@
+# Sentences are filled from live records so names and dates cannot drift.
+modes:
+  - id: FM-INDEPENDENCE
+    title: An independence check blocked a deal
+    kind: signal
+    signal: independence_blocked
+    template: "{name} is a current audit client. On {date} the independence check blocked the advisory work. {detail} The pursuit is closed lost."
+  - id: FM-CONFLICT
+    title: An open conflict check delayed a deal
+    kind: flag
+    flag: conflict_open
+    template: "{name} reached Discovery. The conflict check opened on {conflict_opened_date} and was still open on {review}. The pursuit has been waiting on the firm's own check."
+  - id: FM-ACCEPTANCE
+    title: A verbal win held by an open acceptance check
+    kind: flag
+    flag: acceptance_open
+    template: "{name} said yes on {verbal_date}. The acceptance check has been open since {date}, so the firm has not sent signing paper."
+  - id: FM-ORALS
+    title: Lost at orals
+    kind: signal
+    signal: lost_at_orals
+    template: "{name} reached orals and lost on {date}. {detail}"
+  - id: FM-SHORTLIST
+    title: Lost at the shortlist
+    kind: signal
+    signal: lost_at_shortlist
+    template: "{name} fell off at the shortlist on {date}. {detail}"
+  - id: FM-SECOND-QUOTE
+    title: A second quote is still required
+    kind: flag
+    flag: second_quote_open
+    template: "{name} is at a verbal win with a fee of {fee_text}. That is above $250,000, and no second quote had been received by {review}."
+  - id: FM-RFP-REFERRAL
+    title: A formal RFP even after a referral
+    kind: both_signals
+    signals: [referral_received, rfp_received]
+    template: "{name} came in through a technology-partner referral on {referral_date} and still ran a formal RFP on {date}. A referral did not skip procurement."
+  - id: FM-CONTRACT
+    title: A contracting delay on the letter or the statement of work
+    kind: signal
+    signal: contracting_delay
+    template: "{name} had a verbal yes on {verbal_date}. On {date} the record says the paper is stuck. {detail}"
+  - id: FM-CHAMPION
+    title: A champion left a former client
+    kind: flag
+    flag: champion_left
+    template: "{name} is a former client. The champion had left by {date}, and the CRM contacts are stale. The company is back at Identified — target. Find the new CFO or General Counsel before any campaign."
+  - id: FM-DARK-GC
+    title: A general counsel marketing never saw
+    kind: dark_gc
+    template: "{person} is General Counsel at {name}. The person appears in notes and meetings only. Email, the website, events, and ads have no record of them."
+  - id: FM-BUDGET
+    title: A budget freeze
+    kind: signal
+    signal: budget_freeze
+    template: "{name} hit a budget freeze on {date}. {detail}"
+  - id: FM-LEADERSHIP
+    title: A leadership change
+    kind: signal
+    signal: leadership_change
+    template: "{name} had a leadership change on {date}. {detail}"
+  - id: FM-PROCUREMENT
+    title: A procurement delay after a verbal yes
+    kind: signal
+    signal: procurement_delay
+    template: "{name} said yes on {verbal_date}. Procurement delayed the decision on {date}. As of {review} the trend is slowing and confidence is lower."
+  - id: FM-PRIORITIES
+    title: Changed priorities
+    kind: signal
+    signal: changed_priorities
+    template: "{name} changed priorities. That was recorded on {date}. {detail}"
+  - id: FM-CONTACT-LEFT
+    title: A contact left
+    kind: signal
+    signal: contact_left
+    template: "A contact at {name} left on {date}. {detail}"
+  - id: FM-CANCELLED
+    title: A cancelled meeting
+    kind: signal
+    signal: meeting_cancelled
+    template: "A meeting at {name} was cancelled on {date}."
+  - id: FM-NEGATIVE
+    title: A negative reply
+    kind: signal
+    signal: negative_reply
+    template: "{name} sent a negative reply on {date}. {detail}"
+  - id: FM-UNSUBSCRIBE
+    title: An unsubscribe
+    kind: signal
+    signal: unsubscribe
+    template: "Someone at {name} unsubscribed on {date}."
+  - id: FM-QUIET
+    title: Forty-five quiet days
+    kind: flag
+    flag: stalled_quiet
+    template: "{name} reached a live stage and then went quiet for {quiet_days} days as of {review}. The stage is Stalled."
+  - id: FM-VERBAL-WARNING
+    title: A warning after a verbal yes
+    kind: flag
+    flag: warning_after_verbal
+    template: "{name} said yes on {verbal_date}. {warning_label} followed on {warning_date}. Nothing has moved toward a signature since, so the trend is Slowing and confidence drops one level."
+  - id: FM-CRM
+    title: The CRM is ahead of the evidence
+    kind: flag
+    flag: crm_ahead
+    template: "The CRM at {name} is ahead of the evidence as of {review}. The stage shown is the furthest one confident evidence supports, and confidence is Insufficient evidence."
+  - id: FM-DECIDER
+    title: No decision maker
+    kind: flag
+    flag: no_decider
+    template: "{name} is at {stage_label} and no CFO, General Counsel, or other decision maker is on the record as of {review}."
+  - id: FM-PROBABLE
+    title: A stage that rests only on a probable match
+    kind: flag
+    flag: probable_higher
+    template: "{name} has a later stage that rests only on a probable company match. That stage is not shown. Confidence is Insufficient evidence."
+  - id: FM-AI
+    title: An AI referral that is not interest
+    kind: signal
+    signal: ai_referral_note
+    template: "On {date} a note at {name} says they found Calder Hollis through an AI assistant. That alone does not make the company Interested."
+  - id: FM-LAND
+    title: Land and expand, off the original list
+    kind: flag
+    flag: land_and_expand
+    template: "{signed_note}"

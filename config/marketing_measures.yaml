@@ -1,0 +1,32 @@
+# Counts of what the records show. Not targets. Not a forecast.
+# A ratio divides one recorded figure by another. It does not show cause.
+# James's conference example ($100,000, a $2,000 cost per lead, 50 leads)
+# is an illustration in the page copy. These rules do not apply that example.
+
+min_for_ratio: 5
+too_few_label: too few to generalize
+windows: [30, 330]
+
+# A company has reached a threshold when its history for that review date
+# contains this stage or a later funnel stage. Signed counts as later.
+# Closed lost and Stalled do not, unless an earlier stage in the history does.
+lead_min_stage: Aware
+mql_min_stage: Qualified Lead
+sql_min_stage: Active Conversation
+proposal_min_stage: "Proposal / RFP"
+signed_stage: Signed Agreement
+
+# Open pursuits for pipeline value. Signed and Closed lost are left out.
+# The fee used is the primary opportunity, not a weighted stage percent.
+open_stages:
+  - Qualified Lead
+  - Active Conversation
+  - "Proposal / RFP"
+  - Verbal Commitment
+  - Stalled
+
+# Marketing spend on each company (dashboard/spend.py). An estimate by a written rule, never a cause.
+# equal: each program's whole budget on file is shared equally among the companies the program reached by the
+# review date (a recorded touch that had happened and arrived). No other rule is written.
+company_share:
+  rule: equal

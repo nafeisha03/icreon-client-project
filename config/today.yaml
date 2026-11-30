@@ -1,0 +1,58 @@
+# The tool's "today": the last review date follows the data. Read by dashboard/book.py.
+#
+# The demonstration ends on its own last review date (config/scenario.yaml). When files are added on the
+# Open data page, or a note is written on a company's page, the one account list gets one more review date:
+# the day of the newest record that was added. Every page is then built as of that day, the record counts
+# on the day it arrives, and the page says the review date moved. With nothing added, nothing changes.
+#
+# Nothing in this file decides a stage or a next step, and it is not part of the build stamp. The review
+# dates a list was built for are written in the list itself.
+follow_added_files: true
+
+# Every day on which an added record starts to count becomes a review date of its own, so yesterday's
+# answers stay on the list beside today's ("Changed" on Today compares the two).
+# Only the newest days_kept of those days are built; the demonstration's own dates are always built.
+days_kept: 7
+
+# Today, the card "What changed, day by day": the newest days_shown days that have records about the
+# account leader's companies, looking back look_back_days from the review date. At most max_lines_per_day
+# records are listed for one day; the rest are counted.
+day_by_day:
+  days_shown: 7
+  look_back_days: 30
+  max_lines_per_day: 12
+
+# A record dated after the date on this computer is stored and not counted until that day comes: a typing
+# mistake such as 2062 must not move every company forty years ahead. Leave accept_until empty to use the
+# computer's date alone. A date here lets records up to that day count before the day has come.
+#
+# The demonstration ends on November 11, 2026, and its practice files run past it (the practice workbook
+# to November 17, the five weekly data packages to December 14), so that a demo or a rehearsal on any day
+# plays the same way. After December 14, 2026 this setting does nothing: the computer's date is later.
+accept_until: "2026-12-14"
+
+# The headings on Today: one word each, in the order the page shows them. The line under "act", "push"
+# and "find" is the playbook's own sentence for that attention label (config/action_playbook.yaml).
+my_monday:
+  headings:
+    act: Act
+    push: Push
+    find: Verify
+    last_call: Revive
+    changed: Changed
+    rest: Hold
+  last_call_line: "The company reached a live stage and then went quiet. One call, then stop."
+  # One colour for each heading, its count on the first tile and its cards. The word always stays beside
+  # the colour. Six-digit hex only; anything else falls back to grey.
+  colours:
+    act: "#123450"
+    push: "#1e7a4a"
+    find: "#a6650f"
+    last_call: "#9a4a36"
+    changed: "#6a4aa5"
+    rest: "#6b7482"
+
+# The data packages: the folder, at the top of the project, that holds the weekly files an account leader
+# can add from the sidebar with no file chooser. A file already on the list is not offered again.
+data_packages:
+  folder: "Data packages"

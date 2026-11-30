@@ -1,0 +1,113 @@
+# Ask AI how to read a table the rules do not know: the settings of dashboard/headings.py.
+#
+# The rules read a table by its headings (config/source_mappings.yaml). A table with other headings is not read,
+# or is read only in part, and the page says so before anything is added. The person may then ask the chosen
+# model how to read it. The model is sent, for each such table, only its headings and what each column's values
+# look like (dates, numbers, short text, sentences). No value, no file name and no company or person name is sent.
+#
+# The model answers with nothing but a choice: which supported export the table is, and which heading stands for
+# which of that export's columns. Code checks the answer (dashboard/headings.py, check; the same check is made
+# again when the file is read, calder_abm/intake.py, headings_problem). The person then says yes or no. Only a
+# yes adds the file, and the headings they confirmed are kept beside it (.headings.json). The rules read every
+# row as they read any other file; the model never sees a row and decides nothing about one.
+#
+# Nothing in config/ai_reader.yaml is changed by this file. This file is not part of the build stamp:
+# it changes what a page offers, not what a build writes.
+headings_model: ""            # empty means: use reader_model from config/ai_reader.yaml
+max_output_tokens: 900
+retries: 1                    # one more try when an answer fails the check; the cost shown counts it
+prompt_version: headings-v1
+answers_file: ai_answers/headings.jsonl
+max_tables: 6                 # at most this many tables in one question
+max_headings: 40              # a table with more headings than this is not sent
+
+# The exports an added file can be read as, and the columns of each that a heading can stand for.
+# label: how the pages name it. what: one line for the model. The keys are the supported export names and
+# column names of config/source_mappings.yaml; a column that is not listed here is never offered.
+kinds:
+  target_accounts.csv:
+    what: One row for each company the firm wants as a client, with facts about that company. No dates of events.
+    columns:
+      company_name: {label: the company, what: The company's name.}
+      account_id: {label: the company's id, what: The id the source system gives the company.}
+      website_domain: {label: its website, what: The company's website or web domain.}
+      tier: {label: its priority tier, what: How important the firm ranks the company.}
+      client_status: {label: its client status, what: "Whether it is a current client, a former client or a prospect."}
+      industry: {label: its industry, what: The company's industry or sector.}
+      annual_revenue: {label: its yearly revenue, what: The company's revenue in a year.}
+      employee_count: {label: its number of employees, what: How many people work there.}
+      geography: {label: its country or region, what: Where the company is.}
+      tech_budget: {label: its technology budget, what: What the company spends on technology.}
+      company_size: {label: its size, what: "A size word such as small, medium or large."}
+      account_owner: {label: the account leader, what: The person at the firm who looks after this company.}
+  crm_opportunities.csv:
+    what: One row for each deal, or each update of a deal, with its stage, a date and often a fee.
+    columns:
+      company_name: {label: the company, what: The company the deal is with.}
+      opportunity_id: {label: the deal's id, what: The id the source system gives the deal.}
+      opportunity_name: {label: the deal's name, what: What the deal is called.}
+      crm_stage: {label: the deal's stage, what: "The stage as the source system calls it, such as Proposal Sent or Closed Won."}
+      occurred_at: {label: the day it happened, what: "The day the stage was set, or the day the deal closed."}
+      received_at: {label: the day it was logged, what: The day the row was entered or last changed in the source system.}
+      fee: {label: the fee, what: The amount of the deal in US dollars.}
+      loss_reason: {label: the reason it was lost, what: Why a lost deal was lost.}
+      contract_type: {label: the kind of contract, what: "Such as a fixed fee or a retainer."}
+  crm_activities.csv:
+    what: One row for each meeting, call or other activity with a company, with the day it happened.
+    columns:
+      company_name: {label: the company, what: The company the activity was with.}
+      activity_type: {label: the kind of activity, what: "What happened, such as a discovery meeting, a call or a meeting request."}
+      occurred_at: {label: the day it happened, what: The day of the meeting or call.}
+      received_at: {label: the day it was logged, what: The day the row was entered in the source system.}
+      person_name: {label: the person, what: The person at the company who was met or called.}
+      role: {label: the person's job title, what: "Such as CFO or General Counsel."}
+      subject: {label: the subject, what: A short line about the activity.}
+      opportunity_id: {label: the deal's id, what: The deal the activity belongs to.}
+      activity_id: {label: the activity's id, what: The id the source system gives the activity.}
+  proposals.csv:
+    what: One row for each step of a proposal, such as sent, shortlisted or presented, with its day.
+    columns:
+      company_name: {label: the company, what: The company the proposal is for.}
+      event: {label: the proposal step, what: "What happened to the proposal, such as sent, shortlisted, orals or second quote."}
+      occurred_at: {label: the day it happened, what: The day of that step.}
+      received_at: {label: the day it was logged, what: The day the row was entered in the source system.}
+      fee: {label: the fee, what: The proposed amount in US dollars.}
+      contract_type: {label: the kind of contract, what: "Such as a fixed fee or a retainer."}
+      opportunity_id: {label: the deal's id, what: The deal the proposal belongs to.}
+      proposal_id: {label: the proposal's id, what: The id the source system gives the proposal.}
+      detail: {label: a remark, what: A short remark about the step.}
+  notes.csv:
+    what: One row for each note somebody at the firm wrote about a company, with the note's own text.
+    columns:
+      company_name: {label: the company, what: The company the note is about.}
+      body: {label: the note's text, what: "The note itself, in sentences."}
+      occurred_at: {label: the day it is about, what: The day the note is about.}
+      received_at: {label: the day it was entered, what: The day the note was written into the source system.}
+      person_name: {label: the person, what: The person at the company the note is about.}
+      role: {label: the person's job title, what: "Such as CFO or General Counsel."}
+      author: {label: who wrote it, what: The person at the firm who wrote the note.}
+      opportunity_id: {label: the deal's id, what: The deal the note belongs to.}
+      note_id: {label: the note's id, what: The id the source system gives the note.}
+
+words:
+  cannot: The AI could not say how to read it. It was left out.
+  failed: The AI's answer did not pass the check, so it is not used. Nothing was read from it.
+  saved: A saved answer
+
+instructions: |
+  You help an accounting firm's tool read a table exported from another system. You are given one or more tables.
+  For each table you see only its column headings and what each column's values look like. You never see a value.
+  The tool can read five kinds of export. Each kind has columns with fixed names. Your only job is to say, for each
+  table, which kind it is and which of its headings stands for which column of that kind.
+  How to answer:
+  - Give every table you are shown exactly once, by its number.
+  - kind is one of the kinds listed below, written exactly, or "none" when the table is none of them.
+  - columns lists pairs: heading is one of the table's headings, written exactly as given; column is one of the
+    column names of the kind you chose, written exactly.
+  - Give a heading only when you are confident which column it stands for. Leave every other heading out.
+  - A column gets one heading at most. A heading stands for one column at most, with one exception: when a table
+    has a single date column and the kind needs both occurred_at and received_at, give that heading twice, once
+    for each.
+  - The columns marked "needed" must each get a heading. If one of them has no heading that fits, the table cannot
+    be read as that kind: choose another kind, or "none".
+  - Do not invent a heading or a column. Do not explain. Answer with the JSON only.

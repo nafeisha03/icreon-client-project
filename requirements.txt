@@ -1,8 +1,11 @@
-# Add-on packages, with the exact versions the prototype was tested with.
-# Needs Python 3.12 or newer.
-# Install them once with:  pip install -r requirements.txt
-pandas==3.0.5
-PyYAML==6.0.3
-streamlit==1.65.0
-altair==6.3.0
-pytest==9.1.1
+pandas==2.2.3
+PyYAML==6.0.2
+streamlit==1.40.2
+pytest==8.3.4
+openpyxl==3.1.5
+# The service behind the React pages (server/): python -m server. httpx is for its tests.
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+httpx==0.28.1

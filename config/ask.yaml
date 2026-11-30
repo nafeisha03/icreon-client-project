@@ -1,0 +1,77 @@
+# Ask about this company: the settings of dashboard/ask.py.
+#
+# A person types a question on a company's page. The chosen model gets only that company's record on
+# the review date, the same way the AI adviser does (config/ai_adviser.yaml): the stage, trend and
+# confidence, the next step the rules chose with its reason, the records on file (an id, a date and a
+# rule-written one-line summary) and the open questions. Every company and person name is replaced before
+# anything is sent, in the record and in the question. The model never sees a note's own words.
+# One difference from the adviser: the newest records come first, because a question about what is
+# happening needs the last few records.
+#
+# The model explains. It never chooses a stage or a next step: the rules have already decided both, and
+# code checks every answer before it is shown. An answer that fails any check is not shown.
+#
+# Nothing in config/ai_reader.yaml is changed by this file. This file is not part of the build stamp:
+# it changes what a page offers, not what a build writes.
+ask_model: ""                  # empty means: use reader_model from config/ai_reader.yaml
+max_output_tokens: 1200        # room for eight sentences with what each rests on
+retries: 1                     # one more try when an answer fails the check; the cost shown counts it
+prompt_version: ask-v1
+answers_file: ai_answers/ask.jsonl
+max_records_sent: 24           # the records the rules' decisions rest on, then the newest
+# Kinds of record that are not sent. A CRM stage is a seller's claim, and the page says so. It is left
+# out here so the model cannot repeat a stage the rules did not decide.
+leave_out:
+  - crm_stage_claim
+max_sentences: 8
+max_words_per_sentence: 40
+max_question_chars: 300
+
+# Shown as buttons on the page. {company} is the company that is open. Once a question has been
+# answered on this computer the answer is saved, so the same question on the same record is answered
+# again with no call and no internet. The page labels such an answer as saved.
+rehearsed:
+  - "What are we doing with {company}?"
+  - "Why is this the next step for {company}?"
+  - "What is happening with {company}?"
+  - "What do we still not know about {company}?"
+
+# A sentence with one of these is a forecast. The tool shows counts of what happened, never a chance.
+forecast_words:
+  - "%"
+  - percent
+  - probability
+  - likelihood
+  - likely
+  - chance
+  - odds
+  - forecast
+  - predict
+  - expected to
+
+words:
+  label: "Answered from the record on this date. A draft, not advice."
+  cannot: "I can't answer that from the record."
+  saved: "A saved answer"
+  tag: "Draft"
+
+instructions: |
+  You answer one question about one company for an account leader at an accounting firm.
+  You are given the company's record on a review date: its STATE (stage, trend and confidence), the STEP a written
+  playbook has already chosen with its reason, the records on file (each with an id, a date and a one-line summary)
+  and the open questions (each with an id). Use only what is given. The written rules have already decided the stage
+  and the next step. You explain them. You do not decide anything.
+  How to answer:
+  - Answer the question first, in plain English and short sentences.
+  - For a general question, such as what is happening or what are we doing, say in this order: where the company is
+    now, the last few records with their dates, the next step and why, and what is still open.
+  - Put each sentence in its own item. With each sentence list the ids it rests on: record ids such as R3, question
+    ids such as Q1, STATE for the stage, trend or confidence, STEP for the chosen next step.
+  - Every sentence must list at least one id. Do not list an id that is not given.
+  - When a sentence gives a date or an amount, it must list the record or the question that has that date or amount.
+    Write every date as YYYY-MM-DD, exactly as in the records. Do not write a month or a year on its own.
+  - Copy "stage" and "action_id" exactly as given. Do not change the stage. Do not propose a different next step.
+  - Do not name any company or person. Say "the company", "the CFO", "the General Counsel", "the contact".
+  - Do not count, add up, estimate or predict. No percentages, no chances, no forecast.
+  - If the record does not answer the question, set can_answer to false and give no sentences.
+  - At most eight sentences.

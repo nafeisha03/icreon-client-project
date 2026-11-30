@@ -1,0 +1,89 @@
+# Who uses the dashboard, and what each kind of user sees.
+#
+# This is a prototype sign-in for a demonstration. It is NOT real security: the passcodes are written
+# here in plain text so a presenter can show one view per kind of user. Never put a real password here.
+#
+# pages:    the pages a role sees, in menu order. A page that is not listed is not built for that role.
+#           The first page listed is the one a person lands on after signing in.
+#           "For the partners" is one screen for a partner meeting: management sees every company; an
+#           account leader sees their own companies.
+# practice_totals: true = on "For the partners", an account leader also sees the totals of the whole practice:
+#           how many companies are signed against the goal, and the marketing programs with their budgets and
+#           verdicts. These are counts; no other leader's company is named. false = their own companies only.
+# accounts: own  = only companies whose owner on the target list is this person
+#           all  = every company
+#           none = no company-by-company page
+# export:   true = may download the offline partner page, which holds every company.
+# write_notes: true = may write a note on a company's page after a call, on their own companies only.
+# ask_ai:   true = may ask the AI a question about a company they may open. The AI gets that company's
+#           record only, with the names replaced, and only after the person has seen the cost.
+# add_files: true = may add an export (CSV or Excel) to the account list from their first page.
+#           The file is read by the same intake as on Open data.
+# start_again: true = has "Start again" in the sidebar: it takes every added file and every note written
+#           here off the list, after a confirmation, so the list is the demonstration alone again. The
+#           data admin does the same, and takes off one data set at a time, on Open data.
+
+# Who the sign-in screen offers. A list of user ids: only those people are offered. all: everyone below.
+# The presentation shows one user, the account leader Daniel Reyes. The other people are kept as they are:
+# write "offer: all" to offer them again. (The tests offer everyone, so every role is still tested.)
+sign_in:
+  offer: [daniel]
+
+roles:
+  account_leader:
+    label: Account leader
+    pages: [Today, Pipeline, Account, For the partners]
+    accounts: own
+    export: false
+    write_notes: true
+    ask_ai: true
+    add_files: true
+    start_again: true
+    practice_totals: true
+  marketing_leader:
+    label: Marketing leader
+    pages: [Marketing]
+    accounts: none
+    export: false
+  management:
+    label: Management
+    pages: [Overview, For the partners, Pipeline, Account, Marketing]
+    accounts: all
+    export: true
+  data_admin:
+    label: Data admin
+    pages: [Open data]
+    accounts: none
+    export: true
+
+# The account leaders, in this order, are also the owners written on the synthetic target list
+# (calder_abm/generate_data.py). A supplied target list names its own owners in an "Owner" column.
+users:
+  - id: maya
+    name: Maya Okafor
+    role: account_leader
+    passcode: maya-2026
+  - id: daniel
+    name: Daniel Reyes
+    role: account_leader
+    passcode: daniel-2026
+  - id: sofia
+    name: Sofia Lindqvist
+    role: account_leader
+    passcode: sofia-2026
+  - id: tom
+    name: Tom Becker
+    role: account_leader
+    passcode: tom-2026
+  - id: hannah
+    name: Hannah Weiss
+    role: marketing_leader
+    passcode: hannah-2026
+  - id: anne
+    name: Anne Calder
+    role: management
+    passcode: anne-2026
+  - id: sam
+    name: Sam Whitfield
+    role: data_admin
+    passcode: sam-2026

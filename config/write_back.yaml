@@ -1,0 +1,28 @@
+# Write back after the call: the settings of dashboard/write_back.py.
+#
+# A note typed on a company's page is saved as one row of notes.csv in a data set of its own under
+# supplied/, never in the demonstration files. It is then read by the same intake, the same phrase list
+# and the same rules as any other note. Nothing in this file decides a stage or a next step, and it is
+# not part of the build stamp: changing it does not change what a build writes.
+data_set:
+  folder: written-notes
+  label: Notes written in the dashboard
+note_id_prefix: WB
+max_chars: 1200
+
+# What a person can pick as the outcome of the call. The sentence is added to the end of the note, in
+# words the phrase list already knows (config/notes_phrases.yaml), so the rules read it like any other
+# note. Picking one counts for nothing by itself: the rules still decide what the sentence means.
+# "signal" names the step the phrase list reads the sentence as. Only the test uses it, to check that
+# every sentence here is read as exactly that step.
+outcomes:
+  - {label: "They need this work", sentence: "They need this work.", signal: need_confirmed}
+  - {label: "The budget is approved", sentence: "The budget is approved.", signal: budget_confirmed}
+  - {label: "The budget is frozen", sentence: "The budget is frozen.", signal: budget_freeze}
+  - {label: "Another firm is in the process", sentence: "Another firm is in the process.", signal: competition_known}
+  - {label: "Legal is reviewing the terms", sentence: "Legal is reviewing the terms.", signal: legal_review}
+  - {label: "They gave a verbal yes", sentence: "They gave a verbal yes.", signal: verbal_yes}
+  - {label: "Procurement is delaying the decision", sentence: "Procurement is delaying the decision.", signal: procurement_delay}
+  - {label: "The engagement letter is delayed", sentence: "The engagement letter is delayed.", signal: contracting_delay}
+  - {label: "The meeting was cancelled", sentence: "The meeting was cancelled.", signal: meeting_cancelled}
+  - {label: "They declined", sentence: "They declined.", signal: negative_reply}

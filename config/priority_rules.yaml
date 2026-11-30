@@ -1,0 +1,104 @@
+# The score adds these points. It is not a probability and not a forecast.
+disclaimer: "These attention points add up written rules. They say who to look at first. They are not a probability and they are not a forecast."
+recent_days: 30
+long_days: 330
+qualifying_meetings:
+  - meeting_decider
+  - discovery_meeting
+  - meeting_staff
+stage_points:
+  Target: 4
+  Aware: 8
+  Interested: 14
+  Qualified Lead: 22
+  Active Conversation: 30
+  "Proposal / RFP": 40
+  "Verbal Commitment": 46
+  "Signed Agreement": 20
+  Stalled: 12
+  Lost: 0
+fee_bands:
+  - min: 250000
+    points: 18
+    id: PRI-FEE-GOAL
+    text: "The fee on the file is {fee}, which is at or above $250,000."
+  - min: 1
+    points: 8
+    id: PRI-FEE-SMALL
+    text: "The fee on the file is {fee}, which is below the goal-sized amount."
+recent_meeting_points: 12
+recent_meeting_text: "A working meeting was recorded in the last 30 days."
+long_quiet_points: 6
+long_quiet_text: "The last 30 days are quiet. The last 330 days are not."
+completeness_points_each: 2
+profile_fields:
+  - annual_revenue
+  - employee_count
+  - geography
+  - tech_budget
+  - company_size
+icp_points:
+  strong: 8
+  partial: 4
+  outside: 0
+  thin: 0
+expand_points: 8
+expand_stages:
+  - Qualified Lead
+  - Active Conversation
+  - Proposal / RFP
+  - Verbal Commitment
+risks:
+  - flag: stalled_quiet
+    points: -15
+    id: PRI-RISK-STALL
+    text: "The pursuit has gone quiet long enough to be stalled."
+  - flag: warning_after_verbal
+    points: -10
+    id: PRI-RISK-WARNING
+    text: "A warning followed the verbal yes, and nothing has moved toward a signature."
+  - flag: conflict_open
+    points: -8
+    id: PRI-RISK-CONFLICT
+    text: "The conflict check is still open."
+  - flag: acceptance_open
+    points: -8
+    id: PRI-RISK-ACCEPTANCE
+    text: "Client acceptance is still open."
+  - flag: probable_higher
+    points: -12
+    id: PRI-RISK-PROBABLE
+    text: "A later stage rests only on a probable match, so it is not used."
+  - flag: no_decider
+    points: -8
+    id: PRI-RISK-DECIDER
+    text: "No decision maker is on the record."
+  - flag: independence_blocked
+    points: -20
+    id: PRI-RISK-INDEPENDENCE
+    text: "An independence check blocked the advisory work."
+overrides:
+  - stage: Signed Agreement
+    band: Signed
+    id: PRI-SIGNED
+    text: "The pursuit is signed. The score is not a reason to chase it."
+  - stage: Lost
+    band: Closed
+    id: PRI-CLOSED
+    text: "The pursuit is closed. The score is not a reason to restart it."
+bands:
+  - min: 70
+    id: PRI-IMMEDIATE
+    label: Immediate attention
+  - min: 50
+    id: PRI-PROGRESSING
+    label: Worth attention
+  - min: 35
+    id: PRI-PROMISING
+    label: Promising, not yet qualified
+  - min: 20
+    id: PRI-RESEARCH
+    label: Needs research
+  - min: 0
+    id: PRI-QUIET
+    label: Low urgency

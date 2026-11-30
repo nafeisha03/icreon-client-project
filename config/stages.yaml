@@ -1,68 +1,55 @@
-# The stages an account can be in, in order.
-# Pipeline stages follow the firm's CRM pipeline that James described on October 8,
-# with three marketing stages before it and two statuses after it.
-#
-# weight_pct is the firm's convention for weighting the pipeline. It is kept here
-# for reference only: it is never a forecast for one account, and the dashboard
-# does not show it. The dashboard shows how often each stage actually signed.
+# The percentages below are what James described on October 8, 2026.
+# They are reference only. Never multiply them by fees, and never show them
+# as a forecast or a weighted pipeline.
+reference_weights_not_a_forecast:
+  note: >
+    These percentages are labels from the client meeting. They are not used
+    to forecast revenue or to weight the pipeline.
+  weights:
+    Qualified Lead: 20
+    Active Conversation: 40
+    Proposal / RFP: 60
+    Verbal Commitment: 80
+    Signed Agreement: 100
 
 stages:
-  - stage: Target
-    order: 1
-    kind: Marketing
-    weight_pct: null
-    description: It is on the target list and nothing else is recorded
-
-  - stage: Aware
-    order: 2
-    kind: Marketing
-    weight_pct: null
-    description: "Someone there has seen us: an identified visit, email open, LinkedIn engagement or webinar registration"
-
-  - stage: Interested
-    order: 3
-    kind: Marketing
-    weight_pct: null
-    description: "Someone took a deliberate step: attended, downloaded, replied, talked to us at a conference or accepted an introduction"
-
-  - stage: Qualified Lead
-    order: 4
-    kind: Pipeline
-    weight_pct: 20
-    description: A business need is identified, in a meeting note, a referral or a request
-
-  - stage: Active Conversation
-    order: 5
-    kind: Pipeline
-    weight_pct: 40
-    description: "Discussions about their requirements have begun: a discovery, scoping or executive meeting was held"
-
-  - stage: Proposal / RFP
-    order: 6
-    kind: Pipeline
-    weight_pct: 60
-    description: They asked for a proposal or pricing, issued an RFP, or we sent a proposal; legal or procurement review happens here too
-
-  - stage: Verbal Commitment
-    order: 7
-    kind: Pipeline
-    weight_pct: 80
-    description: They said they intend to proceed, or contract terms are being negotiated
-
-  - stage: Signed Agreement
-    order: 8
-    kind: Pipeline
-    weight_pct: 100
-    description: The engagement letter was signed
-
-  - stage: Stalled
-    order: 9
-    kind: Status
-    weight_pct: null
-    description: It reached Qualified Lead or later, then went quiet for 45 or more days
-
-  - stage: Lost
-    order: 10
-    kind: Status
-    weight_pct: null
-    description: The CRM marks it lost, or they said they chose another firm or are not going ahead
+  - id: Target
+    display: "Identified — target"
+    funnel_rank: 0
+    group: identified
+  - id: Aware
+    display: "Identified — aware"
+    funnel_rank: 1
+    group: identified
+  - id: Interested
+    display: "Identified — interested"
+    funnel_rank: 2
+    group: identified
+  - id: Qualified Lead
+    display: Qualified
+    funnel_rank: 3
+    group: pipeline
+  - id: Active Conversation
+    display: Discovery
+    funnel_rank: 4
+    group: pipeline
+  - id: Proposal / RFP
+    display: Proposal
+    funnel_rank: 5
+    group: pipeline
+  - id: Verbal Commitment
+    display: Verbal win
+    funnel_rank: 6
+    group: pipeline
+  - id: Signed Agreement
+    display: Signed
+    funnel_rank: 7
+    group: pipeline
+  - id: Stalled
+    display: Stalled
+    funnel_rank: -1
+    group: status
+  - id: Lost
+    display: Closed lost
+    funnel_rank: -1
+    group: status
