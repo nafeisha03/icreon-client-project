@@ -1,196 +1,162 @@
-# Calder Hollis AI Assurance: account-based marketing prototype
+# Calder Hollis Account Intelligence
 
-A working prototype that helps Calder Hollis decide which target accounts need
-attention, what to do next with each one, and what the marketing budget appears
-to be doing. It runs on two years of **synthetic data**: 120 fictional companies,
-their people, emails, meetings, notes, events and CRM records, deliberately made
-messy the way real exports are.
+A working prototype that tells an account leader at a consulting firm which companies need him this week, what to do next, who to contact and why. Every answer opens to the record it rests on.
 
-Every statement it makes carries a label:
+Fall 2026 class project with Icreon (contact: James Partsch). Team Data Dreamers: Prithvi Gali and Nafeisha.
 
-* **KNOWN**: recorded in a source system, with its date and source.
-* **INFERRED**: worked out by a written rule, and the rule is named.
-* **UNKNOWN**: not in the data; someone has to find out.
-
-When the evidence is too thin or contradictory, it says **Insufficient evidence**
-instead of guessing. Marketing results are always *association, not proof*.
+All data is synthetic. Calder Hollis, its companies, people and records are made up by a program in this repository.
 
 ---
 
-## Quickest way on a Mac
+## What we did
 
-Double-click **Start dashboard.command** in this folder. A Terminal window opens,
-sets everything up the first time (a few minutes; it finds Python 3.12 or newer, or
-downloads a private copy with the uv tool, no password needed), then opens the
-dashboard in your browser. Leave that window open while you use the dashboard;
-close it to stop. If macOS asks whether Terminal may use your Documents folder,
-click Allow.
+**The problem.** Calder Hollis (a made-up accounting firm) launched an AI Assurance and Controls practice on November 12, 2024. The goal: 12 signed engagements by May 12, 2026, about $340,000 each, from a $1.2 million marketing budget. A sale takes about 11 months. What the firm knows about each target company is spread over 16 kinds of export file (CRM, proposals, notes, email, events, ads, billing and more). No one place answers:
 
-The steps below do the same thing by hand.
+1. Which company should we focus on?
+2. Whom do we contact, what do we do next, and why?
+3. Is the company moving forward?
+4. What do we still not know?
 
-## Run it on a Mac by hand (first time, about 10 minutes)
+The partners also ask: "We put $1.2 million into this. Is it working?"
 
-You type the commands below into **Terminal** (press Command+Space, type
-`Terminal`, press Return). Copy each line, paste it, press Return, and wait
-for it to finish before the next one.
+**What we built.** A pipeline of written rules that reads the exports and, for each company, decides:
 
-**1. Install Python 3.13** (skip this if `python3 --version` already shows 3.12 or newer).
-Download the macOS installer from <https://www.python.org/downloads/>, open it and
-click through. Then close Terminal, open it again and check:
+- the stage (Identified, Qualified, Discovery, Proposal, Verbal win, Signed, Stalled, Closed lost),
+- the trend and how confident the evidence is,
+- who to look at first,
+- one next step, with one person and one reason.
 
-```
-python3 --version
-```
+The dashboard shows the result, and every line traces back to its file and row. A small AI model is used in four places, only to read or explain and never to decide. Code checks every AI answer before it is shown.
 
-You should see `Python 3.13` followed by more numbers.
+**The result.** On the synthetic data the rules match the planted answer key on 76 of 76 checks. The demo plays three weeks of one account leader's work live in about three minutes. It was shown at the Icreon speed run on November 24, 2026.
 
-**2. Go to the project folder.** If you unzipped it into Documents:
+**How the project went:**
 
-```
-cd ~/Documents/calder-hollis-abm
-```
+| When (2026) | Step |
+| --- | --- |
+| October | A first prototype; set aside on October 21 because it did not cover the brief. We started again. |
+| October to November 7 | The rules pipeline, the synthetic data with a planted story, and the answer key (76 of 76). |
+| November 2 to 8 | The AI notes reader. Three models were compared by a rule fixed before any result; Gemini 3.1 Flash-Lite was chosen. |
+| November 9 to 15 | The dashboard: one account list, sign-in with one view per role, tone of messages, Excel files, Write back after a call, Ask AI, the call sheet, the weekly data packages. |
+| November 14 | A full inspection: 12 problems found and fixed. |
+| November 18 to 21 | The dashboard moved from Streamlit to React pages on a small Python service. The demo was broken on purpose to find what could stop it. |
+| November 24 | The speed run at Icreon. |
+| November 26 to 28 | A review of the whole prototype, then the handover sheet, cover for leave, a forecast, CRM exports linked by ID, a voice note, search, and a test from six sides (1,240 tests passed). |
 
-**3. Make a private Python environment for the project** (it keeps these add-ons
-separate from everything else on your Mac):
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-The start of the Terminal line now shows `(.venv)`.
-
-**4. Install the add-ons** (a minute or two):
-
-```
-pip install -r requirements.txt
-```
-
-**5. Open the dashboard.** The data and both databases are already built, so this works straight away:
-
-```
-streamlit run app.py
-```
-
-Terminal shows `Local URL: http://localhost:8501`. Open that address in your
-browser (or Command+click it). To stop the dashboard, click in Terminal and press
-Control+C.
-
-### Next time
-
-```
-cd ~/Documents/calder-hollis-abm
-source .venv/bin/activate
-streamlit run app.py
-```
-
-### Rebuild everything from scratch (optional)
-
-```
-python -m calder_abm.generate_data      # writes the synthetic files into data/ (a few seconds)
-python -m calder_abm.pipeline           # builds both databases and checks them (about 5 seconds)
-```
-
-The pipeline ends by printing its checks against the answer key, for example
-`messy data: 0 of 5,674 High-confidence links point to the wrong company` and
-`Roundtables (real effect): found (Consistent pattern)`. The same seed always
-produces the same data, so the results do not change between runs.
-
-### Check that everything works
-
-```
-python -m pytest
-```
-
-Expect `123 passed` after about 30 seconds. One of the tests copies the project
-to a temporary folder and runs it from nothing, exactly as above.
+The full record, with what worked and what did not, is in the project book and in `docs/HANDOFF.md`.
 
 ---
 
-## What is on the dashboard
+## How to start the dashboard
 
-The sidebar chooses the **data** (the messy data the firm's systems would really
-hold, or the clean twin: the same story without the mess) and the **review point**
-(six months, 12 months, the 18-month goal date, or 24 months). Each review point
-uses only the records that had arrived by that day, so you see what was knowable
-then.
+### What you need
 
-| Page | What it answers |
-|---|---|
-| Pipeline | Where every account stands, what happened after each stage (in counts, not percentages), and which accounts need attention, with the next action for each |
-| Account | One company: stage, trend, confidence and why; the next best action (who, what, channel, why); what we know, infer and don't know; the timeline of signals; stage history; people and buying roles; how its records were matched |
-| Executive summary | The six management questions, answered in labelled sentences, with a download for the meeting notes |
-| Marketing | A verdict for each program (Increase, Continue, Reduce, Stop, or Insufficient evidence), the same accounts measured over 30 and 330 days, the comparisons behind each verdict, five credit rules that disagree, and what this data cannot support |
-| Then and now | What each review point could see, how the verdicts changed, and whether the six-month priorities held up |
-| Data quality | Records waiting for a person, data quality notes, messy versus clean, and the tests against the generator's answer key |
+- **Python 3.12 or 3.13.** On a Mac, not Apple's built-in Python 3.9: install Python from python.org or Homebrew. Python 3.14 is too new for one of the packages.
+- **Git**, and access to this repository.
+- The internet **once**, the first time, to download the packages. After that it runs offline.
+- **Node 20 or newer** only if you change the web pages.
 
-## Where the rules live
+### Start it
 
-Every threshold and every piece of wording is in a plain-text file in `config/`.
-Change a value, run `python -m calder_abm.pipeline` again, and refresh the dashboard.
-
-| File | What it controls |
-|---|---|
-| `settings.yaml` | Review points, the 30- and 330-day windows, the business goal |
-| `stages.yaml` | The ten stages, in James's order; the firm's stage weights are kept here for reference only |
-| `signal_model.yaml` | Every kind of signal, its strength and which stage it supports |
-| `stage_rules.yaml` | Stalled after 45 quiet days, trend rules, confidence checks, the UNKNOWN questions |
-| `action_playbook.yaml` | Attention tiers and the next-best-action rules (A1 to A19) |
-| `budget_rules.yaml` | When a comparison counts, the evidence levels, the budget verdicts, the five credit rules |
-| `identity.yaml` | How companies and people are matched; buying roles from job titles |
-| `identity_overrides.yaml` | Match decisions a person has settled (see the Data quality page) |
-| `note_phrases.yaml` | The phrases the notes reader recognises, and the hedge words it never treats as facts |
-| `source_mappings.yaml` | Which column in each source file means what: the place to start when real exports arrive |
-| `scenario.yaml` | How the synthetic data is generated, including the planted patterns |
-
-## What is in the folder
-
-```
-app.py                  the dashboard's front door (streamlit run app.py)
-dashboard/              one file per dashboard page
-calder_abm/             the pipeline, one file per step:
-  generate_data.py        synthetic data, its messy copy and the answer key
-  ingest.py, clean.py     read the 15 raw files and log every problem
-  identity.py             match records to companies and people
-  notes.py, signals.py    turn records and notes into dated signals
-  stages.py, uncertainty.py   stages, trend, confidence, KNOWN / INFERRED / UNKNOWN
-  recommend.py, prioritize.py next best action and attention tier
-  measurement.py, attribution.py   30/330-day views, comparisons, credit rules, budget verdicts
-  summary.py              the executive summary
-  evaluate.py             checks against the answer key and the clean twin
-  pipeline.py             runs every step in order
-config/                 the rules (above)
-sql/schema.sql          the database layout: 23 tables and one timeline view
-data/raw/               the messy synthetic exports (what the system reads)
-data/clean/             the same data without the mess
-data/answer_key/        the generator's hidden truth, used only by the checks
-data/*.db               the two results databases the dashboard reads
-tests/                  the automated checks (python -m pytest)
+```bash
+git clone https://github.com/Prithvi-1/calder-hollis-abm.git
+cd calder-hollis-abm
+bash start.sh
 ```
 
-## Important limits
+`start.sh` does everything:
 
-* The data is synthetic. The patterns the system finds are the ones the generator
-  planted (two real effects and three traps), so the checks test the **method**,
-  not Calder Hollis's marketing.
-* Nothing here proves that a program caused a sale. That needs a group of
-  comparable accounts deliberately left out of a program. The executive summary
-  suggests setting one up.
-* With 14 signed deals, there is far too little data for marketing mix modelling,
-  data-driven attribution or win predictions, and the dashboard says so.
-* The notes reader only recognises the phrases in `note_phrases.yaml`. Facts
-  written in other words are missed, and the Data quality page counts them.
-  An AI reader could be added later, as long as it quotes its evidence.
+1. It makes a Python environment in `.venv` and installs the packages in `requirements.txt`.
+2. It generates the synthetic data and builds the database.
+3. It opens the dashboard at <http://127.0.0.1:8760>. If that port is busy it uses the next free one, and the window says which.
 
-## If something goes wrong
+On a Mac you can double-click **Open Calder Hollis.command** instead. Leave the window open while you use it; close it to stop.
 
-* **`command not found: python3`**: install Python (step 1), then open a new Terminal window.
-* **`externally-managed-environment` when installing**: you skipped step 3. Run the two
-  lines in step 3, then step 4 again.
-* **`ModuleNotFoundError`**: the private environment is not switched on. Run
-  `source .venv/bin/activate` in the project folder.
-* **The dashboard says the databases have not been built**: run the two commands under
-  "Rebuild everything from scratch".
-* **`Port 8501 is already in use`**: the dashboard is already running in another
-  Terminal window. Use that one, or run `streamlit run app.py --server.port 8502`
-  and open <http://localhost:8502>.
+### Use it
+
+1. **Sign in** as **Daniel Reyes** with the passcode `daniel-2026`. This is a demonstration passcode, not a real password.
+2. On **Today**, press **Add the data package** to add Week 1. The page says which of Daniel's 30 companies need him this week.
+3. Open a company to see its next step, then try **Prepare the call**, **Ask AI** and **Write back what happened**.
+4. Add Week 2 and Week 3 the same way and watch the companies move.
+5. Open **For the partners** for the counts a partner meeting needs.
+6. To begin again, use **Start again** at the foot of Today.
+
+The whole demo, step by step, is in `docs/demo-daniel.md`.
+
+### Turn on the AI (optional)
+
+Everything works without a key: the demo uses AI answers that were saved after they passed the checks. To ask new questions:
+
+1. Install the AI package:
+
+   ```bash
+   .venv/bin/pip install -r requirements-ai.txt
+   ```
+
+2. Get an API key for Google Gemini from Google AI Studio.
+3. In the project folder, copy `.env.example` to a new file named `.env`.
+4. **Set the key here:** on the line `GEMINI_API_KEY=` in `.env`, paste the key right after the equals sign, and save the file.
+5. Run `bash start.sh` again. That's it, you are all set.
+
+Each AI button shows its cost before anything is sent; a question costs well under one cent. The `.env` file stays on your computer: it is listed in `.gitignore`, so it is never committed or shared.
+
+### Other ways to start
+
+| Command | What it opens |
+| --- | --- |
+| `CALDER_AI=saved bash start.sh` | The dashboard using only the saved AI answers: no key, no internet |
+| `bash start.sh --old` | The earlier Streamlit dashboard, at <http://127.0.0.1:8741> |
+| `Calder-Hollis-Partner-View.html` | A one-file partner page that opens in any browser, with no program at all |
+
+---
+
+## Check the results yourself
+
+```bash
+.venv/bin/python -m calder_abm.generate_data   # the same synthetic files every time (seed 20261015)
+.venv/bin/python -m calder_abm.pipeline        # builds the list; ends with "Evaluation: 76 of 76 checks matched."
+.venv/bin/python -m pytest -q                  # all automated tests
+.venv/bin/python -m pytest -q -m "not slow"    # a quicker subset
+```
+
+---
+
+## What is where
+
+| Folder or file | What it holds |
+| --- | --- |
+| `calder_abm/` | The pipeline: data generator, file intake, signals, stage, trend, confidence, playbook, notes reader, AI checks, evaluation |
+| `config/` | The rules as settings: stages, signals, playbook, priority points, phrases, roles, AI and forecast settings |
+| `dashboard/` | Every page's words and numbers, worked out in Python (`dashboard/views/`, one module per page) |
+| `server/` | The small web service behind the pages (FastAPI, on 127.0.0.1 only) |
+| `web/` | The React pages; `web/dist` is the built copy the service serves |
+| `app.py` | The earlier Streamlit dashboard, kept as a backup |
+| `data/raw/` | The 16 synthetic export files |
+| `Data packages/` | The five weekly Excel files for the demo, and two practice files in other formats |
+| `ai_answers/` | AI answers that passed the checks, so the demo needs no key |
+| `tests/` | The automated tests |
+| `docs/` | The documents below |
+| `share/make_zip.py` | Packs a copy to hand over, with a starter and a plain read-me; never a key |
+
+**Documents:**
+
+- `docs/client-brief-1-sales-cycle.md`: Icreon's brief.
+- `docs/explaining-the-prototype.md`, `docs/project-document.md`: what it is, in plain words, with pictures.
+- `docs/demo-daniel.md`: the demo script.
+- `docs/traceability.md`: how a decision is traced to its records.
+- `docs/ai-model-decision.md`: how the AI model was chosen.
+- `docs/forecast.md`: how the forecast is made and tested.
+- `docs/inspection-2026-11-14.md`, `docs/single-points-of-failure.md`: the checks and what they found.
+- `docs/HANDOFF.md`: the dated work log.
+
+If you change anything in `web/src`, rebuild the pages with `cd web && npm install && npm run build` and commit `web/dist` with it; a test checks that the two match.
+
+---
+
+## Limits
+
+- **Synthetic data only.** The tool has not yet read a real firm's exports.
+- **Files, not a live CRM.** It reads CSV and Excel exports; it connects to no CRM, inbox or calendar.
+- **A demonstration sign-in, not security.** The passcodes are plain text in `config/roles.yaml`.
+- **The forecast is an estimate.** It ranks companies well but predicts too many signings when tested forward, and it decides nothing.
+- **No claim that a marketing program caused a sale.** The marketing figures are associations.
