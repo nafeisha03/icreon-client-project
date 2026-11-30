@@ -1,56 +1,67 @@
-"""Places each account in an attention tier, using the written rules in config/action_playbook.yaml.
+"""Attention tiers, checked in order."""
 
-Tiers, checked top to bottom: Won, Find out, Act now, Push, Reduce spend, Nurture.
-Within a tier, accounts are sorted by known opportunity value, then by target tier.
-"""
 from __future__ import annotations
 
-from . import config
-from .recommend import Facts
-from .text import day, plural
-
-TIER_ORDER = ["Act now", "Find out", "Push", "Nurture", "Reduce spend", "Won"]
-OVERDUE_RULES = {"A4", "A5", "A6", "A7", "A8"}
-EXPOSURES = {"outreach_sent", "ad_shown"}
+from calder_abm.config_loader import load_all
+from calder_abm.db import insert_many
+from calder_abm.text import inferred_sentence
+from calder_abm.util import loads
 
 
-def attention_tier(f: Facts, rule_id: str) -> tuple[str, str]:
-    """(tier, reason)."""
-    settings = config.playbook()["tier_settings"]
-    r, stage = f.r, f.r.stage
+def run(conn, review: str) -> None:
+    cfg = load_all()
+    order = cfg["action_playbook"]["attention_order"]
+    text_for = {row["label"]: row["text"] for row in order}
+    id_for = {row["label"]: row["id"] for row in order}
+    accounts = {row["account_id"]: dict(row) for row in conn.execute("SELECT * FROM accounts")}
+    assessments = [dict(row) for row in conn.execute("SELECT * FROM account_assessments WHERE review_date = ?", (review,))]
+    statements = []
+    for assessment in assessments:
+        account = accounts[assessment["account_id"]]
+        flags = loads(assessment["flags_json"])
+        label = _tier(assessment, flags, account)
+        conn.execute(
+            "UPDATE account_assessments SET attention = ? WHERE assessment_id = ?",
+            (label, assessment["assessment_id"]),
+        )
+        rule_id = id_for.get(label, "ATT-NURTURE")
+        sentence = inferred_sentence(rule_id, text_for.get(label, label))
+        statements.append(
+            {
+                "account_id": assessment["account_id"],
+                "review_date": review,
+                "kind": "INFERRED",
+                "rule_id": rule_id,
+                "text": sentence,
+                "citation": rule_id,
+            }
+        )
+    insert_many(conn, "statements", statements)
+
+
+def _tier(assessment: dict, flags: dict, account: dict) -> str:
+    stage = assessment["stage"]
+    confidence = assessment["confidence"]
+    trend = assessment["trend"]
     if stage == "Signed Agreement":
-        return "Won", "Signed: hand over to delivery; no further marketing spend."
-    if f.confidence == "Insufficient evidence":
-        return "Find out", "The evidence is contradictory or uncertain; confirm the real status first."
-    if stage in {"Proposal / RFP", "Verbal Commitment"}:
-        return "Act now", f"At {stage}: a decision is close."
-    if rule_id in OVERDUE_RULES:
-        return "Act now", "A follow-up is overdue."
-    if stage in {"Qualified Lead", "Active Conversation"} and r.trend == "Progressing":
-        return "Push", f"At {stage} and progressing."
-    if stage == "Stalled" and (r.quiet_days or 0) < int(settings["stalled_push_max_days"]):
-        return "Push", f"Stalled for {plural(r.quiet_days, 'day')} at {r.last_active_stage}: still worth a push."
-    trigger = f.trigger()
-    if trigger and f.account.get("target_tier") == 1 and stage != "Lost" \
-            and f.days_since(trigger) <= int(settings["new_trigger_days"]):
-        return "Push", f"Tier 1 account with a new trigger on {day(trigger['occurred_at'])}."
-    if f.account.get("existing_relationship") == "Current client, other services" and not f.meetings_held \
-            and stage in {"Target", "Aware", "Interested"}:
-        return "Push", "Current client of other services with no AI conversation yet."
-    if stage == "Stalled":
-        return "Reduce spend", f"Stalled for {plural(r.quiet_days, 'day')}."
-    if stage == "Lost":
-        return "Reduce spend", "Lost."
-    lookback = int(settings["exposure_lookback_days"])
-    exposures = [s for s in f.all_signals if s["signal_type"] in EXPOSURES and f.days_since(s) <= lookback]
-    engaged = [s for s in f.signals if config.signal_types()[s["signal_type"]]["category"] == "Engagement"
-               and config.signal_types()[s["signal_type"]]["direction"] == "Positive" and f.days_since(s) <= lookback]
-    # Days since the account was first reached; silence is only judged after one full sales cycle.
-    first_exposed = max((f.days_since(s) for s in f.all_signals if s["signal_type"] in EXPOSURES), default=0)
-    long_enough = first_exposed >= int(settings.get("min_days_since_first_exposure", 0))
-    if stage in {"Target", "Aware"} and len(exposures) >= int(settings["min_exposures_without_engagement"]) \
-            and not engaged and long_enough:
-        return "Reduce spend", (f"{plural(len(exposures), 'campaign exposure')} in the last 6 months and no "
-                                f"engagement; first reached {plural(first_exposed, 'day')} ago, more than one "
-                                "sales cycle.")
-    return "Nurture", "Keep in light-touch marketing."
+        return "Won"
+    find_out = False
+    if confidence == "Insufficient evidence" and stage not in {"Lost", "Signed Agreement"}:
+        find_out = True
+    if confidence == "Low" and stage in {"Qualified Lead", "Active Conversation", "Proposal / RFP", "Verbal Commitment"}:
+        find_out = True
+    if flags.get("no_decider") and stage in {"Qualified Lead", "Active Conversation", "Proposal / RFP"}:
+        find_out = True
+    if flags.get("conflict_open"):
+        find_out = True
+    if account.get("relationship") == "former" and flags.get("champion_left") and stage == "Target":
+        find_out = True
+    if find_out:
+        return "Find out"
+    if stage in {"Proposal / RFP", "Verbal Commitment"} and confidence in {"High", "Medium"}:
+        return "Act now"
+    if stage in {"Qualified Lead", "Active Conversation", "Interested"} and trend == "Progressing" and confidence in {"High", "Medium"}:
+        return "Push"
+    if stage in {"Lost", "Stalled"} or flags.get("independence_blocked"):
+        return "Reduce spend"
+    return "Nurture"

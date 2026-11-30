@@ -1,1951 +1,1801 @@
-"""Invents the synthetic scenario: target companies and two years of their activity.
+"""Deterministic synthetic exports for the Calder Hollis prototype.
 
-Run it from the project folder:
-
-    python -m calder_abm.generate_data
-
-It writes three folders:
-
-    data/raw/         messy exports, the way real systems deliver them
-    data/clean/       the same scenario with no mess (the "clean twin")
-    data/answer_key/  the hidden truth: who each record really belongs to, each
-                      account's true stage at every review point, and the patterns
-                      planted on purpose. The system never reads this folder;
-                      only the tests and the evaluation do.
-
-Everything is invented and repeatable: the same seed in config/scenario.yaml
-always produces the same files. Nothing here is real Calder Hollis data.
-
-How the scenario is built, in plain terms:
-  1. Make the companies and their people.
-  2. Decide on purpose which companies attend roundtables, get technology-partner
-     referrals and so on (the planted patterns).
-  3. Decide where each company ends up (signed, lost, stalled, still open, early),
-     giving the planted real effects a real influence on that.
-  4. Lay out each company's journey in dated steps.
-  5. Turn the journey into dated events, plus everyday marketing noise.
-  6. Write the events into fifteen export files, once cleanly and once messily.
+The seed lives in config/scenario.yaml. The same seed writes the same files.
+Messy files keep the planted problems. The clean twin has the same facts
+without those problems. The answer key is for evaluate.py and the tests.
 """
+
 from __future__ import annotations
 
-import argparse
 import csv
-import json
-import math
-import random
-from collections import Counter, defaultdict
+import hashlib
+from copy import deepcopy
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from pathlib import Path
 
-import yaml
+import pandas as pd
 
-from . import config
+from calder_abm.config_loader import load_all
+from calder_abm.paths import data_root
+from calder_abm.util import name_score, norm_name
 
-# ----------------------------------------------------------------------------
-# Small helpers
-# ----------------------------------------------------------------------------
-
-STEP_STAGE = {
-    "A": "Aware", "I": "Interested", "Q": "Qualified Lead", "C": "Active Conversation",
-    "P": "Proposal / RFP", "V": "Verbal Commitment", "S": "Signed Agreement",
-}
-STEPS = ["A", "I", "Q", "C", "P", "V", "S"]
-STAGE_STEP = {v: k for k, v in STEP_STAGE.items()}
-
-# Typical days between journey steps (low, high). They add up to about 11 months.
-GAPS = {"A": (20, 110), "I": (30, 120), "Q": (10, 50), "C": (40, 110), "P": (30, 90), "V": (15, 50)}
-
-MEANINGFUL_KINDS = {
-    "conference_conversation", "event_attended", "email_replied", "personal_introduction",
-    "informal_conversation", "tech_partner_referral", "need_identified", "meeting_scheduled",
-    "discovery_meeting", "executive_meeting", "follow_up_meeting", "proposal_requested",
-    "pricing_requested", "rfp_received", "legal_joined", "procurement_started",
-    "verbal_commitment", "contract_negotiation", "contract_signed",
-}
-
-
-def at(day: date, hour: int = 10, minute: int = 0) -> datetime:
-    return datetime(day.year, day.month, day.day, hour, minute, tzinfo=timezone.utc)
-
-
-def iso_z(moment: datetime) -> str:
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def plus(day: date, n: int) -> date:
-    return day + timedelta(days=n)
-
-
-def months_between(start: date, end: date):
-    """First day of every month from start to end."""
-    current = date(start.year, start.month, 1)
-    while current <= end:
-        yield current
-        current = date(current.year + (current.month // 12), current.month % 12 + 1, 1)
-
-
-def weighted_sample(rng: random.Random, items: list, weight, k: int) -> list:
-    """Pick k items without replacement; heavier items are more likely (Efraimidis-Spirakis)."""
-    keyed = [(rng.random() ** (1.0 / max(weight(item), 1e-9)), index, item)
-             for index, item in enumerate(items)]
-    keyed.sort(reverse=True)
-    return [item for _, _, item in keyed[:k]]
-
-
-# ----------------------------------------------------------------------------
-# Fixed lists used to invent names
-# ----------------------------------------------------------------------------
-
-FIXED_ACCOUNTS = [
-    # name, domain, industry, city, region, country -- deliberate identity traps
-    ("ABC Corp", "abccorp.com", "Insurance", "Hartford", "CT", "US"),
-    ("Meridian Health", "meridianhealth.com", "Healthcare", "Boston", "MA", "US"),
-    ("Meridian Health", "meridianhealth.ca", "Healthcare", "Toronto", "ON", "CA"),
-    ("Harborline Insurance", "harborlineins.com", "Insurance", "Providence", "RI", "US"),
-    ("Summit Financial Group", "summitfg.com", "Banking", "Charlotte", "NC", "US"),
-    ("Summit Financial Holdings", "summitfh.com", "Asset management", "Denver", "CO", "US"),
+REVIEWS = ["2025-05-12", "2025-11-11", "2026-05-12", "2026-11-11"]
+FILES = [
+    "target_accounts.csv",
+    "crm_contacts.csv",
+    "crm_opportunities.csv",
+    "crm_activities.csv",
+    "email_events.csv",
+    "web_visits.csv",
+    "event_attendance.csv",
+    "ad_events.csv",
+    "content_events.csv",
+    "referrals.csv",
+    "billing.csv",
+    "firm_checks.csv",
+    "proposals.csv",
+    "notes.csv",
+    "market_context.csv",
+    "client_replies.csv",
 ]
 
-PREFIXES = [
-    "Ashford", "Bluewater", "Brightwater", "Cedar Ridge", "Clearwater", "Crestview",
-    "Eastbrook", "Fairhaven", "Granite", "Ironwood", "Lakeshore", "Linden", "Maplewood",
-    "Northgate", "Oakmont", "Parkview", "Pinecrest", "Quarry", "Redstone", "Riverbend",
-    "Silverline", "Stonebridge", "Willowbrook", "Yorkfield",
-    "Alder", "Briarwood", "Canyon", "Copperfield", "Driftwood", "Elmstead", "Glenmore",
-    "Hawthorne", "Juniper", "Kingsley", "Larkspur", "Millbrook", "Norwood", "Orchard",
-    "Pembrook", "Quinton", "Rosewood", "Sagebrook", "Thornbury", "Upland", "Wexford",
-    "Ambergate", "Bellhaven", "Coldspring", "Dunmore", "Foxhall", "Hollister",
-    "Ivywood", "Kestrel", "Marlow", "Newbury", "Oldfield", "Prescott",
-    "Ravenwood", "Shoreline", "Tamarack", "Underhill", "Whitmore", "Ashby",
-    "Darby", "Easton", "Inwood", "Jameson", "Lowell", "Ogden", "Radcliffe",
-    "Upton", "Yardley", "Arden", "Bexley", "Clifton",
-    "Fenwick", "Gilford", "Halsey", "Jarvis", "Northam", "Ellery", "Corbin",
-    "Waverly", "Holloway", "Ridgeline", "Saltmarsh", "Lyndon",
-    "Brantley", "Cobalt", "Dellwood", "Fernhill", "Gresham", "Kilbourne",
-    "Merrow", "Netherby", "Oxley", "Penrose", "Rutledge", "Stratton", "Thistle",
-    "Ashgrove", "Blackthorn", "Cresthaven", "Eastwick", "Goldcrest",
-    "Hartwell", "Islington", "Lindell", "Moorland", "Northcliff", "Oakhurst",
-    "Pinehaven", "Quillon", "Redfern", "Southmoor", "Trevelyan", "Vandermeer", "Westbury",
-    "Yewdale", "Alcott", "Barrowfield", "Caldwell",
-    "Aldenmoor", "Brackenridge", "Corrowin", "Delvane", "Ferrowby", "Halverston", "Ivenbrook",
-    "Jorvale", "Lanmoor", "Morvane", "Norcliffe", "Orlavale", "Rivenhall", "Stelmere", "Ulverbrook",
+# Each company has its own people. A name is picked from the company's number and the person's place in that
+# company, with no random draw, so nothing else in the data moves when the lists change. The two lists have
+# 47 and 53 names: two numbers with no common divisor, so every first-name and last-name pair below
+# 47 x 53 = 2,491 is a different one, and no two contacts in the demonstration share a name.
+# The names a story gives by hand (ABC Corp's Elena Voss and Jordan Hale, and four more) are not on the lists.
+FIRST = [
+    "Helen", "Omar", "Ruth", "Gavin", "Nadia", "Colin", "Irene", "Victor", "Grace", "Hugh", "Leah", "Peter", "Amara", "Seth",
+    "Bianca", "Carlos", "Dalia", "Edwin", "Farah", "Owen", "Ingrid", "Jamal", "Keiko", "Lucas", "Mei", "Simon", "Nora",
+    "Rafael", "Sana", "Tariq", "Uma", "Felix", "Vera", "Xavier", "Wendy", "Yusuf", "Zoe", "Anton", "Beatrice", "Caleb",
+    "Diane", "Henrik", "Esther", "Kofi", "Gloria", "Quentin", "Rosa",
 ]
-
-INDUSTRIES = {
-    "Insurance": [("Insurance", "ins"), ("Mutual", "mutual"), ("Assurance", "assurance")],
-    "Banking": [("Bank", "bank"), ("Bancorp", "bancorp"), ("Savings Bank", "savings")],
-    "Asset management": [("Capital", "capital"), ("Asset Management", "am"), ("Investments", "invest")],
-    "Healthcare": [("Health", "health"), ("Health Systems", "hs"), ("Medical Center", "medical")],
-    "Pharmaceuticals": [("Pharmaceuticals", "pharma"), ("Biosciences", "bio"), ("Therapeutics", "tx")],
-    "Manufacturing": [("Industries", "ind"), ("Manufacturing", "mfg"), ("Components", "components")],
-    "Retail": [("Stores", "stores"), ("Brands", "brands"), ("Retail", "retail")],
-    "Technology": [("Software", "software"), ("Systems", "systems"), ("Analytics", "analytics")],
-    "Energy and utilities": [("Energy", "energy"), ("Power", "power"), ("Utilities", "utilities")],
-    "Transportation and logistics": [("Logistics", "logistics"), ("Freight", "freight"), ("Transport", "transport")],
+LAST = [
+    "Cho", "Ward", "Ng", "Patel", "Brooks", "Adler", "Kim", "Santos", "Doyle", "Frost", "Ibarra", "Quan", "Berg", "Meyer",
+    "Abbott", "Banerjee", "Castillo", "Dawson", "Eze", "Fischer", "Greene", "Haddad", "Ito", "Jensen", "Kowalski", "Lambert",
+    "Mbeki", "Novak", "Osei", "Petrov", "Qureshi", "Rossi", "Silva", "Tanaka", "Ueda", "Vargas", "Walsh", "Xu", "Yilmaz",
+    "Zamora", "Archer", "Bell", "Clarke", "Duarte", "Engel", "Fontaine", "Gupta", "Holt", "Iyer", "Joshi", "Khan", "Lund", "Moreno",
+]
+PEOPLE_A_COMPANY = 16  # the most contacts one company has; a place past it would borrow the next company's names
+INTERNAL = [
+    "CFO",
+    "General Counsel",
+    "Controller",
+    "VP Finance",
+    "Chief Accounting Officer",
+    "CEO",
+    "Chair, Audit Committee",
+    "Treasurer",
+    "VP Procurement",
+    "Director of Internal Audit",
+    "Finance Manager",
+    "Chief Information Officer",
+    "Head of Compliance",
+]
+EXTERNAL = ["Outside counsel", "Technology partner", "Independent consultant"]
+STATUS = {"current": "Current", "former": "Former", "new": "New"}
+STATUS_VARIANTS = {
+    "current": ["Current Client", "Existing", "Client - Tax", "ACTIVE CLIENT", "Tax client", "Y", "yes"],
+    "former": ["Past Client", "Ex-Client", "Alumni", "prior client", "Former"],
+    "new": ["Prospect", "Non-client", "n/a", "New", "none"],
 }
 
-CITIES = [
-    ("New York", "NY", "US"), ("Chicago", "IL", "US"), ("Boston", "MA", "US"), ("Hartford", "CT", "US"),
-    ("Charlotte", "NC", "US"), ("Atlanta", "GA", "US"), ("Dallas", "TX", "US"), ("Houston", "TX", "US"),
-    ("Denver", "CO", "US"), ("Minneapolis", "MN", "US"), ("Columbus", "OH", "US"),
-    ("Philadelphia", "PA", "US"), ("Pittsburgh", "PA", "US"), ("Richmond", "VA", "US"),
-    ("Baltimore", "MD", "US"), ("Nashville", "TN", "US"), ("Phoenix", "AZ", "US"),
-    ("Seattle", "WA", "US"), ("San Francisco", "CA", "US"), ("Los Angeles", "CA", "US"),
-    ("St. Louis", "MO", "US"), ("Milwaukee", "WI", "US"), ("Indianapolis", "IN", "US"),
-    ("Omaha", "NE", "US"), ("Des Moines", "IA", "US"), ("Washington", "DC", "US"),
-    ("Toronto", "ON", "CA"), ("Montreal", "QC", "CA"), ("London", "England", "GB"),
-    ("Edinburgh", "Scotland", "GB"),
-]
 
-OWNERS = ["R. Okafor", "M. Chen", "S. Patel", "D. Alvarez", "J. Whitfield", "K. Nakamura"]
-OWNER_EMAIL = {o: o.replace(". ", ".").lower().replace(" ", "") + "@calderhollis.com" for o in OWNERS}
-
-FIRST_NAMES = [
-    "Jane", "Luis", "Priya", "Marcus", "Elena", "David", "Aisha", "Tom", "Grace", "Omar",
-    "Hannah", "Wei", "Carlos", "Fatima", "Ben", "Sofia", "Daniel", "Mei", "Ravi", "Laura",
-    "Kwame", "Nina", "Peter", "Yuki", "Sam", "Olivia", "Ahmed", "Claire", "Jorge", "Anna",
-    "Victor", "Leah", "Ibrahim", "Rachel", "Arjun", "Megan", "Tariq", "Julia", "Kenji", "Paula",
-    "Nathan", "Zara", "Owen", "Ines", "Felix", "Chloe", "Diego", "Amara", "Simon", "Lena",
-    "Rosa", "Hugo", "Naomi", "Ethan", "Mira", "Caleb", "Tessa", "Andre", "Lucia", "Graham",
-]
-LAST_NAMES = [
-    "Smith", "Ortega", "Raman", "Bell", "Novak", "Kim", "Okonkwo", "Harris", "Liu", "Haddad",
-    "Fischer", "Zhang", "Mendes", "Aziz", "Carter", "Rossi", "Murphy", "Tanaka", "Iyer", "Schmidt",
-    "Mensah", "Petrov", "Walsh", "Sato", "Brooks", "Nguyen", "Farouk", "Dubois", "Vargas", "Lindqvist",
-    "Moreau", "Cohen", "Bello", "Shapiro", "Menon", "Doyle", "Rahman", "Weber", "Mori", "Silva",
-    "Grant", "Malik", "Price", "Costa", "Becker", "Laurent", "Ramos", "Eze", "Clarke", "Jansen",
-    "Torres", "Keller", "Adeyemi", "Hughes", "Kapoor", "Russo", "Lam", "Ferreira", "Ward", "Ali",
-]
-
-ROLE_TITLES = {
-    "Influencer": ["Head of Risk", "Director of Model Risk", "Head of Data Governance",
-                   "Senior Manager, Compliance", "Director of Risk Analytics"],
-    "Decision Maker": ["Chief Audit Executive", "Head of Internal Audit", "Chief Compliance Officer",
-                       "VP Risk Management"],
-    "Executive Sponsor": ["Chief Risk Officer", "Chief Financial Officer", "Chief Operating Officer"],
-    "Legal Reviewer": ["General Counsel", "Deputy General Counsel"],
-    "Procurement": ["Director of Procurement", "Vendor Management Lead", "Procurement Manager"],
-    "Finance Approver": ["Controller", "VP Finance", "Director of FP&A"],
-    "Technical Evaluator": ["Head of Data Science", "Director of AI Engineering", "Chief Data Officer"],
-}
-OLD_TITLES = {  # what an out-of-date CRM record still says
-    "Head of Risk": "Director of Risk", "VP Risk Management": "Director of Risk Management",
-    "Chief Risk Officer": "Deputy Chief Risk Officer", "Head of Internal Audit": "Senior Audit Manager",
-    "Director of Model Risk": "Model Risk Manager", "General Counsel": "Deputy General Counsel",
-}
-
-TECH_PARTNERS = ["Arcwise AI", "Tessellate Cloud", "Brightpath Data", "Corvid Analytics"]
-COMPETITORS = ["a Big Four firm", "another regional firm", "a boutique AI consultancy"]
-NETWORK_GUESSES = ["Comcast", "Verizon Business", "Spectrum", "Amazon Web Services", "Zscaler"]
+def add_days(iso: str, days: int) -> str:
+    return (date.fromisoformat(iso) + timedelta(days=days)).isoformat()
 
 
-# ----------------------------------------------------------------------------
-# The objects the scenario is made of
-# ----------------------------------------------------------------------------
-
-@dataclass
-class Account:
-    account_id: str
-    name: str
-    domain: str
-    industry: str
-    size: str
-    city: str
-    region: str
-    country: str
-    owner: str
-    tier: int
-    relationship: str = "None"
-    # planted flags
-    roundtable: bool = False
-    referral: str = "none"            # none, accepted, declined
-    intro: bool = False
-    rfp_led: bool = False
-    linkedin: bool = False
-    # outcome
-    position: str = "Target"
-    lost_at: str | None = None
-    loss_reason: str | None = None
-    tag: str | None = None            # a playbook case or a planted data problem
-    journey: str = "None"
-    plan: dict = field(default_factory=dict)
-    value_usd: int | None = None
-    # CRM
-    crm_id: str | None = None
-    crm_dup_id: str | None = None
-    crm_dup_name: str | None = None
+def slug(name: str) -> str:
+    return "".join(ch for ch in name.lower() if ch.isalnum())[:28] or "company"
 
 
 @dataclass
 class Person:
-    person_id: str
-    account_id: str
-    first: str
-    last: str
-    title: str
+    name: str
     role: str
     email: str
-    in_crm_from: date | None = None
-    crm_contact_id: str | None = None
-    personal_email: str | None = None
-    old_title: str | None = None
-
-    @property
-    def name(self) -> str:
-        return f"{self.first} {self.last}"
+    visible: bool = True
+    stale: bool = False
+    left_date: str = ""
+    influential: bool = False
 
 
 @dataclass
-class Event:
-    event_id: str
-    account_id: str | None
-    kind: str                      # the signal type it truly is
-    when: datetime
-    person_id: str | None = None
-    campaign_id: str | None = None
-    channels: tuple = ()           # where it gets recorded; empty = never recorded
-    sentence: str | None = None    # for notes: the sentence a partner wrote
-    recognized: bool = True        # False = phrased in a way the notes reader does not know
-    extra: dict = field(default_factory=dict)
+class Company:
+    account_id: str
+    name: str
+    domain: str
+    tier: str
+    relationship: str
+    industry: str
+    journey: str
+    outcome: str
+    story: str = ""
+    progressed: bool = False
+    on_list: bool = True
+    people: list = field(default_factory=list)
+    opp_id: str = ""
+    opp_name: str = "AI assurance review"
+    fee: int = 340000
+    contract: str = "Engagement letter"
+    progression_date: str = ""
+    signature_date: str = ""
+    webinar: bool = False
+    linkedin: bool = False
+    pre_download: bool = False
+    post_download: bool = False
+    direct_mail: bool = False
+    reached: str = ""
+    expect: dict = field(default_factory=dict)
+    revenue: int | None = None
+    employees: int | None = None
+    geography: str = ""
+    tech_budget: int | None = None
+    size: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.opp_id:
+            self.opp_id = f"{self.account_id}-1"
 
 
-# ----------------------------------------------------------------------------
-# Building the world
-# ----------------------------------------------------------------------------
+class Book:
+    def __init__(self) -> None:
+        self.tables = {name: [] for name in FILES}
+        self.seen = set()
+        self.seq = 0
+        self.notes_truth = []
+        self.expected = []
 
-class World:
-    def __init__(self, scenario: dict):
-        self.sc = scenario
-        self.rng = random.Random(scenario["seed"])
-        self.launch = date.fromisoformat(scenario["launch_date"])
-        self.end = date.fromisoformat(scenario["end_date"])
-        self.goal = date.fromisoformat(config.settings()["goal"]["goal_date"])
-        self.accounts: list[Account] = []
-        self.people: dict[str, list[Person]] = defaultdict(list)
-        self.events: list[Event] = []
-        self.campaigns = {c["id"]: c for c in scenario["campaigns"]}
-        self._event_counter = 0
-        self._person_counter = 0
-        self._used_names: set[str] = set()
-        self.webinars = self._schedule_webinars()
-        self.dinners = [date.fromisoformat(d) for d in [
-            "2024-12-05", "2025-02-20", "2025-04-24", "2025-06-19", "2025-09-18", "2025-11-13",
-            "2026-01-22", "2026-03-19", "2026-05-21", "2026-07-16", "2026-09-10"]]
-        self.summits = {"CMP-04": date.fromisoformat("2025-05-14"),
-                        "CMP-05": date.fromisoformat("2026-05-13")}
-        self.report_launch = date.fromisoformat("2025-02-10")
-        self.referral_start = date.fromisoformat("2024-12-05")
+    def _id(self, prefix: str) -> str:
+        self.seq += 1
+        return f"{prefix}-{self.seq:05d}"
 
-    # -- helpers ---------------------------------------------------------------
-    def _schedule_webinars(self) -> list[date]:
-        day, out = date.fromisoformat("2024-11-14"), []
-        while day <= self.end:
-            out.append(day)
-            day = plus(day, 42)
-        return out
+    def add(self, filename: str, row: dict) -> None:
+        # Check type and status stay in the key. Acceptance and conflict often
+        # open on the same day, and collapsing them hid the real open date.
+        kind = (
+            row.get("signal")
+            or row.get("event_type")
+            or row.get("activity_type")
+            or row.get("event")
+            or row.get("signal_hint")
+            or row.get("check_type")
+            or row.get("content_type")
+            or row.get("context_type")
+        )
+        detail = (row.get("body") or row.get("detail") or row.get("headline") or "")[:80]
+        key = (
+            filename,
+            row.get("company_name"),
+            row.get("occurred_at"),
+            kind,
+            row.get("status") or "",
+            row.get("person_name"),
+            row.get("opportunity_id"),
+            detail,
+        )
+        if key in self.seen:
+            return
+        self.seen.add(key)
+        row = {k: v for k, v in row.items() if not k.startswith("_")}
+        self.tables[filename].append(row)
 
-    def add(self, account_id, kind, day, *, hour=None, person=None, campaign=None,
-            channels=(), sentence=None, recognized=True, **extra) -> Event:
-        self._event_counter += 1
-        hour = self.rng.randint(9, 17) if hour is None else hour
-        event = Event(f"E-{self._event_counter:06d}", account_id, kind,
-                      at(day, hour, self.rng.choice([0, 15, 30, 45])),
-                      person.person_id if person else None, campaign, tuple(channels),
-                      sentence, recognized, dict(extra))
-        self.events.append(event)
-        if person and channels and set(channels) & {"crm", "calendar"} and person.in_crm_from is None:
-            person.in_crm_from = day
-        return event
 
-    def person(self, account: Account, role: str) -> Person:
-        """The account's person in this role, created the first time it is needed."""
-        for p in self.people[account.account_id]:
-            if p.role == role:
-                return p
-        rng = self.rng
+def own_name(account_id: str, index: int) -> str:
+    """The name of the person in this place at this company: a different one for every company and place."""
+    if index >= PEOPLE_A_COMPANY:
+        raise ValueError(f"{account_id} has more than {PEOPLE_A_COMPANY} contacts; raise PEOPLE_A_COMPANY and check the lists are long enough.")
+    kind, number = account_id.split("-")  # ACC-001 to ACC-120 are on the list; OFF-X1 to OFF-X3 are not
+    place = (int(number.lstrip("X")) + (120 if kind == "OFF" else 0)) * PEOPLE_A_COMPANY + index
+    if place >= len(FIRST) * len(LAST):
+        raise ValueError("The name lists are too short for this many companies.")
+    return f"{FIRST[place % len(FIRST)]} {LAST[place % len(LAST)]}"
+
+
+def person_for(co: Company, role: str, visible: bool = True, name: str | None = None, stale: bool = False, left_date: str = "") -> Person:
+    for existing in co.people:
+        if existing.role == role and (name is None or existing.name == name):
+            return existing
+    index = len(co.people)
+    if name:
+        full = name
+    else:
+        full = own_name(co.account_id, index)
+    email_name = full.lower().replace(" ", ".").replace(",", "")
+    created = Person(
+        name=full,
+        role=role,
+        email=f"{email_name}@{co.domain}",
+        visible=visible,
+        stale=stale,
+        left_date=left_date,
+        influential=role in {"General Counsel", "Chair, Audit Committee", "CFO"} or role in EXTERNAL,
+    )
+    co.people.append(created)
+    return created
+
+
+def cfo(co: Company) -> Person:
+    return person_for(co, "CFO")
+
+
+def emit_email(book: Book, co: Company, when: str, event: str, who: Person | None = None, program: str = "email_outreach", bot: bool = False, opp: str = "") -> None:
+    who = who or cfo(co)
+    book.add(
+        "email_events.csv",
+        {
+            "event_id": book._id("EM"),
+            "company_name": co.name,
+            "email": who.email,
+            "person_name": who.name,
+            "event_type": event,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": program,
+            "is_bot": "1" if bot else "0",
+            "user_agent": "MailApp/1.0" if bot else "Outlook",
+            "opportunity_id": opp,
+            "_fuzzy": "",
+        },
+    )
+
+
+def emit_web(book: Book, co: Company, when: str, program: str = "website", referrer: str = "https://www.google.com/", page: str = "/ai-assurance") -> None:
+    book.add(
+        "web_visits.csv",
+        {
+            "visit_id": book._id("WEB"),
+            "company_name": co.name,
+            "domain": co.domain,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": program,
+            "referrer": referrer,
+            "page": page,
+        },
+    )
+
+
+def emit_event(book: Book, co: Company, when: str, kind: str, program: str, who: Person | None = None, fuzzy: str = "", opp: str = "", label: str = "") -> None:
+    who = who or cfo(co)
+    book.add(
+        "event_attendance.csv",
+        {
+            "event_id": book._id("EV"),
+            "company_name": fuzzy or co.name,
+            "person_name": who.name,
+            "role": who.role,
+            "event_name": label or kind,
+            "event_kind": kind,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": program,
+            "opportunity_id": opp or co.opp_id,
+            "_fuzzy": fuzzy,
+            "_canonical": co.name,
+        },
+    )
+
+
+def emit_activity(book: Book, co: Company, when: str, kind: str, who: Person, opp: str, subject: str, fuzzy: str = "") -> None:
+    book.add(
+        "crm_activities.csv",
+        {
+            "activity_id": book._id("ACT"),
+            "company_name": fuzzy or co.name,
+            "person_name": who.name,
+            "role": who.role,
+            "activity_type": kind,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": "",
+            "opportunity_id": opp,
+            "subject": subject,
+            "_fuzzy": fuzzy,
+            "_canonical": co.name,
+        },
+    )
+    if kind in {"meeting_decider", "discovery_meeting", "inbound_inquiry"} and not fuzzy:
+        stage = {
+            "meeting_decider": "Qualified Lead",
+            "inbound_inquiry": "Qualified Lead",
+            "discovery_meeting": "Active Conversation",
+        }[kind]
+        if not co.progression_date and stage == "Qualified Lead":
+            co.progression_date = when
+        if kind == "discovery_meeting" and co.reached != "proposal":
+            co.reached = "qualified"
+        emit_crm(book, co, when, stage, opp, "crm_claim", "")
+
+
+def emit_crm(book: Book, co: Company, when: str, stage: str, opp: str, hint: str, loss_reason: str, name: str | None = None, fee: int | None = None, contract: str | None = None) -> None:
+    book.add(
+        "crm_opportunities.csv",
+        {
+            "opportunity_id": opp,
+            "company_name": co.name,
+            "opportunity_name": name or co.opp_name,
+            "crm_stage": stage,
+            "occurred_at": when,
+            "received_at": when,
+            "fee": str(co.fee if fee is None else fee),
+            "outcome": "signed" if hint == "signed" else ("lost" if hint.startswith("lost") else ""),
+            "loss_reason": loss_reason,
+            "contract_type": contract or co.contract,
+            "practice": "AI Assurance",
+            "signal_hint": hint,
+        },
+    )
+
+
+def emit_proposal(book: Book, co: Company, when: str, event: str, opp: str, detail: str = "", fee: int | None = None, contract: str | None = None) -> None:
+    book.add(
+        "proposals.csv",
+        {
+            "proposal_id": book._id("PR"),
+            "company_name": co.name,
+            "opportunity_id": opp,
+            "occurred_at": when,
+            "received_at": when,
+            "fee": str(co.fee if fee is None else fee),
+            "contract_type": contract or co.contract,
+            "event": event,
+            "detail": detail,
+        },
+    )
+    if event == "sent":
+        co.reached = "proposal"
+        emit_crm(book, co, when, "Proposal / RFP", opp, "crm_claim", "", fee=fee, contract=contract)
+
+
+def emit_check(book: Book, co: Company, when: str, check_type: str, status: str, opp: str, detail: str) -> None:
+    book.add(
+        "firm_checks.csv",
+        {
+            "check_id": book._id("CK"),
+            "company_name": co.name,
+            "opportunity_id": opp,
+            "check_type": check_type,
+            "status": status,
+            "occurred_at": when,
+            "received_at": when,
+            "detail": detail,
+        },
+    )
+
+
+def emit_verbal(book: Book, co: Company, when: str, who: Person, opp: str) -> None:
+    """A verbal yes in a note and in the activity file, so the stage is not notes-only."""
+    emit_note(book, co, when, "They said yes.", who, opp, "known", "verbal_yes")
+    emit_activity(book, co, when, "verbal_yes", who, opp, "Verbal yes recorded in the activity log.")
+    emit_crm(book, co, when, "Verbal Commitment", opp, "crm_claim", "", fee=co.fee, contract=co.contract, name=co.opp_name)
+
+
+def emit_note(book: Book, co: Company, when: str, body: str, who: Person, opp: str, note_class: str, signal: str = "") -> None:
+    note_id = book._id("NOTE")
+    book.add(
+        "notes.csv",
+        {
+            "note_id": note_id,
+            "company_name": co.name,
+            "person_name": who.name,
+            "role": who.role,
+            "occurred_at": when,
+            "received_at": when,
+            "body": body,
+            "author": "Engagement partner",
+            "opportunity_id": opp,
+            "note_class": note_class,
+        },
+    )
+    if note_class in {"known", "hedge", "paraphrase"}:
+        book.notes_truth.append({"note_id": note_id, "category": note_class, "signal": signal, "account_name": co.name})
+
+
+def emit_referral(book: Book, co: Company, when: str, kind: str, program: str, opp: str) -> None:
+    book.add(
+        "referrals.csv",
+        {
+            "referral_id": book._id("REF"),
+            "company_name": co.name,
+            "partner_name": "Northwind Technology Partners" if "technology" in program else "A Calder Hollis partner",
+            "referral_type": kind,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": program,
+            "opportunity_id": opp,
+            "notes": "",
+        },
+    )
+    if not co.progression_date:
+        co.progression_date = when
+    emit_crm(book, co, when, "Qualified Lead", opp, "crm_claim", "")
+
+
+def emit_billing(book: Book, co: Company, when: str, amount: int, service: str) -> None:
+    book.add(
+        "billing.csv",
+        {
+            "invoice_id": book._id("INV"),
+            "company_name": co.name,
+            "occurred_at": when,
+            "received_at": when,
+            "amount": str(amount),
+            "service": service,
+        },
+    )
+
+
+def emit_ad(book: Book, co: Company, when: str, event: str = "impression") -> None:
+    book.add(
+        "ad_events.csv",
+        {
+            "ad_id": book._id("AD"),
+            "company_name": co.name,
+            "domain": co.domain,
+            "event_type": event,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": "linkedin_ads",
+        },
+    )
+
+
+def emit_content(book: Book, co: Company, when: str, kind: str, program: str, title: str, who: Person | None = None) -> None:
+    who = who or cfo(co)
+    book.add(
+        "content_events.csv",
+        {
+            "content_id": book._id("CT"),
+            "company_name": co.name,
+            "person_name": who.name,
+            "email": who.email,
+            "content_type": kind,
+            "title": title,
+            "occurred_at": when,
+            "received_at": when,
+            "program_id": program,
+            "opportunity_id": co.opp_id,
+        },
+    )
+
+
+def emit_context(book: Book, co: Company, when: str, kind: str, headline: str) -> None:
+    book.add(
+        "market_context.csv",
+        {
+            "context_id": book._id("MX"),
+            "company_name": co.name,
+            "context_type": kind,
+            "occurred_at": when,
+            "received_at": when,
+            "headline": headline,
+        },
+    )
+
+
+def standard_checks(book: Book, co: Company, when: str, opp: str, acceptance="cleared", conflict="cleared", independence="auto") -> None:
+    emit_check(book, co, when, "acceptance", "opened", opp, "Acceptance opened.")
+    if acceptance == "cleared":
+        emit_check(book, co, add_days(when, 4), "acceptance", "cleared", opp, "Acceptance cleared.")
+    elif acceptance == "held":
+        emit_check(book, co, add_days(when, 4), "acceptance", "held", opp, "Acceptance is still open.")
+    emit_check(book, co, when, "conflict", "opened", opp, "Conflict check opened.")
+    if conflict == "cleared":
+        emit_check(book, co, add_days(when, 5), "conflict", "cleared", opp, "Conflict check cleared.")
+    elif conflict == "open":
+        emit_check(book, co, add_days(when, 5), "conflict", "open", opp, "The conflict check is still open.")
+    if independence == "auto":
+        independence = "cleared" if co.relationship == "current" else ""
+    if independence:
+        emit_check(book, co, when, "independence", "opened", opp, "Independence check opened.")
+        if independence == "cleared":
+            emit_check(book, co, add_days(when, 6), "independence", "cleared", opp, "Independence cleared.")
+        elif independence == "blocked":
+            emit_check(book, co, add_days(when, 10), "independence", "blocked", opp, "Audit client. Advisory work is off limits.")
+
+
+def maybe_quote(book: Book, co: Company, when: str, opp: str, received: bool = True) -> None:
+    if co.fee <= 250000:
+        return
+    emit_proposal(book, co, when, "second_quote_required", opp, "A second quote is required above $250,000.")
+    if received:
+        emit_proposal(book, co, add_days(when, 12), "second_quote_received", opp, "The second quote is in.")
+
+
+def keep_warm(book: Book, co: Company, start: str, terminal: str, who: Person, opp: str, closed: bool, staff: bool = False) -> None:
+    for review in REVIEWS:
+        if review <= start:
+            continue
+        if closed and review >= terminal:
+            continue
+        meet = add_days(review, -12)
+        if meet <= start:
+            continue
+        if closed and meet >= terminal:
+            continue
+        kind = "meeting_staff" if staff else "meeting_decider"
+        emit_activity(book, co, meet, kind, who, opp, "Working session.")
+
+
+def need_note(book: Book, co: Company, when: str, who: Person, opp: str) -> None:
+    emit_note(book, co, when, "They need an AI controls review.", who, opp, "known", "need_confirmed")
+
+
+def lose(book: Book, co: Company, when: str, opp: str, reason: str, hint: str = "lost") -> None:
+    stage = "Lost"
+    emit_crm(book, co, when, stage, opp, hint, reason)
+
+
+def sign(book: Book, co: Company, when: str, opp: str, fee: int | None = None, contract: str | None = None, name: str | None = None) -> None:
+    co.signature_date = when
+    emit_crm(book, co, when, "Signed Agreement", opp, "signed", "", name=name, fee=fee, contract=contract)
+
+
+def build_roster(cfg: dict) -> list[Company]:
+    specials = [
+        _co("ACC-001", "ABC Corp", "marketing", "open_proposal", "new", "Strategic", "Manufacturing", "abc", True),
+        _co("ACC-002", "Ivenbrook Energy", "marketing", "open_verbal", "new", "Strategic", "Energy", "ivenbrook", True),
+        _co("ACC-003", "Alcott Insurance", "marketing", "lost_proposal", "new", "Priority", "Insurance", "alcott", True),
+        _co("ACC-004", "Pellam Industries", "marketing", "lost_early", "current", "Strategic", "Manufacturing", "pellam", True),
+        _co("ACC-005", "Hart & Voss Logistics", "marketing", "open_discovery", "new", "Priority", "Logistics", "hart", True),
+        _co("ACC-006", "Sable Harbor Bank", "marketing", "open_verbal", "new", "Strategic", "Banking", "sable", True),
+        _co("ACC-007", "Quarry Health System", "marketing", "open_verbal", "new", "Strategic", "Health", "quarry", True),
+        _co("ACC-008", "Redcedar Municipal", "marketing", "lost_proposal", "new", "Priority", "Municipal", "redcedar", True),
+        _co("ACC-009", "Brightspan Utilities", "tech_referral", "signed", "new", "Strategic", "Utilities", "brightspan", True),
+        _co("ACC-010", "Marrow Street Holdings", "marketing", "open_verbal", "current", "Priority", "Holdings", "marrow", True),
+        _co("ACC-011", "Oldwick Mutual", "none", "target", "former", "Watch", "Insurance", "oldwick", False),
+        _co("ACC-012", "Vesper Analytics", "marketing", "aware", "new", "Watch", "Software", "vesper", False),
+        _co("ACC-013", "Drumlin Foods", "marketing", "stalled", "new", "Priority", "Foods", "drumlin", True),
+        _co("ACC-014", "Keswick Retail Group", "marketing", "stalled", "new", "Priority", "Retail", "keswick", True),
+        _co("ACC-015", "Hollisby Transit", "marketing", "lost_early", "new", "Priority", "Transit", "hollisby", True),
+        _co("ACC-016", "Yarrow Chemicals", "marketing", "stalled", "new", "Watch", "Chemicals", "yarrow", True),
+        _co("ACC-017", "Bramble Payments", "marketing", "interested", "new", "Priority", "Payments", "bramble", False),
+        _co("ACC-018", "Cinder Peak Mining", "marketing", "interested", "new", "Watch", "Mining", "cinder", False),
+        _co("ACC-019", "Lowland Textiles", "marketing", "aware", "new", "Watch", "Textiles", "lowland", False),
+        _co("ACC-020", "Ostler Packaging", "marketing", "stalled", "new", "Priority", "Packaging", "ostler", True),
+        _co("ACC-021", "Nimblepath Software", "marketing", "open_qualified", "new", "Priority", "Software", "nimblepath", True),
+        _co("ACC-022", "Greycote Mutual", "none", "target", "new", "Watch", "Insurance", "greycote", False),
+        _co("ACC-031", "Latefile Industries", "roundtable", "signed", "new", "Priority", "Manufacturing", "latefile", True),
+        _co("ACC-032", "Botopen Retail", "none", "target", "new", "Watch", "Retail", "botopen", False),
+        _co("ACC-033", "Plover Remarks", "marketing", "interested", "new", "Watch", "Media", "plover", False),
+        _co("ACC-034", "Reasonless Logistics", "marketing", "lost_proposal", "new", "Priority", "Logistics", "reasonless", True),
+        _co("ACC-036", "Umber Transit Authority", "marketing", "lost_proposal", "new", "Priority", "Transit", "umber", True),
+        _co("ACC-040", "Elm & Darrow", "conference", "signed", "current", "Strategic", "Professional", "elm", True),
+        _co("ACC-041", "Exposure Only Metals", "marketing", "aware", "new", "Watch", "Metals", "exposure", False),
+        _co("ACC-116", "Fenwick Goods", "marketing", "interested", "new", "Priority", "Consumer", "fenwick", False),
+    ]
+    companies = list(specials)
+    used_names = {co.name for co in companies}
+    used_ids = {co.account_id for co in companies}
+    fillers = _filler_plan()
+    name_pool = _names(used_names)
+    next_num = 1
+    for journey, outcome in fillers:
         while True:
-            first, last = rng.choice(FIRST_NAMES), rng.choice(LAST_NAMES)
-            if f"{first} {last}" not in self._used_names:
-                self._used_names.add(f"{first} {last}")
+            account_id = f"ACC-{next_num:03d}"
+            next_num += 1
+            if account_id not in used_ids:
+                used_ids.add(account_id)
                 break
-        self._person_counter += 1
-        title = rng.choice(ROLE_TITLES[role])
-        email = f"{first}.{last}@{account.domain}".lower()
-        p = Person(f"P-{self._person_counter:04d}", account.account_id, first, last, title, role, email)
-        self.people[account.account_id].append(p)
-        return p
+        name = name_pool.pop(0)
+        progressed = outcome in {"signed", "lost_proposal", "lost_early", "never", "open_proposal", "open_verbal", "open_discovery", "open_qualified", "stalled"}
+        companies.append(
+            _co(account_id, name, journey, outcome, "", "", "Industrial", "", progressed)
+        )
+    _assign_relationship_and_tier(companies)
+    for co in companies:
+        co.domain = f"{slug(co.name)}.example"
+        if not co.fee:
+            co.fee = 340000
+    _assign_marketing_flags(companies)
+    on_list = [co for co in companies if co.on_list]
+    assert len(on_list) == 120
+    assert sum(1 for co in on_list if co.tier == "Strategic") == 25
+    assert sum(1 for co in on_list if co.tier == "Priority") == 45
+    assert sum(1 for co in on_list if co.tier == "Watch") == 50
+    assert sum(1 for co in on_list if co.relationship == "current") == 30
+    assert sum(1 for co in on_list if co.relationship == "former") == 10
+    assert sum(1 for co in on_list if co.relationship == "new") == 80
+    journeys = {}
+    for co in on_list:
+        journeys[co.journey] = journeys.get(co.journey, 0) + 1
+    assert journeys == {
+        "roundtable": 22,
+        "tech_referral": 14,
+        "partner_intro": 10,
+        "rfp_led": 4,
+        "conference": 16,
+        "marketing": 34,
+        "none": 20,
+    }, journeys
+    off = [
+        _co("OFF-X1", "Lantern & Coe", "conference", "signed", "off_list", "Off-list", "Manufacturing", "lantern", True, on_list=False),
+        _co("OFF-X2", "Barrow Kiln Studios", "partner_intro", "interested", "off_list", "Off-list", "Consumer", "barrow", False, on_list=False),
+        _co("OFF-X3", "Nash & Pinion", "conference", "interested", "off_list", "Off-list", "Industrial", "nash", False, on_list=False),
+    ]
+    for co in off:
+        co.domain = f"{slug(co.name)}.example"
+    for co in off:
+        for other in on_list:
+            assert name_score(co.name, other.name) < 0.93, (co.name, other.name)
+    return companies + off
 
-    def account(self, account_id: str) -> Account:
-        return next(a for a in self.accounts if a.account_id == account_id)
+
+def _co(account_id, name, journey, outcome, rel, tier, industry, story, progressed, on_list=True) -> Company:
+    return Company(
+        account_id=account_id,
+        name=name,
+        domain="",
+        tier=tier,
+        relationship=rel,
+        industry=industry,
+        journey=journey,
+        outcome=outcome,
+        story=story,
+        progressed=progressed,
+        on_list=on_list,
+        fee=360000 if story == "abc" else 340000,
+    )
 
 
-def make_accounts(w: World) -> None:
-    sc, rng = w.sc, w.rng
-    total = sc["accounts"]["total"]
-    used_domains = set()
-    rows = list(FIXED_ACCOUNTS)
-    prefixes = PREFIXES[:]
-    rng.shuffle(prefixes)
-    industries = list(INDUSTRIES)
-    while len(rows) < total:
-        prefix = prefixes.pop()
-        industry = rng.choice(industries)
-        word, code = rng.choice(INDUSTRIES[industry])
-        city, region, country = rng.choices(CITIES, weights=[4] * 26 + [1, 1, 1, 1])[0]
-        tld = {"US": "com", "CA": "ca", "GB": "co.uk"}[country]
-        domain = f"{prefix.lower().replace(' ', '')}{code}.{tld}"
-        if domain in used_domains:
+def _filler_plan() -> list[tuple[str, str]]:
+    plan = []
+    # Two more roundtable companies move forward, and one more signs, so the
+    # roundtable gap clears 25 points on both comparisons.
+    plan += [("roundtable", outcome) for outcome in ["signed"] * 9 + ["lost_proposal"] * 2 + ["open_proposal"] + ["open_verbal"] * 2 + ["open_discovery"] * 3 + ["open_qualified"] * 2 + ["interested"] * 2]
+    plan += [("tech_referral", outcome) for outcome in ["signed"] * 4 + ["lost_proposal"] * 2 + ["never"] * 2 + ["open_proposal"] * 3 + ["open_verbal"] * 2]
+    plan += [("partner_intro", outcome) for outcome in ["signed"] + ["lost_proposal"] * 2 + ["open_qualified"] * 2 + ["interested"] * 5]
+    plan += [("rfp_led", outcome) for outcome in ["signed", "lost_proposal", "lost_proposal", "open_proposal"]]
+    plan += [("conference", outcome) for outcome in ["signed"] * 2 + ["lost_proposal"] * 2 + ["open_discovery"] * 2 + ["interested"] * 9]
+    plan += [("marketing", outcome) for outcome in ["lost_proposal"] * 2 + ["interested"] * 8]
+    plan += [("none", "aware")] * 17
+    assert len(plan) == 90, len(plan)
+    return plan
+
+
+def _names(used: set[str]) -> list[str]:
+    first = ["North", "South", "Silver", "Golden", "Blue", "Red", "Oak", "River", "Stone", "High", "Clear", "Fair"]
+    second = ["Harbor Mills", "Field Systems", "Peak Health", "Line Bank", "Road Logistics", "Bay Energy", "Park Foods", "Gate Retail", "Hill Mining", "Wood Holdings", "Shore Software", "Glen Clinics"]
+    names = []
+    for left in first:
+        for right in second:
+            candidate = f"{left} {right}"
+            if candidate not in used:
+                names.append(candidate)
+    assert len(names) >= 90
+    return names
+
+
+def _assign_relationship_and_tier(companies: list[Company]) -> None:
+    for co in companies:
+        if co.journey == "tech_referral" and not co.relationship:
+            co.relationship = "new"
+    progress_pool = [co for co in companies if co.on_list and co.progressed and not co.relationship and co.journey != "tech_referral"]
+    quiet_pool = [co for co in companies if co.on_list and not co.progressed and not co.relationship]
+    current_progress = sum(1 for co in companies if co.relationship == "current" and co.progressed)
+    need_current_progress = 27 - current_progress
+    for co in progress_pool[:need_current_progress]:
+        co.relationship = "current"
+    current_quiet = sum(1 for co in companies if co.relationship == "current" and not co.progressed)
+    for co in quiet_pool:
+        if current_quiet >= 3:
+            break
+        if not co.relationship:
+            co.relationship = "current"
+            current_quiet += 1
+    former = sum(1 for co in companies if co.relationship == "former")
+    for co in companies:
+        if former >= 10:
+            break
+        if co.on_list and not co.relationship and not co.progressed:
+            co.relationship = "former"
+            former += 1
+    for co in companies:
+        if co.on_list and not co.relationship:
+            co.relationship = "new"
+    need = {"Strategic": 25, "Priority": 45, "Watch": 50}
+    for co in companies:
+        if co.tier in need:
+            need[co.tier] -= 1
+    for co in companies:
+        if co.tier or not co.on_list:
             continue
-        used_domains.add(domain)
-        rows.append((f"{prefix} {word}", domain, industry, city, region, country))
-
-    tiers = []
-    for tier, count in sc["accounts"]["tiers"].items():
-        tiers += [int(tier)] * count
-    rng.shuffle(tiers)
-    sizes = {1: ["5,000-9,999", "10,000+"], 2: ["1,000-4,999", "5,000-9,999"], 3: ["500-999", "1,000-4,999"]}
-    for index, (name, domain, industry, city, region, country) in enumerate(rows, start=1):
-        tier = 1 if index == 1 else tiers[index - 1]
-        w.accounts.append(Account(
-            account_id=f"ACC-{index:03d}", name=name, domain=domain, industry=industry,
-            size=rng.choice(sizes[tier]), city=city, region=region, country=country,
-            owner=rng.choice(OWNERS), tier=tier))
-
-    # Existing relationships: current clients of other services, and former clients.
-    pool = w.accounts[6:]
-    clients = rng.sample(pool, sc["accounts"]["current_clients"])
-    for a in clients:
-        a.relationship = "Current client, other services"
-    rest = [a for a in pool if a.relationship == "None"]
-    for a in rng.sample(rest, sc["accounts"]["former_clients"]):
-        a.relationship = "Former client"
-
-    # Research list: every target account starts with a champion and a decision maker in the CRM.
-    for a in w.accounts:
-        for role in ["Influencer", "Decision Maker"] + (["Executive Sponsor"] if a.tier == 1 else []):
-            w.person(a, role).in_crm_from = plus(w.launch, -30)
+        for label in ("Strategic", "Priority", "Watch"):
+            if need[label] > 0:
+                co.tier = label
+                need[label] -= 1
+                break
 
 
-def assign_planted_flags(w: World) -> None:
-    sc, rng = w.sc, w.rng
-    patterns = sc["planted_patterns"]
-    pool = w.accounts[6:]   # the identity-trap accounts are kept out of the planted patterns
-    for a in rng.sample(w.accounts, patterns["traps"]["linkedin_ads_change_nothing"]["accounts_shown"]):
-        a.linkedin = True
-    # Roundtables invite both clients of the firm's other services and new relationships.
-    attending = patterns["real_effects"]["roundtables"]["attending_accounts"]
-    clients = [a for a in pool if a.relationship == "Current client, other services"]
-    others = [a for a in pool if a.relationship != "Current client, other services"]
-    from_clients = min(len(clients), round(attending * 0.3))
-    for a in rng.sample(clients, from_clients) + rng.sample(others, attending - from_clients):
-        a.roundtable = True
-    referral_cfg = patterns["real_effects"]["technology_partner_referrals"]
-    non_clients = [a for a in pool if a.relationship != "Current client, other services" and not a.roundtable]
-    referred = rng.sample(non_clients, referral_cfg["referred_accounts"])
-    for a in referred:
-        a.referral = "accepted"
-    for a in referred[: referral_cfg["never_agreed"]]:
-        a.referral = "declined"
-    candidates = [a for a in pool if a.referral == "none" and not a.roundtable]
-    for a in rng.sample(candidates, sc["partner_introductions"]["accounts"]):
-        a.intro = True
+def _assign_marketing_flags(companies: list[Company]) -> None:
+    current_p = [co for co in companies if co.on_list and co.relationship == "current" and co.progressed]
+    current_n = [co for co in companies if co.on_list and co.relationship == "current" and not co.progressed]
+    for index, co in enumerate(current_p):
+        co.webinar = index < max(len(current_p) - 5, 0)
+    for index, co in enumerate(current_n):
+        co.webinar = index < max(len(current_n) - 1, 0)
+    others = [co for co in companies if co.on_list and co.relationship != "current" and co.outcome != "target"]
+    for index, co in enumerate(others):
+        co.webinar = index % 7 == 0
+    progressors = [co for co in companies if co.on_list and co.progressed]
+    quiet = [co for co in companies if co.on_list and not co.progressed and co.outcome != "target"]
+    for index, co in enumerate(progressors):
+        co.linkedin = index % 2 == 0
+        co.post_download = index < 45
+        co.pre_download = index < 10
+    for index, co in enumerate(quiet):
+        co.linkedin = index % 2 == 0
+        if index < 8:
+            co.pre_download = True
+    awareish = [co for co in companies if co.on_list and co.outcome != "target"]
+    for co in awareish[:4]:
+        co.direct_mail = True
+    # These stories must stay at Aware or Target. A download would look like interest.
+    for co in companies:
+        if co.story in {"vesper", "lowland", "exposure", "botopen", "oldwick", "greycote"}:
+            co.pre_download = False
+            co.post_download = False
+            co.webinar = False
 
 
-def assign_positions(w: World) -> None:
-    """Decide where every account ends up. The planted real effects change the odds."""
-    sc, rng = w.sc, w.rng
-    patterns = sc["planted_patterns"]
-    counts = dict(sc["final_positions"])
-
-    def weight(a: Account) -> float:
-        value = {1: 1.6, 2: 1.0, 3: 0.6}[a.tier]
-        if a.relationship == "Current client, other services":
-            value *= patterns["traps"]["current_clients_buy_anyway"]["buying_weight"]
-        if a.referral == "declined":
-            value *= 0.3
-        if a.intro:
-            value *= sc["partner_introductions"]["effect_weight"]
-        return value
-
-    def planted_effect(a: Account) -> float | None:
-        """The chance of moving forward for accounts touched by a planted real effect."""
-        if a.roundtable:
-            return patterns["real_effects"]["roundtables"]["chance_of_moving_forward"]
-        if a.referral == "accepted":
-            return patterns["real_effects"]["technology_partner_referrals"]["chance_of_moving_forward"]
-        return None
-
-    def head_start(a: Account) -> float | None:
-        """Planted effects first; then current clients (who buy anyway) and introductions."""
-        effect = planted_effect(a)
-        if effect is not None:
-            return effect
-        if a.relationship == "Current client, other services":
-            return patterns["traps"]["current_clients_buy_anyway"]["chance_of_moving_forward"]
-        if a.intro:
-            return sc["partner_introductions"]["chance_of_moving_forward"]
-        return None
-
-    def signing_weight(a: Account) -> float:
-        return weight(a) * (3.0 if planted_effect(a) else 1.0)
-
-    # The identity-trap accounts get fixed parts to play.
-    fixed = {
-        "ACC-001": ("Proposal / RFP", "A5"),       # ABC Corp, the design document's example
-        "ACC-002": ("Active Conversation", "A10"),
-        "ACC-003": ("Aware", None),
-        "ACC-004": ("Interested", None),
-        "ACC-005": ("Signed Agreement", None),
-        "ACC-006": ("Aware", None),
-    }
-    for account_id, (position, tag) in fixed.items():
-        a = w.account(account_id)
-        a.position, a.tag = position, tag
-        counts[position] -= 1
-
-    pool = [a for a in w.accounts if a.account_id not in fixed]
-    pipeline_names = ["Signed Agreement", "Lost", "Verbal Commitment", "Proposal / RFP",
-                      "Active Conversation", "Qualified Lead", "Stalled"]
-    pipeline_total = sum(counts[name] for name in pipeline_names)
-    # Accounts with a head start (planted effects, current clients, introductions) each get
-    # their own chance of moving forward; the remaining places go to everyone else.
-    started = [a for a in pool if head_start(a) is not None and rng.random() < head_start(a)]
-    rng.shuffle(started)
-    started.sort(key=lambda a: planted_effect(a) is None)   # planted effects keep their places first
-    pipeline = started[:pipeline_total]
-    others = [a for a in pool if head_start(a) is None]
-    pipeline += weighted_sample(rng, others, weight, pipeline_total - len(pipeline))
-    # Signing works the same way: planted effects and current clients get a better chance.
-    def signing_chance(a: Account) -> float:
-        return 0.4 if (planted_effect(a) or a.relationship == "Current client, other services") else 0.15
-
-    signed = [a for a in pipeline if rng.random() < signing_chance(a)]
-    rng.shuffle(signed)
-    signed = signed[:counts["Signed Agreement"]]
-    signed += weighted_sample(rng, [a for a in pipeline if a not in signed], signing_weight,
-                              counts["Signed Agreement"] - len(signed))
-    rest = [a for a in pipeline if a not in signed]
-    lost = weighted_sample(rng, rest, lambda a: signing_weight(a) ** -0.5, counts["Lost"])
-    rest = [a for a in rest if a not in lost]
-    rng.shuffle(rest)
-    for a in signed:
-        a.position = "Signed Agreement"
-    lost_stages = []
-    for stage, n in sc["lost_at"].items():
-        lost_stages += [stage] * n
-    rng.shuffle(lost_stages)
-    for a, stage in zip(lost, lost_stages):
-        a.position, a.lost_at = "Lost", stage
-    cursor = 0
-    for name in ["Verbal Commitment", "Proposal / RFP", "Active Conversation", "Qualified Lead", "Stalled"]:
-        for a in rest[cursor: cursor + counts[name]]:
-            a.position = name
-        cursor += counts[name]
-
-    # Accounts outside the pipeline. Anyone who attended a roundtable, accepted a
-    # referral or an introduction has at least taken a deliberate step.
-    outside = [a for a in pool if a not in pipeline]
-    forced = [a for a in outside if a.roundtable or a.referral == "accepted" or a.intro]
-    n_interested = max(counts["Interested"], len(forced))
-    others = [a for a in outside if a not in forced]
-    interested = forced + weighted_sample(rng, others, weight, n_interested - len(forced))
-    others = [a for a in others if a not in interested]
-    n_aware = counts["Aware"] - (n_interested - counts["Interested"])
-    aware = weighted_sample(rng, others, weight, n_aware)
-    for a in interested:
-        a.position = "Interested"
-    for a in aware:
-        a.position = "Aware"
-    for a in others:
-        if a not in aware:
-            a.position = "Target"
-
-    # Loss reasons, by how far the deal got.
-    reasons = {"Active Conversation": ["No decision", "Chose another firm", "Priorities changed"],
-               "Proposal / RFP": ["Chose another firm"] * 4 + ["Budget cut or freeze", "Priorities changed"],
-               "Verbal Commitment": ["Budget cut or freeze", "Leadership change", "Procurement stalled"]}
-    for stage in reasons:
-        deals = [a for a in w.accounts if a.lost_at == stage]
-        for a, reason in zip(deals, reasons[stage] * 3):
-            a.loss_reason = reason
-
-    # Journeys that start with a formal RFP and skip the meetings.
-    rfp_pool = [a for a in w.accounts if not (a.roundtable or a.intro or a.referral != "none")
-                and a.account_id not in fixed
-                and (a.position in {"Signed Agreement", "Verbal Commitment"}
-                     or a.lost_at in {"Proposal / RFP", "Verbal Commitment"})]
-    for a in rng.sample(rfp_pool, min(sc["rfp_led_accounts"], len(rfp_pool))):
-        a.rfp_led = True
-
-    # Playbook cases among the open deals, so every rule has an example.
-    def tag_accounts(position: str, tags: list[str]) -> None:
-        group = [a for a in w.accounts if a.position == position and a.tag is None
-                 and a.account_id not in fixed and not a.rfp_led]
-        for a, tag in zip(group, tags):
-            a.tag = tag
-
-    tag_accounts("Proposal / RFP", ["A7", "A8", "A6", "on_track"])
-    tag_accounts("Verbal Commitment", ["A4", "A4_warning", "on_track"])
-    tag_accounts("Active Conversation", ["A10", "A11", "A11", "on_track", "on_track"])
-    tag_accounts("Qualified Lead", ["probable_only", "probable_only", "A12", "A12", "A12"])
-    tag_accounts("Stalled", ["stale_crm_verbal", "stale_crm_proposal"])
-    tag_accounts("Interested", ["A13"])
-
-    # Deal values.
-    value_cfg = sc["deal_value_usd"]
-    for a in w.accounts:
-        if a.position in pipeline_names:
-            value = rng.gauss(value_cfg["mean"], 90000)
-            a.value_usd = int(round(min(max(value, value_cfg["low"]), value_cfg["high"]) / 5000) * 5000)
-
-
-def plan_journeys(w: World) -> None:
-    """Lay out each account's journey as dated steps (A=Aware ... S=Signed)."""
-    rng, end, launch = w.rng, w.end, w.launch
-    signed = [a for a in w.accounts if a.position == "Signed Agreement"]
-    rng.shuffle(signed)
-    early = w.sc["signed_by_goal_date"]
-    for index, a in enumerate(signed):
-        if index < early:
-            a.plan["S"] = plus(date.fromisoformat("2025-07-01"), rng.randint(0, (w.goal - date(2025, 7, 1)).days - 7))
-        else:
-            a.plan["S"] = plus(w.goal, rng.randint(7, (end - w.goal).days - 5))
-
-    for a in w.accounts:
-        pos = a.position
-        if pos == "Signed Agreement":
-            back_plan(w, a, "S", a.plan["S"])
-        elif pos == "Lost":
-            lost_day = plus(date.fromisoformat("2025-04-15"), rng.randint(0, 510))
-            lost_day = min(lost_day, plus(end, -10))
-            step = STAGE_STEP[a.lost_at]
-            back_plan(w, a, step, plus(lost_day, -rng.randint(15, 60)))
-            a.plan["L"] = lost_day
-        elif pos in {"Verbal Commitment", "Proposal / RFP", "Active Conversation", "Qualified Lead"}:
-            offsets = {"A7": 12, "A8": 35, "A5": 40, "A6": 30, "on_track": 18, "A4": 20, "A4_warning": 25,
-                       "A10": 12, "A11": 26, "A12": rng.randint(5, 30), "probable_only": rng.randint(10, 35)}
-            back_plan(w, a, STAGE_STEP[pos], plus(end, -offsets.get(a.tag, rng.randint(6, 35))))
-        elif pos == "Stalled":
-            stall_stage = rng.choice(["Q", "C", "P"])
-            if a.tag == "stale_crm_verbal":
-                stall_stage = "P"
-            if a.tag == "stale_crm_proposal":
-                stall_stage = "C"
-            anchor = plus(date.fromisoformat("2025-02-01"), rng.randint(0, 480))
-            back_plan(w, a, stall_stage, anchor)
-            a.plan["last"] = plus(anchor, rng.randint(0, 20))
-            a.plan["stall_stage"] = stall_stage
-        elif pos == "Interested":
-            if a.tag == "A13":
-                a.plan["A"] = plus(end, -rng.randint(60, 120))
-                a.plan["I"] = plus(end, -20)
-            else:
-                a.plan["A"] = plus(launch, rng.randint(10, (end - launch).days - 120))
-                a.plan["I"] = min(plus(a.plan["A"], rng.randint(20, 110)), plus(end, -5))
-        elif pos == "Aware":
-            a.plan["A"] = plus(launch, rng.randint(10, (end - launch).days - 5))
-        # Target: no steps at all.
-
-    # Journey types, and snapping the "Interested" step to a real scheduled event.
-    for a in w.accounts:
-        p = a.plan
-        if not p:
-            a.journey = "None"
+def _assign_profiles(companies: list[Company]) -> None:
+    """Synthetic profile facts. A few are blank on purpose. None of this is inferred later."""
+    for co in companies:
+        if not co.on_list:
             continue
-        if a.referral == "accepted":
-            a.journey = "Technology partner referral"
-        elif a.rfp_led:
-            a.journey = "RFP-led"
-        elif a.roundtable:
-            a.journey = "Executive roundtable"
-        elif a.intro:
-            a.journey = "Partner introduction"
-        elif a.relationship == "Current client, other services":
-            a.journey = "Conference and existing relationship"
-        else:
-            a.journey = "Marketing-led"
-        if a.roundtable and "I" in p:
-            if "Q" in p:
-                # The dinner comes before the need is identified: the planted effect works forward in time.
-                options = [d for d in w.dinners if d < plus(p["Q"], -7)]
-                dinner = options[-1] if options else None
-            else:
-                # Attendees who never move forward come to a dinner at any point.
-                options = [d for d in w.dinners if d >= plus(p["A"], -60)]
-                dinner = rng.choice(options) if options else None
-            if dinner:
-                p["I"] = dinner
-                if p["A"] > dinner:
-                    p["A"] = dinner
-        if a.journey == "Conference and existing relationship" and "I" in p and "Q" in p:
-            for campaign_id, summit in w.summits.items():
-                if p["A"] <= summit < p["Q"]:
-                    p["I"] = summit
-                    p["summit"] = campaign_id
-                    break
+        number = int(co.account_id.split("-")[1])
+        co.revenue = 250_000_000 + (number * 53_000_000) % 1_800_000_000
+        co.employees = 600 + (number * 97) % 12000
+        co.geography = "Canada" if number % 11 == 0 else "United States"
+        co.tech_budget = 1_500_000 + (number * 180_000) % 12_000_000
+        co.size = "Large" if co.employees >= 2000 else "Medium" if co.employees >= 500 else "Small"
+    named = {co.story: co for co in companies}
+    bramble = named.get("bramble")
+    if bramble:
+        # Small, outside the written profile, and still a live pursuit.
+        bramble.revenue = 12_000_000
+        bramble.employees = 80
+        bramble.geography = "United Kingdom"
+        bramble.tech_budget = 150_000
+        bramble.size = "Small"
+    vesper = named.get("vesper")
+    if vesper:
+        vesper.revenue = None
+        vesper.employees = None
+        vesper.size = ""
+    oldwick = named.get("oldwick")
+    if oldwick:
+        oldwick.tech_budget = None
+        oldwick.geography = ""
 
 
-def back_plan(w: World, a: Account, last_step: str, anchor: date) -> None:
-    """Work backwards from the last step reached, using typical gaps between steps."""
-    rng = w.rng
-    if a.rfp_led:
-        steps = ["A", "P", "V", "S"]
-        steps = steps[: steps.index(last_step) + 1] if last_step in steps else ["A", "P"]
-        gaps = {"A": (15, 75), "P": GAPS["P"], "V": GAPS["V"]}
-    elif a.referral == "accepted":
-        steps = ["Q", "C", "P", "V", "S"]
-        steps = steps[: steps.index(last_step) + 1] if last_step in steps else ["Q"]
-        gaps = GAPS
+def generate() -> None:
+    cfg = load_all()
+    companies = build_roster(cfg)
+    _assign_profiles(companies)
+    book = Book()
+    # Each listed company has one owner at the firm: the account leaders in config/roles.yaml, in turn.
+    leaders = [user["name"] for user in cfg["roles"]["users"] if user["role"] == "account_leader"]
+    for co in companies:
+        if co.on_list:
+            book.add(
+                "target_accounts.csv",
+                {
+                    "account_id": co.account_id,
+                    "company_name": co.name,
+                    "website_domain": co.domain,
+                    "tier": co.tier,
+                    "client_status": STATUS[co.relationship],
+                    "industry": co.industry,
+                    "annual_revenue": "" if co.revenue is None else co.revenue,
+                    "employee_count": "" if co.employees is None else co.employees,
+                    "geography": co.geography,
+                    "tech_budget": "" if co.tech_budget is None else co.tech_budget,
+                    "company_size": co.size,
+                    "account_owner": leaders[int(co.account_id.split("-")[1]) % len(leaders)] if leaders else "",
+                },
+            )
+        _emit_company(book, co)
+    _second_pass(book, companies)
+    _billing_and_contacts(book, companies)
+    _client_replies(book, companies)
+    _write(book, companies, cfg)
+    print(f"Wrote synthetic data for {len(companies)} companies.")
+
+
+def _emit_company(book: Book, co: Company) -> None:
+    if co.story:
+        STORIES[co.story](book, co)
+        return
+    if not co.on_list:
+        return
+    _emit_filler(book, co)
+
+
+def _emit_filler(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    index = int(co.account_id.split("-")[1])
+    if co.outcome == "target":
+        return
+    if co.outcome == "aware" or co.journey == "none":
+        emit_email(book, co, "2024-12-24", "sent", who)
+        emit_email(book, co, "2024-12-30", "open", who)
+        return
+    if co.journey == "tech_referral":
+        _emit_tech(book, co, index, who, opp)
+        return
+    if co.journey == "rfp_led":
+        _emit_rfp(book, co, index, who, opp)
+        return
+    start = date(2024, 12, 13) + timedelta(days=(index * 11) % 180)
+    start_s = start.isoformat()
+    if co.journey == "roundtable":
+        emit_email(book, co, add_days(start_s, -14), "sent", who)
+        emit_event(book, co, start_s, "roundtable", "executive_roundtables", who, label="Executive roundtable")
+        if co.outcome == "interested":
+            return
+        _pipeline_after(book, co, add_days(start_s, 36), who, opp, index)
+        return
+    if co.journey == "conference":
+        emit_event(book, co, start_s, "conference", "industry_conferences", who, label="Industry conference")
+        if co.outcome == "interested":
+            return
+        _pipeline_after(book, co, add_days(start_s, 40), who, opp, index)
+        return
+    if co.journey == "partner_intro":
+        emit_referral(book, co, start_s, "partner_intro", "partner_introductions", opp)
+        if co.outcome == "interested":
+            return
+        _pipeline_after(book, co, add_days(start_s, 30), who, opp, index, already_qualified=True)
+        return
+    emit_email(book, co, start_s, "sent", who)
+    emit_email(book, co, add_days(start_s, 10), "click", who)
+    if co.outcome == "interested":
+        return
+    _pipeline_after(book, co, add_days(start_s, 40), who, opp, index)
+
+
+def _pipeline_after(book: Book, co: Company, qualified: str, who: Person, opp: str, index: int, already_qualified: bool = False) -> None:
+    if not already_qualified:
+        emit_activity(book, co, qualified, "meeting_decider", who, opp, "First meeting with the CFO.")
+        need_note(book, co, qualified, who, opp)
+        co.progression_date = co.progression_date or qualified
     else:
-        steps = STEPS[: STEPS.index(last_step) + 1]
-        gaps = GAPS
-    if a.referral == "accepted":
-        earliest = w.referral_start
-    elif a.roundtable:
-        # Roundtable attendees need a dinner at least a week before their need is identified.
-        earliest = plus(w.dinners[0], 8)
-    else:
-        earliest = plus(w.launch, 7)
-    durations = [rng.randint(*gaps[steps[i]]) for i in range(len(steps) - 1)]
-    room = (anchor - earliest).days
-    if sum(durations) > room:
-        scale = max(room, 3 * len(durations)) / max(sum(durations), 1)
-        durations = [max(3, int(d * scale)) for d in durations]
-    day = anchor
-    a.plan[steps[-1]] = day
-    for step, gap in zip(reversed(steps[:-1]), reversed(durations)):
-        day = plus(day, -gap)
-        a.plan[step] = max(day, earliest)
-    if a.referral == "accepted":
-        a.plan["A"] = a.plan["I"] = a.plan["Q"]
+        need_note(book, co, qualified, who, opp)
+    if co.outcome in {"open_qualified"}:
+        keep_warm(book, co, qualified, "2026-11-11", who, opp, closed=False)
+        standard_checks(book, co, add_days(qualified, 20), opp)
+        return
+    discovery = add_days(qualified, 34)
+    emit_activity(book, co, discovery, "discovery_meeting", who, opp, "Discovery meeting.")
+    standard_checks(book, co, discovery, opp)
+    co.reached = "qualified"
+    if co.outcome == "open_discovery":
+        keep_warm(book, co, discovery, "2026-11-11", who, opp, closed=False)
+        return
+    if co.outcome == "lost_early":
+        lose(book, co, add_days(discovery, 20), opp, "Changed priorities")
+        return
+    proposal = add_days(discovery, 36)
+    emit_proposal(book, co, proposal, "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, proposal, opp, received=True)
+    co.reached = "proposal"
+    if co.outcome == "open_proposal":
+        keep_warm(book, co, proposal, "2026-11-11", who, opp, closed=False)
+        return
+    if co.outcome == "lost_proposal":
+        lose(book, co, add_days(proposal, 30), opp, "Lost after the proposal.")
+        return
+    verbal = add_days(proposal, 28)
+    emit_verbal(book, co, verbal, who, opp)
+    if co.outcome == "open_verbal":
+        keep_warm(book, co, verbal, "2026-11-11", who, opp, closed=False)
+        return
+    signed = add_days(verbal, 24)
+    sign(book, co, signed, opp)
+    keep_warm(book, co, qualified, signed, who, opp, closed=True)
 
 
-# ----------------------------------------------------------------------------
-# Turning journeys into events
-# ----------------------------------------------------------------------------
+def _emit_tech(book: Book, co: Company, index: int, who: Person, opp: str) -> None:
+    start = (date(2024, 12, 20) + timedelta(days=(index % 9) * 21)).isoformat()
+    emit_referral(book, co, start, "technology_partner", "technology_partner_referrals", opp)
+    co.contract = "Master agreement and statement of work"
+    if co.outcome == "never":
+        emit_note(book, co, add_days(start, 18), "They declined.", who, opp, "known", "negative_reply")
+        lose(book, co, add_days(start, 24), opp, "Declined after the referral.")
+        return
+    discovery = add_days(start, 40)
+    emit_activity(book, co, discovery, "discovery_meeting", who, opp, "Discovery after the referral.")
+    standard_checks(book, co, discovery, opp)
+    need_note(book, co, discovery, who, opp)
+    proposal = add_days(start, 100)
+    emit_proposal(book, co, proposal, "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, proposal, opp, True)
+    co.reached = "proposal"
+    if co.outcome == "lost_proposal":
+        lose(book, co, add_days(proposal, 28), opp, "Lost after the proposal.")
+        return
+    if co.outcome == "open_proposal":
+        keep_warm(book, co, proposal, "2026-11-11", who, opp, False)
+        return
+    verbal = add_days(start, 160)
+    emit_verbal(book, co, verbal, who, opp)
+    if co.outcome == "open_verbal":
+        keep_warm(book, co, verbal, "2026-11-11", who, opp, False)
+        return
+    signed = add_days(start, 210)
+    sign(book, co, signed, opp)
+    months = (date.fromisoformat(signed) - date.fromisoformat(start)).days / 30.437
+    assert 6.7 <= months <= 7.3, months
+    keep_warm(book, co, discovery, signed, who, opp, True)
 
-NEED_SENTENCES = [
-    ("{first} said the board wants an AI controls review before year end.", True),
-    ("They need an independent review of their model risk controls.", True),
-    ("{first} asked us to assess their AI governance framework.", True),
-    ("The regulator asked them for an AI inventory and they need help with the controls.", True),
-    ("{first} is worried about their AI controls and wants a second pair of eyes.", False),
+
+def _emit_rfp(book: Book, co: Company, index: int, who: Person, opp: str) -> None:
+    start = (date(2025, 3, 15) + timedelta(days=index % 40)).isoformat()
+    emit_email(book, co, add_days(start, -20), "sent", who)
+    emit_note(book, co, start, "A formal RFP was issued.", who, opp, "known", "rfp_received")
+    emit_crm(book, co, start, "Proposal / RFP", opp, "crm_claim", "")
+    co.reached = "proposal"
+    co.progression_date = start
+    standard_checks(book, co, start, opp)
+    maybe_quote(book, co, start, opp, True)
+    if co.outcome == "lost_proposal":
+        lose(book, co, add_days(start, 40), opp, "Lost after the RFP.")
+        return
+    if co.outcome == "open_proposal":
+        keep_warm(book, co, start, "2026-11-11", who, opp, False)
+        return
+    sign(book, co, add_days(start, 80), opp)
+
+
+def STORIES_abc(book: Book, co: Company) -> None:
+    gc = person_for(co, "General Counsel", visible=False, name="Jordan Hale")
+    finance = person_for(co, "CFO", visible=True, name="Elena Voss")
+    opp = co.opp_id
+    co.fee = 360000
+    emit_email(book, co, "2024-12-17", "sent", finance)
+    emit_email(book, co, "2025-01-01", "open", finance)
+    emit_email(book, co, "2025-02-27", "click", finance)
+    emit_web(book, co, "2025-04-15")
+    emit_activity(book, co, "2025-07-30", "meeting_decider", finance, opp, "Meeting with the CFO.")
+    emit_note(book, co, "2025-07-30", "They need an AI controls review before the year is out.", finance, opp, "known", "need_confirmed")
+    co.progression_date = "2025-07-30"
+    emit_activity(book, co, "2025-10-21", "discovery_meeting", finance, opp, "Discovery meeting.")
+    standard_checks(book, co, "2025-10-24", opp)
+    for when in ("2025-11-26", "2026-01-01", "2026-02-02", "2026-03-16", "2026-04-21"):
+        emit_activity(book, co, when, "meeting_decider", finance, opp, "Follow-up with finance.")
+    emit_note(book, co, "2026-04-21", "The budget is approved.", finance, opp, "known", "budget_confirmed")
+    emit_note(book, co, "2026-04-21", "They want to decide by November 2026.", finance, opp, "known", "timeline_confirmed")
+    emit_proposal(book, co, "2026-06-01", "sent", opp, "Proposal sent to ABC Corp.")
+    maybe_quote(book, co, "2026-06-01", opp, received=False)
+    emit_proposal(book, co, "2026-09-23", "second_quote_received", opp, "The second quote is in.")
+    emit_activity(book, co, "2026-07-09", "meeting_decider", finance, opp, "Proposal questions.")
+    emit_activity(book, co, "2026-08-19", "meeting_decider", finance, opp, "Scope review.")
+    emit_activity(book, co, "2026-10-20", "meeting_decider", gc, opp, "Legal review of the terms.")
+    emit_note(book, co, "2026-10-20", "The general counsel is reviewing the terms.", gc, opp, "known", "legal_review")
+    co.reached = "proposal"
+    book.expected += [
+        {"account_name": co.name, "review_date": "2026-11-11", "stage": "Proposal / RFP", "trend": "Progressing", "confidence": "High", "attention": "Act now", "action_id": "A5"},
+    ]
+
+
+def STORIES_ivenbrook(book: Book, co: Company) -> None:
+    who = person_for(co, "CFO", name="Marcus Ellery")
+    opp = co.opp_id
+    emit_email(book, co, "2025-07-14", "click", who)
+    emit_activity(book, co, "2025-11-19", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-11-19"
+    need_note(book, co, "2025-11-19", who, opp)
+    emit_activity(book, co, "2025-12-30", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-12-30", opp)
+    for when in ("2026-01-31", "2026-03-16", "2026-04-26", "2026-07-20", "2026-08-31", "2026-10-06"):
+        emit_activity(book, co, when, "meeting_decider", who, opp, "Pursuit meeting.")
+    emit_proposal(book, co, "2026-06-09", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2026-06-09", opp, True)
+    emit_verbal(book, co, "2026-10-17", who, opp)
+    emit_note(book, co, "2026-11-02", "Procurement is delaying the decision.", who, opp, "known", "procurement_delay")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Verbal Commitment", "trend": "Slowing", "confidence": "Medium", "attention": "Act now", "action_id": "A6"})
+
+
+def STORIES_alcott(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2025-03-03", "click", who)
+    emit_activity(book, co, "2025-04-01", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-04-01"
+    need_note(book, co, "2025-04-01", who, opp)
+    emit_activity(book, co, "2025-05-01", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-05-01", opp)
+    emit_activity(book, co, "2025-06-13", "meeting_decider", who, opp, "Follow-up.")
+    emit_proposal(book, co, "2025-07-24", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2025-07-24", opp, True)
+    emit_activity(book, co, "2025-09-02", "meeting_decider", who, opp, "Proposal review.")
+    emit_note(book, co, "2025-10-09", "They said yes.", who, opp, "known", "verbal_yes")
+    emit_note(book, co, "2025-10-24", "The budget is frozen.", who, opp, "known", "budget_freeze")
+    lose(book, co, "2025-11-28", opp, "Changed priorities after a budget freeze.")
+    book.expected += [
+        {"account_name": co.name, "review_date": "2025-11-11", "stage": "Verbal Commitment", "trend": "Slowing", "confidence": "Low", "action_id": "A6"},
+        {"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost", "attention": "Reduce spend"},
+    ]
+
+
+def STORIES_pellam(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2025-02-21", "sent", who)
+    emit_email(book, co, "2025-04-12", "click", who)
+    emit_activity(book, co, "2025-05-27", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-05-27"
+    need_note(book, co, "2025-05-27", who, opp)
+    emit_activity(book, co, "2025-06-17", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-06-17", opp, independence="blocked")
+    emit_note(book, co, "2025-07-01", "Advisory work is off limits for this audit client.", who, opp, "known", "independence_blocked")
+    lose(book, co, "2025-07-01", opp, "Independence: advisory work is off limits for an audit client.")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost", "action_id": "A3"})
+
+
+def STORIES_hart(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2026-03-24", "click", who)
+    emit_activity(book, co, "2026-05-14", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-05-14"
+    need_note(book, co, "2026-05-14", who, opp)
+    emit_activity(book, co, "2026-06-25", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-06-25", opp, conflict="open")
+    emit_activity(book, co, "2026-08-01", "meeting_decider", who, opp, "Follow-up.")
+    emit_activity(book, co, "2026-09-12", "meeting_decider", who, opp, "Follow-up.")
+    emit_activity(book, co, "2026-09-29", "meeting_decider", who, opp, "Last meeting before the check stalled the work.")
+    emit_note(book, co, "2026-10-27", "The conflict check is still open.", who, opp, "known", "conflict_open")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Active Conversation", "trend": "Slowing", "attention": "Find out", "action_id": "A4"})
+
+
+def STORIES_sable(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2026-03-26", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-03-26"
+    need_note(book, co, "2026-03-26", who, opp)
+    emit_activity(book, co, "2026-05-01", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-05-01", opp, acceptance="held")
+    emit_proposal(book, co, "2026-07-09", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2026-07-09", opp, True)
+    emit_activity(book, co, "2026-08-19", "meeting_decider", who, opp, "Proposal review.")
+    emit_verbal(book, co, "2026-10-06", who, opp)
+    emit_note(book, co, "2026-10-09", "The acceptance check is still open.", who, opp, "known", "acceptance_held")
+    emit_activity(book, co, "2026-10-22", "meeting_decider", who, opp, "Status call.")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Verbal Commitment", "trend": "Slowing", "action_id": "A8"})
+
+
+def STORIES_quarry(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    co.fee = 380000
+    emit_activity(book, co, "2026-02-26", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-02-26"
+    need_note(book, co, "2026-02-26", who, opp)
+    emit_activity(book, co, "2026-04-03", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-04-03", opp)
+    emit_proposal(book, co, "2026-05-14", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2026-05-14", opp, received=False)
+    for when in ("2026-06-21", "2026-07-30", "2026-09-08", "2026-10-27"):
+        emit_activity(book, co, when, "meeting_decider", who, opp, "Pursuit meeting.")
+    emit_verbal(book, co, "2026-09-21", who, opp)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Verbal Commitment", "trend": "Progressing", "confidence": "High", "attention": "Act now", "action_id": "A7"})
+
+
+def STORIES_redcedar(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2025-10-01", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-10-01"
+    need_note(book, co, "2025-10-01", who, opp)
+    emit_activity(book, co, "2025-10-30", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-10-30", opp)
+    emit_proposal(book, co, "2025-12-16", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2025-12-16", opp, True)
+    emit_proposal(book, co, "2026-01-20", "shortlist", opp, "Shortlisted two firms.")
+    emit_proposal(book, co, "2026-03-25", "orals", opp, "Orals held.")
+    emit_note(book, co, "2026-03-25", "They lost at orals.", who, opp, "known", "lost_at_orals")
+    lose(book, co, "2026-03-25", opp, "Lost at orals.", hint="lost_orals")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost"})
+
+
+def STORIES_brightspan(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    co.contract = "Master agreement and statement of work"
+    co.fee = 360000
+    start = "2025-02-25"
+    emit_referral(book, co, start, "technology_partner", "technology_partner_referrals", opp)
+    emit_activity(book, co, "2025-04-01", "discovery_meeting", who, opp, "Discovery after the referral.")
+    standard_checks(book, co, "2025-04-01", opp)
+    need_note(book, co, "2025-04-01", who, opp)
+    emit_note(book, co, "2025-05-01", "A formal RFP was issued.", who, opp, "known", "rfp_received")
+    emit_proposal(book, co, "2025-05-27", "sent", opp, "Proposal under the RFP.")
+    maybe_quote(book, co, "2025-05-27", opp, True)
+    emit_proposal(book, co, "2025-06-17", "shortlist", opp, "Shortlist of two.")
+    emit_proposal(book, co, "2025-07-29", "orals", opp, "Orals.")
+    emit_verbal(book, co, "2025-08-26", who, opp)
+    sign(book, co, "2025-09-29", opp)
+    months = (date(2025, 9, 29) - date(2025, 2, 25)).days / 30.437
+    assert 6.7 <= months <= 7.3
+    keep_warm(book, co, "2025-04-01", "2025-09-29", who, opp, True)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Signed Agreement", "attention": "Won", "action_id": "A1"})
+
+
+def STORIES_marrow(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    co.contract = "Engagement letter"
+    emit_activity(book, co, "2026-03-03", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-03-03"
+    need_note(book, co, "2026-03-03", who, opp)
+    emit_activity(book, co, "2026-04-13", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-04-13", opp)
+    emit_proposal(book, co, "2026-06-17", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2026-06-17", opp, True)
+    emit_activity(book, co, "2026-07-28", "meeting_decider", who, opp, "Proposal review.")
+    emit_verbal(book, co, "2026-08-31", who, opp)
+    emit_note(book, co, "2026-09-29", "The engagement letter is still with their counsel.", who, opp, "known", "contracting_delay")
+    emit_activity(book, co, "2026-10-14", "meeting_decider", who, opp, "Status on the letter.")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Verbal Commitment", "trend": "Slowing", "action_id": "A10"})
+
+
+def STORIES_oldwick(book: Book, co: Company) -> None:
+    person_for(co, "CFO", visible=False, name="Priya Shah", stale=True, left_date="2024-04-26")
+    who = co.people[0]
+    emit_note(book, co, "2024-12-14", "Our champion left the company.", who, "", "known", "champion_left")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Target", "trend": "Unclear", "attention": "Find out", "action_id": "A11"})
+
+
+def STORIES_vesper(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_web(book, co, "2025-12-14", referrer="https://chatgpt.com/")
+    emit_note(book, co, "2025-12-14", "We found you through an AI assistant.", who, "", "known", "ai_referral_note")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Aware", "action_id": "A19"})
+
+
+def STORIES_drumlin(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2026-04-21", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-04-21"
+    need_note(book, co, "2026-04-21", who, opp)
+    emit_activity(book, co, "2026-05-27", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-05-27", opp)
+    emit_note(book, co, "2026-06-15", "The budget is frozen.", who, opp, "known", "budget_freeze")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Stalled", "attention": "Reduce spend"})
+
+
+def STORIES_keswick(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2026-03-24", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-03-24"
+    need_note(book, co, "2026-03-24", who, opp)
+    emit_activity(book, co, "2026-05-01", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-05-01", opp)
+    emit_note(book, co, "2026-06-13", "The CFO left and a new CFO has not started.", who, opp, "known", "leadership_change")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Stalled"})
+
+
+def STORIES_hollisby(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2025-12-24", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-12-24"
+    need_note(book, co, "2025-12-24", who, opp)
+    emit_note(book, co, "2026-02-26", "Changed priorities.", who, opp, "known", "changed_priorities")
+    lose(book, co, "2026-02-26", opp, "Changed priorities.")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost"})
+
+
+def STORIES_yarrow(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2025-07-13", "click", who)
+    emit_activity(book, co, "2025-11-12", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-11-12"
+    need_note(book, co, "2025-11-12", who, opp)
+    emit_note(book, co, "2026-01-01", "A contact left the company.", who, opp, "known", "contact_left")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Stalled"})
+
+
+def STORIES_bramble(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2026-07-13", "click", who)
+    emit_activity(book, co, "2026-10-14", "meeting_cancelled", who, co.opp_id, "The meeting was cancelled.")
+    emit_note(book, co, "2026-10-14", "The meeting was cancelled.", who, co.opp_id, "known", "meeting_cancelled")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Interested"})
+
+
+def STORIES_cinder(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2026-04-12", "click", who)
+    emit_note(book, co, "2026-05-16", "They are not interested.", who, "", "known", "negative_reply")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Interested"})
+
+
+def STORIES_lowland(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2025-11-12", "sent", who)
+    emit_email(book, co, "2025-11-16", "open", who)
+    emit_email(book, co, "2026-01-12", "unsubscribe", who)
+    emit_note(book, co, "2026-01-12", "Please unsubscribe.", who, "", "known", "unsubscribe")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Aware"})
+
+
+def STORIES_ostler(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2026-03-15", "click", who)
+    emit_activity(book, co, "2026-07-13", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2026-07-13"
+    need_note(book, co, "2026-07-13", who, opp)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Stalled", "trend": "Stalled", "attention": "Reduce spend", "action_id": "A12"})
+
+
+def STORIES_nimblepath(book: Book, co: Company) -> None:
+    who = person_for(co, "Director of IT", visible=True, name="Lena Ortiz")
+    opp = co.opp_id
+    emit_activity(book, co, "2026-06-17", "inbound_inquiry", who, opp, "A director asked for a conversation.")
+    co.progression_date = "2026-06-17"
+    emit_note(book, co, "2026-06-17", "They need an AI controls review.", who, opp, "known", "need_confirmed")
+    emit_email(book, co, "2026-10-24", "click", who)
+    keep_warm(book, co, "2026-06-17", "2026-11-11", who, opp, False, staff=True)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Qualified Lead", "attention": "Find out", "action_id": "A13"})
+
+
+def STORIES_greycote(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_event(book, co, "2026-05-28", "conference", "industry_conferences", who, fuzzy="Greycot Mutual", label="Conference badge")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Target", "confidence": "Insufficient evidence", "attention": "Find out", "action_id": "A14"})
+
+
+def STORIES_latefile(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2024-12-13", "sent", who)
+    emit_email(book, co, "2024-12-20", "open", who)
+    emit_event(book, co, "2025-05-09", "roundtable", "executive_roundtables", who, label="May roundtable")
+    emit_activity(book, co, "2025-06-21", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-06-21"
+    need_note(book, co, "2025-06-21", who, opp)
+    emit_activity(book, co, "2025-08-01", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-08-01", opp)
+    emit_proposal(book, co, "2025-09-12", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2025-09-12", opp, True)
+    emit_verbal(book, co, "2025-10-13", who, opp)
+    sign(book, co, "2025-11-09", opp)
+    keep_warm(book, co, "2025-06-21", "2025-11-09", who, opp, True)
+
+
+def STORIES_botopen(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2025-06-16", "open", who, bot=True)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Target"})
+
+
+def STORIES_plover(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2025-08-12", "click", who)
+    emit_note(book, co, "2025-09-12", "They might have budget this year.", who, "", "hedge", "budget_confirmed")
+    emit_note(book, co, "2025-09-26", "Money has been set aside for outside help.", who, "", "paraphrase", "")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Interested"})
+
+
+def STORIES_reasonless(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2025-12-16", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-12-16"
+    need_note(book, co, "2025-12-16", who, opp)
+    emit_activity(book, co, "2026-01-21", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2026-01-21", opp)
+    emit_proposal(book, co, "2026-03-03", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2026-03-03", opp, True)
+    lose(book, co, "2026-04-13", opp, "")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost"})
+
+
+def STORIES_umber(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_activity(book, co, "2025-09-15", "meeting_decider", who, opp, "Qualified meeting.")
+    co.progression_date = "2025-09-15"
+    need_note(book, co, "2025-09-15", who, opp)
+    emit_activity(book, co, "2025-10-22", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-10-22", opp)
+    emit_proposal(book, co, "2025-12-03", "sent", opp, "Proposal sent.")
+    emit_proposal(book, co, "2026-01-16", "shortlist", opp, "Shortlist review.")
+    emit_note(book, co, "2026-01-16", "Lost at the shortlist.", who, opp, "known", "lost_at_shortlist")
+    lose(book, co, "2026-01-16", opp, "Lost at the shortlist.", hint="lost_shortlist")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Lost"})
+
+
+def STORIES_elm(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    co.contract = "Engagement letter"
+    co.fee = 340000
+    emit_event(book, co, "2025-03-17", "conference", "industry_conferences", who, label="Tax client at the conference")
+    emit_activity(book, co, "2025-04-29", "meeting_decider", who, opp, "The tax partner opened the door.")
+    co.progression_date = "2025-04-29"
+    need_note(book, co, "2025-04-29", who, opp)
+    emit_activity(book, co, "2025-06-13", "discovery_meeting", who, opp, "Discovery.")
+    standard_checks(book, co, "2025-06-13", opp)
+    emit_proposal(book, co, "2025-08-01", "sent", opp, "Proposal sent.")
+    maybe_quote(book, co, "2025-08-01", opp, True)
+    emit_verbal(book, co, "2025-09-12", who, opp)
+    sign(book, co, "2025-10-20", opp)
+    keep_warm(book, co, "2025-04-29", "2025-10-20", who, opp, True)
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Signed Agreement", "attention": "Won"})
+
+
+def STORIES_exposure(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_email(book, co, "2025-05-13", "sent", who)
+    emit_ad(book, co, "2025-05-27")
+    emit_ad(book, co, "2025-06-12", "click")
+    emit_context(book, co, "2025-07-13", "news", "Local paper mentions the company.")
+    emit_context(book, co, "2025-08-12", "job", "The company posted a finance role.")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Aware"})
+
+
+def STORIES_fenwick(book: Book, co: Company) -> None:
+    who = cfo(co)
+    opp = co.opp_id
+    emit_email(book, co, "2025-05-13", "sent", who)
+    emit_email(book, co, "2025-06-23", "click", who)
+    emit_web(book, co, "2025-07-13")
+    fuzzy_who = person_for(co, "CFO", name="Elena Voss") if False else who
+    emit_activity(book, co, "2026-07-27", "discovery_meeting", who, opp, "Discovery notes under a mistyped name.", fuzzy="Fenwik Goods")
+    emit_crm(book, co, "2026-07-13", "Active Conversation", opp, "crm_claim", "")
+    book.expected.append({"account_name": co.name, "review_date": "2026-11-11", "stage": "Interested", "confidence": "Insufficient evidence", "attention": "Find out", "action_id": "A14"})
+
+
+def STORIES_lantern(book: Book, co: Company) -> None:
+    who = person_for(co, "VP Finance", name="Alex Ruiz")
+    co.fee = 72000
+    co.contract = "Engagement letter"
+    co.opp_name = "Paid discovery"
+    opp1 = "LANTERN-1"
+    co.opp_id = opp1
+    emit_event(book, co, "2024-12-30", "conference", "industry_conferences", who, opp=opp1, label="Chance meeting at a conference")
+    emit_activity(book, co, "2025-04-03", "discovery_meeting", who, opp1, "Discovery for a small paid review.")
+    standard_checks(book, co, "2025-04-03", opp1, independence="")
+    need_note(book, co, "2025-04-03", who, opp1)
+    emit_proposal(book, co, "2025-06-03", "sent", opp1, "Proposal for a six-week discovery.", fee=72000, contract="Engagement letter")
+    co.fee = 72000
+    sign(book, co, "2025-07-24", opp1, fee=72000, contract="Engagement letter", name="Paid discovery")
+    opp2 = "LANTERN-2"
+    co.opp_id = opp2
+    co.opp_name = "Follow-on assurance review"
+    co.fee = 355000
+    co.contract = "Master agreement and statement of work"
+    co.progression_date = "2025-04-03"
+    emit_activity(book, co, "2025-09-25", "discovery_meeting", who, opp2, "Scoping the follow-on.")
+    emit_activity(book, co, "2025-10-30", "meeting_decider", who, opp2, "Follow-on working session.")
+    standard_checks(book, co, "2025-09-25", opp2, independence="")
+    emit_proposal(book, co, "2025-12-18", "sent", opp2, "Proposal for the follow-on.", fee=355000, contract=co.contract)
+    maybe_quote(book, co, "2025-12-18", opp2, True)
+    co.opp_name = "Follow-on assurance review"
+    emit_verbal(book, co, "2026-01-20", who, opp2)
+    sign(book, co, "2026-03-03", opp2, fee=355000, contract=co.contract, name="Follow-on assurance review")
+    co.signature_date = "2026-03-03"
+    co.reached = "proposal"
+    book.expected += [
+        {"account_name": co.name, "review_date": "2025-11-11", "stage": "Active Conversation"},
+        {"account_name": co.name, "review_date": "2026-11-11", "stage": "Signed Agreement", "attention": "Won"},
+    ]
+
+
+def STORIES_barrow(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_referral(book, co, "2025-05-20", "partner_intro", "partner_introductions", co.opp_id)
+    emit_email(book, co, "2025-06-12", "click", who)
+
+
+def STORIES_nash(book: Book, co: Company) -> None:
+    who = cfo(co)
+    emit_event(book, co, "2025-07-24", "conference", "industry_conferences", who, label="Badge scan")
+
+
+STORIES = {
+    "abc": STORIES_abc,
+    "ivenbrook": STORIES_ivenbrook,
+    "alcott": STORIES_alcott,
+    "pellam": STORIES_pellam,
+    "hart": STORIES_hart,
+    "sable": STORIES_sable,
+    "quarry": STORIES_quarry,
+    "redcedar": STORIES_redcedar,
+    "brightspan": STORIES_brightspan,
+    "marrow": STORIES_marrow,
+    "oldwick": STORIES_oldwick,
+    "vesper": STORIES_vesper,
+    "drumlin": STORIES_drumlin,
+    "keswick": STORIES_keswick,
+    "hollisby": STORIES_hollisby,
+    "yarrow": STORIES_yarrow,
+    "bramble": STORIES_bramble,
+    "cinder": STORIES_cinder,
+    "lowland": STORIES_lowland,
+    "ostler": STORIES_ostler,
+    "nimblepath": STORIES_nimblepath,
+    "greycote": STORIES_greycote,
+    "latefile": STORIES_latefile,
+    "botopen": STORIES_botopen,
+    "plover": STORIES_plover,
+    "reasonless": STORIES_reasonless,
+    "umber": STORIES_umber,
+    "elm": STORIES_elm,
+    "exposure": STORIES_exposure,
+    "fenwick": STORIES_fenwick,
+    "lantern": STORIES_lantern,
+    "barrow": STORIES_barrow,
+    "nash": STORIES_nash,
+}
+
+
+def _second_pass(book: Book, companies: list[Company]) -> None:
+    paraphrase_left = 12
+    for co in companies:
+        who = cfo(co) if co.people or co.story not in {"oldwick"} else None
+        if who is None and co.people:
+            who = co.people[0]
+        if who is None:
+            who = cfo(co)
+        if co.webinar and co.story not in {"oldwick", "greycote", "botopen"}:
+            when = add_days(co.progression_date, -15) if co.progression_date else "2025-09-23"
+            if when < "2024-11-12":
+                when = "2024-12-01"
+            emit_content(book, co, when, "webinar", "webinars", "AI controls briefing", who)
+        if co.linkedin and co.outcome != "target":
+            emit_ad(book, co, "2025-01-13")
+        if co.pre_download and co.outcome != "target":
+            when = add_days(co.progression_date, -20) if co.progression_date else "2025-06-16"
+            if when < "2024-11-12":
+                when = "2024-11-29"
+            emit_content(book, co, when, "download", "research_reports", "AI controls field notes", who)
+        if co.signature_date and co.story != "oldwick":
+            emit_content(book, co, add_days(co.signature_date, -10), "download", "research_reports", "Report downloaded before signature", who)
+        elif co.post_download and co.progression_date:
+            emit_content(book, co, add_days(co.progression_date, 21), "download", "research_reports", "Report downloaded after progress", who)
+        if co.direct_mail and co.outcome != "target":
+            emit_content(book, co, "2025-04-14", "mailer", "direct_mail", "Printed note", who)
+        if co.on_list and co.outcome not in {"target"} and co.account_id.endswith(("1", "4", "7")):
+            emit_web(book, co, "2025-03-16", program="thought_leadership", page="/insights")
+        if co.progressed and co.story not in {"pellam"} and paraphrase_left > 0 and co.story not in {"abc", "plover"}:
+            emit_note(book, co, "2026-02-16", "The team wants help checking their AI controls.", who, co.opp_id, "paraphrase", "")
+            paraphrase_left -= 1
+    # A few dinners on companies already in motion.
+    dinners = [co for co in companies if co.reached == "proposal"][:8]
+    for co in dinners:
+        who = cfo(co)
+        emit_event(book, co, "2026-02-26", "dinner", "client_dinners", who, label="Client dinner")
+
+
+def _billing_and_contacts(book: Book, companies: list[Company]) -> None:
+    for co in companies:
+        if co.reached == "proposal":
+            for role in INTERNAL + EXTERNAL:
+                visible = not (co.story == "abc" and role == "General Counsel")
+                person_for(co, role, visible=visible)
+        elif co.progressed:
+            for role in INTERNAL[:8]:
+                person_for(co, role, visible=True)
+        elif not co.people:
+            person_for(co, "CFO", visible=co.outcome != "target")
+        for index, who in enumerate(co.people, start=1):
+            book.add(
+                "crm_contacts.csv",
+                {
+                    "contact_id": book._id("P"),
+                    "company_name": co.name,
+                    "person_name": who.name,
+                    "role": who.role,
+                    "email": who.email,
+                    "stale": "1" if who.stale else "0",
+                    "left_date": who.left_date,
+                    "influential": "1" if who.influential or who.role in {"General Counsel", "CFO"} else "0",
+                    "marketing_visible": "1" if who.visible else "0",
+                },
+            )
+            if who.visible and co.outcome != "target" and co.story not in {"greycote", "botopen", "oldwick"} and index <= 14:
+                emit_email(book, co, "2025-02-19", "sent", who)
+        if co.relationship == "current":
+            service = "Audit" if co.story == "pellam" else "Tax"
+            emit_billing(book, co, "2023-06-15", 48000, service)
+            emit_billing(book, co, "2024-07-27", 51000, service)
+            emit_billing(book, co, "2025-07-27", 53000, service)
+        elif co.relationship == "former":
+            emit_billing(book, co, "2022-06-15", 42000, "Tax")
+            emit_billing(book, co, "2023-06-15", 44000, "Tax")
+
+
+def _write(book: Book, companies: list[Company], cfg: dict) -> None:
+    root = data_root()
+    clean_dir = root / "clean"
+    raw_dir = root / "raw"
+    key_dir = root / "answer_key"
+    for folder in (clean_dir, raw_dir, key_dir):
+        folder.mkdir(parents=True, exist_ok=True)
+    clean_tables = deepcopy(book.tables)
+    for name, rows in clean_tables.items():
+        _frame(rows).to_csv(clean_dir / name, index=False)
+    messy = deepcopy(book.tables)
+    _apply_mess(messy, companies)
+    for name, rows in messy.items():
+        _frame(rows).to_csv(raw_dir / name, index=False)
+    _write_key(key_dir, book, companies)
+    spend = sum(int(row["spend"]) for row in cfg["scenario"]["programs"])
+    assert spend == 1_200_000
+
+
+def _frame(rows: list[dict]) -> pd.DataFrame:
+    if not rows:
+        return pd.DataFrame()
+    cleaned = []
+    for row in rows:
+        cleaned.append({key: value for key, value in row.items() if not str(key).startswith("_")})
+    return pd.DataFrame(cleaned)
+
+
+# ----------------------------------------------------------------------------- client replies (tone only)
+# Short messages the client wrote, for the tone reader. They are written to fit each company's story, so
+# they show how the tone reading works; they do not show that tone predicts anything. They make no signal.
+
+_WARM = [
+    "Thank you for the session today. The team found it very helpful and we are keen to move forward.",
+    "Thanks for the clear summary. We were impressed with the approach and look forward to the next step.",
+    "Good conversation this week. I am confident this is a good fit for what the audit committee needs.",
+    "We appreciate the quick turnaround. The scope looks strong and the committee is pleased.",
 ]
-BUDGET_SENTENCES = [("Budget is approved for this year.", True), ("{first} confirmed funding is in place.", True),
-                    ("The CFO has earmarked funds for this.", False)]
-TIMELINE_SENTENCES = [("They want to decide by {month}.", True), ("They aim to start in {month}.", True),
-                      ("Hoping to kick off once the quarter closes.", False)]
-COMPETITOR_SENTENCES = [("They are also talking to {competitor}.", True),
-                        ("There is a competing proposal from {competitor}.", True),
-                        ("{competitor} is in the mix too.", False)]
-DECISION_SENTENCES = [("The CRO signs off on anything above $250K.", True),
-                      ("The decision sits with the audit committee.", True)]
-HEDGE_SENTENCES = ["They may have budget next year.", "{first} might bring in their general counsel.",
-                   "Possibly interested in a pilot first.", "Not sure whether procurement needs to be involved."]
-LOSS_SENTENCES = {
-    "Chose another firm": "They chose another firm for the assessment.",
-    "No decision": "{first} told us they decided not to proceed this year.",
-    "Priorities changed": "They paused the project and told us they are not going ahead for now.",
-    "Budget cut or freeze": "{first} told us they decided not to proceed after the budget was cut.",
-    "Leadership change": "The new CRO decided not to proceed with the review.",
-    "Procurement stalled": "After months in procurement they decided not to proceed.",
+_PLAIN = [
+    "We received the documents and will review them next week.",
+    "I have passed the proposal to the committee. I will come back to you after their meeting.",
+    "Noted. The steering group meets on the first Tuesday of the month.",
+]
+_TORN = [
+    "Thanks for the proposal. We have some concerns about the timeline.",
+    "The draft is helpful. Our finance team is still unsure about the fee.",
+    "We appreciate the detail. Procurement is worried about the contract terms.",
+]
+_COLD = [
+    "I am sorry for the slow reply. The committee is worried about cost and we cannot commit to a date.",
+    "To be direct, we were disappointed with the fee and are hesitant to continue.",
+    "We are frustrated by the delay on our side and unsure this can happen this year.",
+]
+_HOLD = [
+    "This is on hold. The budget is frozen and I have no update on when that changes.",
+    "Apologies, this has been postponed. I cannot commit to a new date.",
+]
+_SIGNING = [
+    "Delighted to confirm we are ready to sign. The team is excited to get started.",
+    "Happy to go ahead. Thank you for making this smooth.",
+]
+_STORY_REPLIES = {
+    "ivenbrook": [
+        ("2026-10-18", "Pleased to confirm we intend to go ahead. Thank you for a smooth process so far."),
+        ("2026-11-04", "I am frustrated to report that procurement has delayed the paperwork. I am worried about the timing and cannot commit to a date."),
+    ],
+    "abc": [
+        ("2026-06-05", "Thank you for the proposal. It looks strong and the committee is pleased."),
+        ("2026-08-21", "Thanks for the update. We are keen to move forward once legal has read the terms."),
+        ("2026-10-22", "Our general counsel has concerns about the indemnity wording. He would appreciate a walkthrough of the terms."),
+    ],
+    "alcott": [
+        ("2025-08-01", "Thank you for the workshop. The team found it helpful."),
+        ("2025-10-30", "We were disappointed with the revised fee. The committee is hesitant and I am unsure we can continue."),
+    ],
 }
-WARNING_SENTENCES = {
-    "budget_cut": "Their budget was cut after a weak quarter.",
-    "leadership_change": "They have a new CRO starting next month and our sponsor has moved to a new role.",
-    "procurement_delay": "We are stuck in procurement; vendor approval delayed again.",
-    "priorities_changed": "They paused the project to focus on a system migration.",
-}
 
 
-def fill(template: str, person: Person | None = None, **kw) -> str:
-    return template.format(first=person.first if person else "They", **kw)
+def _pick(options: list[str], account_id: str, index: int) -> str:
+    token = f"{account_id}:{index}".encode()
+    return options[int(hashlib.sha256(token).hexdigest(), 16) % len(options)]
 
 
-def journey_events(w: World, a: Account) -> None:
-    """Dated events for one account's journey, from first contact to its final position."""
-    rng, p = w.rng, a.plan
-    if not p:
-        return
-    champion = w.person(a, "Influencer")
-    decider = w.person(a, "Decision Maker")
-    sponsor = w.person(a, "Executive Sponsor")
-    owner = a.owner
-
-    # A: the first engagement.
-    if "A" in p and a.journey != "Technology partner referral":
-        day = p["A"]
-        if a.roundtable and p.get("I") == day:
-            pass  # the roundtable itself is the first engagement
-        elif a.rfp_led or rng.random() < 0.3:
-            w.add(a.account_id, "website_visit", day, campaign="CMP-10", channels=("web",), page="/insights/ai-controls")
-        elif a.linkedin and rng.random() < 0.1:
-            w.add(a.account_id, "linkedin_engagement", day, campaign="CMP-07", channels=("linkedin",))
+def _client_replies(book: Book, companies: list[Company]) -> None:
+    """Uses no random numbers and runs last, so no other file changes."""
+    deals: dict[str, list[dict]] = {}
+    for row in book.tables["crm_opportunities.csv"]:
+        deals.setdefault(row["company_name"], []).append(row)
+    last_day = REVIEWS[-1]
+    number = 0
+    for co in companies:
+        if not co.on_list or co.story == "fenwick":
+            continue
+        rows = sorted(deals.get(co.name, []), key=lambda row: row["occurred_at"])
+        if co.story in _STORY_REPLIES:
+            plan = list(_STORY_REPLIES[co.story])
+        elif not rows:
+            continue
         else:
-            w.add(a.account_id, "outreach_sent", day, hour=8, person=champion, campaign="CMP-08", channels=("email",))
-            w.add(a.account_id, "email_opened", day, hour=11, person=champion, campaign="CMP-08", channels=("email",))
-
-    # I: the first deliberate step.
-    if "I" in p and a.journey != "Technology partner referral":
-        day = p["I"]
-        if a.journey == "Executive roundtable" and day in w.dinners:
-            w.add(a.account_id, "event_attended", day, hour=19, person=champion, campaign="CMP-03",
-                  channels=("events",), event_name="Executive Roundtable: AI Controls", event_type="Roundtable")
-            if rng.random() < 0.4:
-                w.add(a.account_id, "informal_conversation", day, hour=21, person=champion, channels=("notes",),
-                      sentence=f"Caught up over dinner with {champion.first} at the roundtable; AI risk is on their board's agenda.")
-        elif a.journey == "Partner introduction":
-            introducer = rng.choice(["a former colleague", "our audit partner", "a board member we know"])
-            w.add(a.account_id, "personal_introduction", day, person=champion, campaign="CMP-09",
-                  channels=("crm", "notes"), activity="Introduction",
-                  sentence=f"{introducer[0].upper() + introducer[1:]} introduced us to {champion.name} at {a.name}.")
-        elif a.journey == "Conference and existing relationship":
-            if p.get("summit"):
-                w.add(a.account_id, "conference_conversation", day, person=champion, campaign=p["summit"],
-                      channels=("events", "notes"), event_name=w.campaigns[p["summit"]]["name"],
-                      event_type="Conference",
-                      sentence=f"Met {champion.first} at the summit; they stopped by our booth to ask about AI audits.")
+            first, last = rows[0]["occurred_at"], rows[-1]["occurred_at"]
+            closed = next((row["occurred_at"] for row in rows if row.get("outcome")), "")
+            plan = [(add_days(first, 2), _pick(_WARM, co.account_id, 0))]
+            if co.outcome == "signed" and closed:
+                plan += [(add_days(closed, -20), _pick(_WARM, co.account_id, 1)), (add_days(closed, -3), _pick(_SIGNING, co.account_id, 2))]
+            elif co.outcome.startswith("lost") and closed:
+                plan += [(add_days(closed, -45), _pick(_TORN, co.account_id, 1)), (add_days(closed, -12), _pick(_COLD, co.account_id, 2))]
+            elif co.outcome == "stalled":
+                plan += [(add_days(last, 20), _pick(_PLAIN, co.account_id, 1)), (add_days(last, 60), _pick(_HOLD, co.account_id, 2))]
+            elif co.outcome in {"open_verbal", "open_proposal"}:
+                plan += [(add_days(last, -30), _pick(_PLAIN, co.account_id, 1)), (add_days(last, 3), _pick(_WARM, co.account_id, 2))]
             else:
-                recorded = ("crm", "notes") if rng.random() < 0.85 else ()
-                w.add(a.account_id, "informal_conversation", day, person=sponsor, channels=recorded,
-                      activity="Call", sentence=f"Coffee with {sponsor.first} after the audit committee meeting; asked how we handle AI.")
-        elif a.journey == "RFP-led":
-            pass
-        else:
-            choice = rng.random()
-            webinars = [d for d in w.webinars if p["A"] <= d <= day]
-            if choice < 0.4 and webinars:
-                when = webinars[-1]
-                p["I"] = when
-                w.add(a.account_id, "webinar_registered", plus(when, -rng.randint(2, 9)), person=champion,
-                      campaign="CMP-01", channels=("events",), event_name="AI Controls Webinar", event_type="Webinar")
-                w.add(a.account_id, "webinar_attended", when, hour=16, person=champion, campaign="CMP-01",
-                      channels=("events",), event_name="AI Controls Webinar", event_type="Webinar")
-            elif choice < 0.65:
-                campaign = "CMP-02" if day >= w.report_launch else "CMP-10"
-                asset = "State of AI Governance Report" if campaign == "CMP-02" else "AI Controls Checklist"
-                w.add(a.account_id, "content_downloaded", day, person=champion, campaign=campaign,
-                      channels=("web",), asset=asset, page="/resources")
-            else:
-                w.add(a.account_id, "outreach_sent", plus(day, -2), hour=8, person=champion, campaign="CMP-08",
-                      channels=("email",))
-                w.add(a.account_id, "email_replied", day, person=champion, campaign="CMP-08", channels=("email",),
-                      reply_text="Thanks, this is timely. Happy to compare notes on AI governance.")
-
-    # A referral that never turned into a stated need: the partner introduced them, nothing more.
-    if a.journey == "Technology partner referral" and "Q" not in p and "I" in p:
-        w.add(a.account_id, "tech_partner_referral", p["I"], person=champion, campaign="CMP-06",
-              channels=("referrals",), partner=rng.choice(TECH_PARTNERS), stated_need="", consent="Y")
-
-    # Q: a business need is identified.
-    if "Q" in p:
-        day = p["Q"]
-        if a.journey == "Technology partner referral":
-            need = rng.choice([s for s, ok in NEED_SENTENCES if ok])
-            w.add(a.account_id, "tech_partner_referral", day, person=champion, campaign="CMP-06",
-                  channels=("referrals",), partner=rng.choice(TECH_PARTNERS),
-                  stated_need=fill(need, champion), consent="Y")
-            w.add(a.account_id, "need_identified", day, person=champion, campaign="CMP-06", channels=(),
-                  via="referral")
-        else:
-            roll = rng.random()
-            sentence, recognized = rng.choice(NEED_SENTENCES)
-            if a.tag == "probable_only":   # the planted problem here is the matching, not the wording
-                sentence, recognized = NEED_SENTENCES[0]
-            if a.tag == "probable_only" or roll < 0.62:
-                w.add(a.account_id, "need_identified", day, person=champion, channels=("notes",),
-                      sentence=fill(sentence, champion), recognized=recognized)
-            elif roll < 0.85:
-                w.add(a.account_id, "need_identified", day, person=champion, channels=("email",),
-                      sentence="We need help with our AI model controls ahead of the regulator's review.",
-                      reply_text="We need help with our AI model controls ahead of the regulator's review.")
-            else:
-                w.add(a.account_id, "need_identified", day, person=champion, channels=())  # never written down
-
-    # C: the first substantive meeting.
-    if "C" in p:
-        day = p["C"]
-        kind = "executive_meeting" if a.relationship == "Current client, other services" else "discovery_meeting"
-        attendees = [champion]
-        if a.tag not in {"A10"} and rng.random() < 0.55:
-            attendees.append(decider)
-        if kind == "executive_meeting" and a.tag != "A10":
-            attendees.append(sponsor)
-        meeting(w, a, kind, day, attendees)
-        note_facts(w, a, day, champion, stage="C")
-
-    # P: proposal / RFP.
-    if "P" in p:
-        day = p["P"]
-        asker = decider if (a.tag != "A10" and rng.random() < 0.5) else champion
-        if a.rfp_led:
-            w.add(a.account_id, "rfp_received", day, person=asker, channels=("crm",), activity="RFP received",
-                  subject=f"RFP received from {a.name}: AI controls assessment")
-        else:
-            kind = "pricing_requested" if rng.random() < 0.2 else "proposal_requested"
-            activity = "Pricing requested" if kind == "pricing_requested" else "Proposal requested"
-            channels = ("crm", "notes") if rng.random() < 0.5 else ("crm",)
-            sentence = (f"{asker.first} asked for pricing for a phased approach." if kind == "pricing_requested"
-                        else f"{asker.first} asked for a proposal for the AI governance assessment.")
-            w.add(a.account_id, kind, day, person=asker, channels=channels, activity=activity, sentence=sentence)
-        if a.tag != "A7":
-            sent_day = plus(day, 13 if a.tag == "A8" else rng.randint(3, 10))
-            if sent_day <= w.end:
-                w.add(a.account_id, "proposal_sent", sent_day, person=asker, channels=("crm",),
-                      activity="Proposal sent", owner=owner)
-        legal = a.tag == "A5" or (a.tag not in {"A7", "A8", "A6", "on_track", "A4", "A4_warning"}
-                                  and rng.random() < 0.5)
-        if legal:
-            legal_day = plus(w.end, -17) if a.tag == "A5" else plus(day, rng.randint(10, 40))
-            limit = min(p.get("V", w.end), p.get("L", w.end), w.end)
-            if legal_day <= limit:
-                counsel = w.person(a, "Legal Reviewer")
-                if a.account_id == "ACC-001":   # the worked example: the meeting and the partner's note
-                    meeting(w, a, "legal_joined", legal_day, [champion, counsel], category="Follow-up")
-                    w.add(a.account_id, "legal_joined", legal_day, hour=18, person=counsel, channels=("notes",),
-                          sentence="Their general counsel joined the call and legal is reviewing the draft terms.")
-                elif rng.random() < 0.6:
-                    meeting(w, a, "legal_joined", legal_day, [champion, counsel], category="Follow-up")
-                else:
-                    w.add(a.account_id, "legal_joined", legal_day, person=counsel, channels=("crm", "notes"),
-                          activity="Legal review",
-                          sentence="Their general counsel joined the call and legal is reviewing the draft terms.")
-        procurement = a.tag == "A6" or (a.tag not in {"A7", "A8", "A5", "on_track", "A4", "A4_warning"}
-                                        and rng.random() < 0.4)
-        if procurement:
-            proc_day = plus(w.end, -13) if a.tag == "A6" else plus(day, rng.randint(15, 50))
-            limit = min(p.get("V", w.end), p.get("S", w.end), p.get("L", w.end), w.end)
-            if proc_day <= limit:
-                buyer = w.person(a, "Procurement")
-                w.add(a.account_id, "procurement_started", proc_day, person=buyer,
-                      channels=("crm",) if rng.random() < 0.6 else ("notes",), activity="Procurement started",
-                      sentence="Procurement has started; they sent us their vendor forms and a security questionnaire.")
-        note_facts(w, a, plus(day, 2), asker, stage="P")
-
-    # V: verbal commitment.
-    if "V" in p:
-        day = p["V"]
-        speaker = sponsor if rng.random() < 0.5 else decider
-        roll = rng.random()
-        channels = ("crm", "notes") if roll < 0.45 else ("notes",) if roll < 0.75 else ("crm",) if roll < 0.92 else ()
-        w.add(a.account_id, "verbal_commitment", day, person=speaker, channels=channels, activity="Verbal commitment",
-              sentence=rng.choice([f"{speaker.first} confirmed they want to proceed with us.",
-                                   f"Verbal yes from {speaker.first} today.",
-                                   "They agreed to proceed, pending contract."]))
-        if a.tag == "A4_warning":
-            w.add(a.account_id, "procurement_delay", plus(w.end, -9), person=champion, channels=("notes",),
-                  sentence=WARNING_SENTENCES["procurement_delay"])
-        negotiation_day = None
-        if "S" in p:
-            negotiation_day = plus(day, max(3, (p["S"] - day).days // 2))
-        elif a.tag == "on_track":
-            negotiation_day = plus(w.end, -3)
-        if negotiation_day:
-            counsel = w.person(a, "Legal Reviewer")
-            w.add(a.account_id, "contract_negotiation", negotiation_day, person=counsel,
-                  channels=("crm",) if rng.random() < 0.7 else ("notes",), activity="Negotiation",
-                  sentence="Their counsel sent redlines on the engagement letter.")
-
-    # S: signed.
-    if "S" in p:
-        w.add(a.account_id, "contract_signed", p["S"], person=sponsor, channels=("crm",), activity="Contract signed")
-
-    # Lost, with the warning signs that came first.
-    if "L" in p:
-        lost_day = p["L"]
-        warning = {"Budget cut or freeze": "budget_cut", "Leadership change": "leadership_change",
-                   "Procurement stalled": "procurement_delay", "Priorities changed": "priorities_changed"}.get(a.loss_reason)
-        if warning:
-            w.add(a.account_id, warning, plus(lost_day, -rng.randint(14, 40)), person=champion,
-                  channels=("notes",), sentence=WARNING_SENTENCES[warning])
-        if a.loss_reason == "Chose another firm" and rng.random() < 0.7:
-            w.add(a.account_id, "competitor_mentioned", plus(lost_day, -rng.randint(20, 50)), person=champion,
-                  channels=("notes",), sentence=fill(COMPETITOR_SENTENCES[0][0], competitor=rng.choice(COMPETITORS)))
-        w.add(a.account_id, "opportunity_lost", lost_day, person=decider,
-              channels=("opportunity", "notes") if rng.random() < 0.7 else ("opportunity",),
-              sentence=fill(LOSS_SENTENCES[a.loss_reason], decider))
-
-    # Keep active deals from going quiet by accident: a call or meeting at least every 38 days.
-    fill_quiet_gaps(w, a, champion)
-
-    # Stalled deals: after the last real contact, only our own chasing and a cancellation.
-    if a.position == "Stalled":
-        last = p["last"]
-        if last > p[p["stall_stage"]]:
-            if p["stall_stage"] == "Q":
-                w.add(a.account_id, "informal_conversation", last, person=champion, channels=("crm",),
-                      activity="Call", subject=f"Call with {champion.name}")
-            else:
-                meeting(w, a, "follow_up_meeting", last, [champion])
-        if rng.random() < 0.5:
-            meeting(w, a, "meeting_cancelled", plus(last, rng.randint(15, 30)), [champion], status="cancelled")
-        chase = plus(last, 50)
-        while chase < w.end:
-            w.add(a.account_id, "outreach_sent", chase, person=champion, channels=("crm",), activity="Outreach")
-            chase = plus(chase, rng.randint(35, 60))
-
-
-def meeting(w: World, a: Account, kind: str, day: date, attendees: list[Person], *,
-            category: str | None = None, status: str = "held") -> None:
-    """A calendar meeting; in the messy data the CRM often logs it a second time."""
-    category = category or {"discovery_meeting": "Discovery", "executive_meeting": "Executive",
-                            "follow_up_meeting": "Follow-up", "legal_joined": "Follow-up",
-                            "meeting_cancelled": "Follow-up"}[kind]
-    activity = {"Discovery": "Discovery meeting", "Executive": "Executive meeting",
-                "Follow-up": "Follow-up meeting"}[category]
-    if kind == "meeting_cancelled":
-        activity = "Meeting cancelled"
-    first = attendees[0]
-    event = w.add(a.account_id, kind, day, person=first, channels=("calendar",), category=category,
-                  status=status, attendees=[p.person_id for p in attendees], activity=activity,
-                  subject=f"{a.name} / Calder Hollis: {category.lower()} call")
-    for person in attendees:
-        if person.in_crm_from is None:
-            person.in_crm_from = day
-    return event
-
-
-def note_facts(w: World, a: Account, day: date, person: Person, stage: str) -> None:
-    """Facts a partner writes down after a meeting: some as known phrases, some not, some hedged."""
-    rng = w.rng
-    if day > w.end:
-        return
-    month = (day + timedelta(days=rng.randint(60, 150))).strftime("%B")
-    if stage == "C":
-        if rng.random() < 0.4:
-            s, ok = rng.choice(TIMELINE_SENTENCES)
-            w.add(a.account_id, "timeline_confirmed", day, hour=18, person=person, channels=("notes",),
-                  sentence=fill(s, person, month=month), recognized=ok)
-        if rng.random() < 0.3:
-            s, ok = rng.choice(DECISION_SENTENCES)
-            w.add(a.account_id, "decision_process_confirmed", day, hour=18, person=person, channels=("notes",),
-                  sentence=s, recognized=ok)
-    if stage == "P":
-        if rng.random() < 0.45:
-            s, ok = rng.choice(BUDGET_SENTENCES)
-            w.add(a.account_id, "budget_confirmed", day, hour=18, person=person, channels=("notes",),
-                  sentence=fill(s, person), recognized=ok)
-        roll = rng.random()
-        if roll < 0.35:
-            s, ok = rng.choice(COMPETITOR_SENTENCES)
-            w.add(a.account_id, "competitor_mentioned", day, hour=18, person=person, channels=("notes",),
-                  sentence=fill(s, person, competitor=rng.choice(COMPETITORS)), recognized=ok)
-        elif roll < 0.45:
-            w.add(a.account_id, "no_competitor_confirmed", day, hour=18, person=person, channels=("notes",),
-                  sentence=f"{person.first} confirmed they are not talking to anyone else.")
-    if rng.random() < 0.25:
-        w.add(a.account_id, "hedge", day, hour=18, person=person, channels=("notes",),
-              sentence=fill(rng.choice(HEDGE_SENTENCES), person))
-
-
-def fill_quiet_gaps(w: World, a: Account, champion: Person) -> None:
-    """Add calls or follow-up meetings so an active deal never goes 38+ days without contact."""
-    p = a.plan
-    if "Q" not in p and "P" not in p:
-        return
-    start = p.get("Q") or p.get("P")
-    stop = p.get("S") or p.get("L") or p.get("last") or w.end
-    quiet_tail = {"A11": 26, "A8": 30, "A4": 20, "A4_warning": 25, "A5": 20, "A6": 15, "A7": 12, "A10": 12}
-    if a.tag in quiet_tail:
-        stop = min(stop, plus(w.end, -quiet_tail[a.tag]))
-    meaningful = sorted(e.when.date() for e in w.events
-                        if e.account_id == a.account_id and e.kind in MEANINGFUL_KINDS)
-    meaningful = [d for d in meaningful if start <= d <= stop] or [start]
-    marks = sorted(set([start] + meaningful + [stop]))
-    for left, right in zip(marks, marks[1:]):
-        gap = (right - left).days
-        while gap > 38:
-            left = plus(left, w.rng.randint(24, 34))
-            if left >= right:
-                break
-            if p.get("C") and left > p["C"]:
-                meeting(w, a, "follow_up_meeting", left, [champion])
-            else:
-                w.add(a.account_id, "informal_conversation", left, person=champion, channels=("crm",),
-                      activity="Call", subject=f"Call with {champion.name}")
-            gap = (right - left).days
-
-
-def marketing_events(w: World) -> None:
-    """Everyday marketing activity: emails, webinars, ads, roundtables, summits, visits, triggers."""
-    rng = w.rng
-    patterns = w.sc["planted_patterns"]
-
-    def engaged_from(a: Account) -> date | None:
-        return a.plan.get("A")
-
-    def interested_from(a: Account) -> date | None:
-        return a.plan.get("I") or a.plan.get("Q") or a.plan.get("P")
-
-    closed_on = {a.account_id: a.plan.get("S") or a.plan.get("L") for a in w.accounts}
-
-    # Email nurture: a send every two months to everyone in the CRM; opens only after first engagement.
-    unsubscribed: dict[str, date] = {}
-    people = [(a, p) for a in w.accounts for p in w.people[a.account_id] if p.in_crm_from]
-    for a, p in rng.sample(people, 15):
-        p_day = plus(w.launch, rng.randint(40, 680))
-        w.add(a.account_id, "unsubscribed", p_day, person=p, campaign="CMP-08", channels=("email",))
-        unsubscribed[p.person_id] = p_day
-    for month in months_between(w.launch, w.end):
-        if month.month % 2:
-            continue
-        send_day = plus(month, 9)
-        if send_day > w.end:
-            continue
-        for a in w.accounts:
-            for person in w.people[a.account_id]:
-                if person.in_crm_from is None or person.in_crm_from > send_day:
-                    continue
-                if person.person_id in unsubscribed and unsubscribed[person.person_id] <= send_day:
-                    continue
-                w.add(a.account_id, "outreach_sent", send_day, hour=8, person=person, campaign="CMP-08",
-                      channels=("email",))
-                start = engaged_from(a)
-                if start and send_day >= start and rng.random() < 0.3:
-                    w.add(a.account_id, "email_opened", plus(send_day, rng.randint(0, 3)), person=person,
-                          campaign="CMP-08", channels=("email",))
-
-    # Webinars: current clients register and attend more often (the trap). Webinars change nothing.
-    multiplier = patterns["traps"]["current_clients_buy_anyway"]["webinar_attendance_multiplier"]
-    for webinar in w.webinars:
-        for a in w.accounts:
-            start = engaged_from(a)
-            if not start or start > plus(webinar, -10) or a.position == "Target":
+                plan += [(add_days(last, 3), _pick(_PLAIN, co.account_id, 1))]
+            # keep the order of the story: nothing before the first reply, nothing after the last review date
+            plan = [(day, text) for day, text in plan if plan[0][0] <= day <= last_day]
+        who = next((p for p in co.people if p.role == "CFO"), None) or next((p for p in co.people if p.role != "General Counsel"), None)
+        seen_days = set()
+        for day, text in sorted(plan):
+            if day in seen_days:
                 continue
-            chance = 0.09 * (multiplier if a.relationship == "Current client, other services" else 1.0)
-            if rng.random() >= chance:
-                continue
-            person = rng.choice(w.people[a.account_id])
-            w.add(a.account_id, "webinar_registered", plus(webinar, -rng.randint(2, 9)), person=person,
-                  campaign="CMP-01", channels=("events",), event_name="AI Controls Webinar", event_type="Webinar")
-            can_attend = interested_from(a) and interested_from(a) <= webinar
-            if can_attend and rng.random() < 0.65:
-                w.add(a.account_id, "webinar_attended", webinar, hour=16, person=person, campaign="CMP-01",
-                      channels=("events",), event_name="AI Controls Webinar", event_type="Webinar")
-            else:
-                w.add(a.account_id, "webinar_no_show", webinar, hour=16, person=person, campaign="CMP-01",
-                      channels=("events",), event_name="AI Controls Webinar", event_type="Webinar")
-
-    # The A13 case: three people from one account engage within a month, no meeting yet.
-    for a in w.accounts:
-        if a.tag == "A13":
-            for offset, role in zip([18, 12, 6], ["Influencer", "Technical Evaluator", "Decision Maker"]):
-                person = w.person(a, role)
-                day = plus(w.end, -offset)
-                w.add(a.account_id, "content_downloaded", day, person=person, campaign="CMP-02",
-                      channels=("web",), asset="State of AI Governance Report", page="/resources")
-
-    # The report trap: mostly downloaded AFTER the first meeting, by deals already moving.
-    share = patterns["traps"]["report_after_progress"]["share_of_pipeline_accounts_downloading"]
-    for a in w.accounts:
-        c = a.plan.get("C")
-        if not c:
-            continue
-        stop = min(closed_on[a.account_id] or w.end, a.plan.get("last") or w.end, w.end)
-        start = max(plus(c, 5), w.report_launch)
-        if start < stop and rng.random() < share:
-            day = plus(start, rng.randint(0, max(0, min(120, (stop - start).days))))
-            w.add(a.account_id, "content_downloaded", day, person=w.person(a, "Influencer"), campaign="CMP-02",
-                  channels=("web",), asset="State of AI Governance Report", page="/resources")
-    early = [a for a in w.accounts if a.plan.get("I") and a.plan["I"] >= w.report_launch
-             and a.journey == "Marketing-led"]
-    for a in rng.sample(early, min(patterns["traps"]["report_after_progress"]["early_downloads"], len(early))):
-        w.add(a.account_id, "content_downloaded", a.plan["I"], person=w.person(a, "Influencer"),
-              campaign="CMP-02", channels=("web",), asset="State of AI Governance Report", page="/resources")
-
-    # Roundtables: planted attendees sometimes come back for a second dinner.
-    for a in w.accounts:
-        if not a.roundtable or "I" not in a.plan:
-            continue
-        later = [d for d in w.dinners if d > a.plan["I"] and d <= (closed_on[a.account_id] or w.end)]
-        if later and rng.random() < 0.35:
-            w.add(a.account_id, "event_attended", rng.choice(later), hour=19, person=w.person(a, "Decision Maker"),
-                  campaign="CMP-03", channels=("events",), event_name="Executive Roundtable: AI Controls",
-                  event_type="Roundtable")
-
-    # Summits: booth conversations with accounts that are already interested. No planted effect.
-    for campaign_id, summit in w.summits.items():
-        crowd = [a for a in w.accounts if interested_from(a) and interested_from(a) <= summit
-                 and a.plan.get("summit") != campaign_id and (closed_on[a.account_id] or w.end) >= summit]
-        for a in rng.sample(crowd, min(14, len(crowd))):
-            w.add(a.account_id, "conference_conversation", summit, person=rng.choice(w.people[a.account_id]),
-                  campaign=campaign_id, channels=("events",), event_name=w.campaigns[campaign_id]["name"],
-                  event_type="Conference")
-
-    # LinkedIn ads: shown monthly to most accounts; they change nothing (the trap).
-    for month in months_between(date(2024, 11, 1), w.end):
-        for a in w.accounts:
-            if not a.linkedin:
-                continue
-            w.add(a.account_id, "ad_shown", month, hour=0, campaign="CMP-07", channels=("linkedin",),
-                  impressions=rng.randint(40, 1600), clicks=rng.randint(0, 6))
-            start = engaged_from(a)
-            if start and month > start and rng.random() < 0.04:
-                w.add(a.account_id, "linkedin_engagement", plus(month, rng.randint(2, 25)), campaign="CMP-07",
-                      channels=("linkedin",))
-
-    # Website visits from identified companies, after their first engagement.
-    for a in w.accounts:
-        start = engaged_from(a)
-        if not start:
-            continue
-        stop = closed_on[a.account_id] or w.end
-        for month in months_between(start, stop):
-            for _ in range(sum(1 for _ in range(3) if rng.random() < 0.2)):
-                day = plus(month, rng.randint(0, 27))
-                if start < day <= min(stop, w.end):
-                    campaign = "CMP-12" if (date(2025, 1, 1) <= day <= date(2025, 12, 31) and rng.random() < 0.3) else "CMP-10"
-                    w.add(a.account_id, "website_visit", day, campaign=campaign, channels=("web",),
-                          page=rng.choice(["/insights/ai-controls", "/services/ai-assurance", "/events", "/about"]))
-
-    # Declined referrals: the partner reported them, the client never agreed, nothing followed.
-    for a in w.accounts:
-        if a.referral == "declined":
-            day = plus(w.referral_start, rng.randint(0, 500))
-            w.add(a.account_id, "tech_partner_referral", day, person=w.person(a, "Influencer"), campaign="CMP-06",
-                  channels=("referrals",), partner=rng.choice(TECH_PARTNERS), stated_need="", consent="N")
-
-    # News and job postings: context, never a stage move.
-    pool = rng.sample(w.accounts, 42)
-    for a in pool:
-        for _ in range(rng.choice([1, 1, 2])):
-            day = plus(w.launch, rng.randint(0, (w.end - w.launch).days))
-            if a.position == "Target" and rng.random() < 0.5:
-                day = plus(w.end, -rng.randint(3, 28))   # a new trigger for an untouched account
-            kind = rng.choice(["news_trigger", "job_posting"])
-            headline = (f"{a.name} expands use of AI in underwriting and operations" if kind == "news_trigger"
-                        else f"{a.name} is hiring a Head of AI Governance")
-            w.add(a.account_id, kind, day, channels=("external",), headline=headline)
-
-    # A few "not now" replies and contacts who left.
-    candidates = [a for a in w.accounts if a.position in {"Aware", "Interested"} and a.plan.get("A")]
-    for a in rng.sample(candidates, 6):
-        day = min(plus(a.plan["A"], rng.randint(10, 60)), w.end)
-        person = rng.choice(w.people[a.account_id])
-        w.add(a.account_id, "negative_reply", day, person=person, campaign="CMP-08", channels=("email",),
-              reply_text="Not now, thanks. We have no budget this year.")
-    for a in rng.sample([a for a in w.accounts if a.position in {"Proposal / RFP", "Stalled", "Lost"}], 2):
-        person = w.person(a, "Influencer")
-        day = min(plus(a.plan.get("C") or a.plan.get("Q") or a.plan["A"], 30), w.end)
-        w.add(a.account_id, "contact_left", day, person=person, channels=("notes",),
-              sentence=f"{person.first} has left the company.")
+            seen_days.add(day)
+            number += 1
+            book.tables["client_replies.csv"].append(
+                {
+                    "reply_id": f"CR-{number:05d}",
+                    "company_name": co.name,
+                    "person_name": who.name if who else "",
+                    "role": who.role if who else "",
+                    "occurred_at": day,
+                    "received_at": day,
+                    "body": text,
+                }
+            )
 
 
-# ----------------------------------------------------------------------------
-# The truth: each account's real stage at every review point
-# ----------------------------------------------------------------------------
-
-def true_stage(w: World, a: Account, as_of: date, meaningful: dict) -> str:
-    p = a.plan
-    if p.get("S") and p["S"] <= as_of:
-        return "Signed Agreement"
-    if p.get("L") and p["L"] <= as_of:
-        return "Lost"
-    reached = [step for step in ["A", "I", "Q", "C", "P", "V"] if p.get(step) and p[step] <= as_of]
-    if not reached:
-        return "Target"
-    furthest = max(reached, key=STEPS.index)
-    stage = STEP_STAGE[furthest]
-    if STEPS.index(furthest) >= STEPS.index("Q"):
-        days = [d for d in meaningful.get(a.account_id, []) if d <= as_of]
-        last = max(days) if days else p[furthest]
-        if (as_of - last).days >= 45:
-            return "Stalled"
-    return stage
-
-
-# ----------------------------------------------------------------------------
-# Writing the export files, clean and messy
-# ----------------------------------------------------------------------------
-
-def us_date(day: date) -> str:
-    return f"{day.month:02d}/{day.day:02d}/{day.year}"
-
-
-def day_first(day: date) -> str:
-    return f"{day.day:02d}/{day.month:02d}/{day.year}"
-
-
-class Renderer:
-    """Writes every source file. With messy=True it adds the realistic mess."""
-
-    def __init__(self, w: World, messy: bool):
-        self.w, self.messy = w, messy
-        # Two random streams: "base" for details that belong to the scenario (identical in
-        # both copies), "rng" for the mess itself (used only by the messy copy).
-        self.base = random.Random(w.sc["seed"] + 3)
-        self.rng = random.Random(w.sc["seed"] + 7)
-        self.mess = w.sc["mess"]
-        self.counter = Counter()      # how much of each kind of mess was added
-        self.people = {p.person_id: p for ps in w.people.values() for p in ps}
-        self.accounts = {a.account_id: a for a in w.accounts}
-        self.personal = {}
-        self.probable_only = {a.account_id for a in w.accounts if a.tag == "probable_only"}
-        if messy:
-            persons = [p for p in self.people.values()]
-            for p in self.rng.sample(persons, self.mess["personal_email_contacts"]):
-                self.personal[p.person_id] = f"{p.first}.{p.last}{self.rng.randint(1, 99)}@{self.rng.choice(['gmail.com', 'outlook.com'])}".lower()
-
-    def note(self, kind: str, n: int = 1) -> None:
-        self.counter[kind] += n
-
-    def email_for(self, person: Person | None) -> str:
-        if person is None:
-            return ""
-        if self.messy and person.person_id in self.personal:
-            return self.personal[person.person_id]
-        return person.email
-
-    @staticmethod
-    def truth(account_id=None, person_id=None, event_ids=(), kind=""):
-        return {"account_id": account_id or "", "person_id": person_id or "",
-                "event_ids": ";".join(event_ids), "kind": kind}
-
-    def events_on(self, channel: str) -> list[Event]:
-        return sorted((e for e in self.w.events if channel in e.channels), key=lambda e: (e.when, e.event_id))
-
-    # -- master lists -----------------------------------------------------------
-    def target_accounts(self) -> list[dict]:
-        rng, rows = self.rng, []
-        missing = set()
-        variants = {"Current client, other services": ["Audit client", "Y - tax", "current client", "Advisory client", ""],
-                    "Former client": ["Former", "lapsed client", ""], "None": ["No", "Prospect", ""]}
-        if self.messy:
-            missing = {a.account_id for a in rng.sample(self.w.accounts[6:], self.mess["missing_domains_on_target_list"])}
-            self.note("Missing website on the target list", len(missing))
-        for a in self.w.accounts:
-            relationship = a.relationship
-            if self.messy and rng.random() < self.mess["inconsistent_relationship_share"]:
-                relationship = rng.choice(variants[a.relationship])
-                self.note("Existing relationship written inconsistently")
-            rows.append({"account_id": a.account_id, "company_name": a.name,
-                         "website": "" if a.account_id in missing else f"www.{a.domain}",
-                         "industry": a.industry, "employees": a.size, "city": a.city,
-                         "state_or_region": a.region, "country": a.country, "owner": a.owner,
-                         "tier": a.tier, "existing_relationship": relationship,
-                         "_truth": self.truth(a.account_id, kind="target account")})
-        return rows
-
-    def campaigns(self) -> list[dict]:
-        rows = []
-        missing = set()
-        if self.messy:
-            missing = set(self.rng.sample(sorted(self.w.campaigns), self.mess["missing_planned_budgets"]))
-            self.note("Missing planned budget", len(missing))
-        for c in self.w.sc["campaigns"]:
-            rows.append({"campaign_id": c["id"], "campaign_name": c["name"], "channel": c["channel"],
-                         "start_date": c["start"], "end_date": c["end"],
-                         "planned_budget_usd": "" if c["id"] in missing else c["planned"],
-                         "description": f"{c['channel']} program for the AI Assurance and Controls practice",
-                         "_truth": self.truth(kind="campaign")})
-        return rows
-
-    def marketing_spend(self) -> list[dict]:
-        """Monthly invoices that add up exactly to each program's actual spend."""
-        rng, w = random.Random(w_seed(self.w) + 11), self.w   # same invoices in both copies
-        category = {"Webinar": "Tools", "Content": "Content", "Roundtable or dinner": "Events",
-                    "Conference": "Events", "Technology partners": "Partner programs", "LinkedIn": "Media",
-                    "Email": "Tools", "Partner network": "Events", "Website": "Agency", "PR": "Agency",
-                    "Paid media": "Media"}
-        vendors = {"Media": "MediaWorks", "Events": "Venue Partners", "Content": "Northbeam Studio",
-                   "Tools": "SaaS subscription", "Agency": "Halcyon Agency", "Partner programs": "Partner co-marketing"}
-        invoices = []
-        for c in w.sc["campaigns"]:
-            start, end = date.fromisoformat(c["start"]), min(date.fromisoformat(c["end"]), w.end)
-            months = list(months_between(start, end))
-            if c["channel"] == "Conference":
-                summit = date.fromisoformat(c["start"])
-                deposit = date(summit.year, max(1, summit.month - 4), 1)
-                parts = [(deposit, 0.3), (date(summit.year, summit.month, 1), 0.7)]
-            elif c["channel"] == "Roundtable or dinner":
-                dinner_months = sorted({date(d.year, d.month, 1) for d in w.dinners})
-                parts = [(m, 1 / len(dinner_months)) for m in dinner_months]
-            else:
-                weights = [rng.uniform(0.6, 1.4) for _ in months]
-                total = sum(weights)
-                parts = [(m, x / total) for m, x in zip(months, weights)]
-            amounts = [int(round(c["spend"] * share / 50.0)) * 50 for _, share in parts]
-            amounts[-1] += c["spend"] - sum(amounts)
-            for (month, _), amount in zip(parts, amounts):
-                invoices.append({"month": month, "campaign_id": c["id"], "category": category[c["channel"]],
-                                 "amount": amount})
-        invoices.sort(key=lambda r: (r["month"], r["campaign_id"]))
-        rows = []
-        unassigned = set()
-        if self.messy:
-            unassigned = set(self.rng.sample(range(len(invoices)), self.mess["unassigned_spend_invoices"]))
-            self.note("Invoice not assigned to a campaign", len(unassigned))
-        for index, inv in enumerate(invoices, start=1):
-            amount = inv["amount"]
-            row = {"invoice_id": f"INV-{index:04d}", "month": inv["month"].strftime("%Y-%m"),
-                   "campaign_id": "" if index - 1 in unassigned else inv["campaign_id"],
-                   "category": inv["category"],
-                   "amount_usd": f"${amount:,.2f}" if self.messy else amount,
-                   "vendor": vendors[inv["category"]],
-                   "memo": f"{w.campaigns[inv['campaign_id']]['name']} - {inv['month'].strftime('%b %Y')}",
-                   "_truth": {**self.truth(kind="spend"), "campaign_id": inv["campaign_id"], "amount": amount}}
-            rows.append(row)
-        if self.messy:
-            for _ in range(self.mess["duplicate_invoices"]):
-                copy = dict(rows[self.rng.randrange(len(rows))])
-                copy["_truth"] = {**copy["_truth"], "kind": "duplicate invoice"}
-                rows.append(copy)
-                self.note("The same invoice exported twice")
-            rows.sort(key=lambda r: (r["month"], r["invoice_id"]))
-        return rows
-
-    # -- CRM ---------------------------------------------------------------------
-    def crm_accounts(self) -> list[dict]:
-        rng, rows = self.rng, []
-        w = self.w
-        duplicates = set()
-        if self.messy:
-            duplicates = {a.account_id for a in rng.sample([a for a in w.accounts if a.plan], self.mess["crm_duplicate_accounts"])}
-            duplicates.add("ACC-001")
-            self.note("Duplicate CRM company record", len(duplicates))
-        for index, a in enumerate(w.accounts, start=1):
-            a.crm_id = f"001A{index:05d}"
-            target_id, website = a.account_id, f"www.{a.domain}"
-            if self.messy:
-                if a.account_id in self.probable_only:
-                    target_id, website = "", ""
-                    self.note("CRM record with no target ID or website")
-                elif rng.random() < self.mess["crm_missing_target_id_share"]:
-                    target_id = ""
-                    self.note("CRM record missing its target account ID")
-                    website = rng.choice([f"http://{a.domain}", f"https://www.{a.domain}/", f"{a.domain}", website, ""])
-            rows.append({"crm_account_id": a.crm_id, "account_name": a.name, "website": website,
-                         "billing_country": a.country, "target_account_id": target_id, "owner": a.owner,
-                         "created_date": self.fmt_crm_date(plus(w.launch, -45)),
-                         "_truth": self.truth(a.account_id, kind="crm account")})
-        if self.messy:
-            for a in w.accounts:
-                if a.account_id in duplicates:
-                    a.crm_dup_id = f"001B{int(a.crm_id[4:]):05d}"
-                    a.crm_dup_name = {"ABC Corp": "ABC Corporation"}.get(a.name, a.name + (" Inc" if rng.random() < 0.5 else " Corporation"))
-                    rows.append({"crm_account_id": a.crm_dup_id, "account_name": a.crm_dup_name, "website": "",
-                                 "billing_country": "", "target_account_id": "", "owner": a.owner,
-                                 "created_date": self.fmt_crm_date(plus(w.launch, rng.randint(60, 400))),
-                                 "_truth": self.truth(a.account_id, kind="duplicate crm account")})
-        return rows
-
-    def fmt_crm_date(self, day: date) -> str:
-        return us_date(day) if self.messy else day.isoformat()
-
-    def crm_contacts(self) -> list[dict]:
-        rng, rows, w = self.rng, [], self.w
-        index = 0
-        people = sorted((p for ps in w.people.values() for p in ps if p.in_crm_from), key=lambda p: (p.in_crm_from, p.person_id))
-        outdated = set()
-        if self.messy:
-            eligible = [p for p in people if p.title in OLD_TITLES]
-            outdated = {p.person_id for p in rng.sample(eligible, min(self.mess["outdated_job_titles"], len(eligible)))}
-            self.note("Out-of-date job title in the CRM", len(outdated))
-        for p in people:
-            index += 1
-            p.crm_contact_id = f"003C{index:05d}"
-            a = self.accounts[p.account_id]
-            email, contact_id, title = p.email, p.crm_contact_id, p.title
-            if self.messy:
-                if p.account_id in self.probable_only or rng.random() < self.mess["contacts_missing_email_share"]:
-                    email = ""
-                    self.note("CRM contact with no email")
-                if rng.random() < self.mess["contacts_missing_id_share"]:
-                    contact_id = ""
-                    self.note("CRM contact with no contact ID")
-                if p.person_id in outdated:
-                    title = OLD_TITLES[p.title]
-            rows.append({"crm_contact_id": contact_id, "crm_account_id": a.crm_id, "first_name": p.first,
-                         "last_name": p.last, "email": email, "title": title,
-                         "last_modified": self.fmt_crm_date(p.in_crm_from),
-                         "_truth": self.truth(p.account_id, p.person_id, kind="crm contact")})
-        return rows
-
-    def crm_opportunities(self) -> list[dict]:
-        rng, rows, w = self.rng, [], self.w
-        stage_name = {"Q": "Qualified Lead", "C": "Active Conversation", "P": "Proposal / RFP",
-                      "V": "Verbal Commitment", "S": "Signed Agreement"}
-        source_label = {"Technology partner referral": "Technology partner referral",
-                        "Executive roundtable": "Executive roundtable", "Partner introduction": "Partner introduction",
-                        "Conference and existing relationship": "Existing client", "RFP-led": "RFP",
-                        "Marketing-led": "Marketing"}
-        index = 0
-        for a in w.accounts:
-            p = a.plan
-            created = p.get("C") or p.get("Q") or p.get("P")
-            if not created or a.position not in {"Signed Agreement", "Lost", "Verbal Commitment", "Proposal / RFP",
-                                                 "Active Conversation", "Qualified Lead", "Stalled"}:
-                continue
-            index += 1
-            reached = [s for s in ["Q", "C", "P", "V", "S"] if p.get(s) and p[s] <= w.end]
-            stage = stage_name[reached[-1]] if reached else "Qualified Lead"
-            status, closed, reason = "Open", "", ""
-            if a.position == "Signed Agreement":
-                status, closed = "Won", p["S"]
-            elif a.position == "Lost":
-                status, closed, reason, stage = "Lost", p["L"], a.loss_reason, "Closed Lost"
-            amount, lead_source = a.value_usd, source_label.get(a.journey, "Marketing")
-            expected = plus(created, self.base.randint(240, 360))
-            service_line = self.base.choice(["AI governance assessment", "AI controls assurance", "Model risk review"])
-            if self.messy:
-                if a.tag == "stale_crm_verbal":
-                    stage = "Verbal Commitment"
-                    self.note("CRM stage later than the evidence supports")
-                if a.tag == "stale_crm_proposal":
-                    stage = "Proposal / RFP"
-                    self.note("CRM stage later than the evidence supports")
-                if rng.random() < self.mess["lead_source_after_the_fact_share"]:
-                    lead_source = rng.choice(["Website", "Webinar", "Other", ""])
-                    self.note("Lead source filled in after the fact")
-                if reason and rng.random() < self.mess["missing_loss_reason_share"]:
-                    reason = ""
-                    self.note("Missing loss reason")
-                if rng.random() < self.mess["missing_amount_share"]:
-                    amount = None
-                    self.note("Missing deal amount")
-            rows.append({"opportunity_id": f"006D{index:05d}", "crm_account_id": a.crm_id,
-                         "opportunity_name": f"{a.name} - AI governance assessment",
-                         "service_line": service_line,
-                         "amount_usd": "" if amount is None else amount, "stage": stage,
-                         "lead_source": lead_source, "status": status, "loss_reason": reason,
-                         "created_date": self.fmt_crm_date(created),
-                         "expected_close_date": self.fmt_crm_date(expected),
-                         "closed_date": self.fmt_crm_date(closed) if closed else "",
-                         "_truth": {**self.truth(a.account_id, kind="opportunity"), "true_value": a.value_usd or ""}})
-        return rows
-
-    def crm_activities(self) -> list[dict]:
-        rng, rows, w = self.rng, [], self.w
-        events = self.events_on("crm")
-        if self.messy:   # the CRM also logs many calendar meetings: the classic duplicate
-            for e in self.events_on("calendar"):
-                if e.extra.get("status") == "held" and rng.random() < self.mess["crm_logs_calendar_meetings_share"]:
-                    events.append(e)
-                    self.note("Meeting logged in both the calendar and the CRM")
-            events.sort(key=lambda e: (e.when, e.event_id))
-        for index, e in enumerate(events, start=1):
-            a = self.accounts[e.account_id]
-            person = self.people.get(e.person_id)
-            crm_account = a.crm_id
-            if self.messy and a.crm_dup_id and rng.random() < 0.3:
-                crm_account = a.crm_dup_id
-                self.note("Activity logged under a duplicate CRM company")
-            contact_id = person.crm_contact_id if person and person.crm_contact_id else ""
-            activity = e.extra.get("activity") or e.extra.get("category", "Call")
-            subject = e.extra.get("subject") or f"{activity} - {a.name}"
-            if self.messy and rng.random() < 0.5:
-                subject = shorthand(subject)
-            rows.append({"activity_id": f"00T{index:06d}", "crm_account_id": crm_account, "crm_contact_id": contact_id,
-                         "activity_date": self.fmt_crm_date(e.when.date()), "activity_type": activity,
-                         "subject": subject, "owner": a.owner,
-                         "_truth": self.truth(a.account_id, e.person_id, [e.event_id], e.kind)})
-        return rows
-
-    def meetings(self) -> list[dict]:
-        rng, rows = self.rng, []
-        for index, e in enumerate(self.events_on("calendar"), start=1):
-            a = self.accounts[e.account_id]
-            attendees = [self.people[pid] for pid in e.extra.get("attendees", [])]
-            emails = [self.email_for(p) for p in attendees]
-            # ABC Corp is the design document's worked example, so its calendar is kept intact.
-            if self.messy and a.account_id != "ACC-001" and rng.random() < self.mess["calendar_missing_attendees_share"]:
-                emails = []
-                self.note("Calendar entry with no outside attendees")
-            internal = OWNER_EMAIL[a.owner]
-            offset = "-04:00" if 3 <= e.when.month <= 10 else "-05:00"
-            local = e.when.replace(tzinfo=None) - timedelta(hours=4 if offset == "-04:00" else 5)
-            rows.append({"meeting_id": f"MTG-{index:05d}", "start_time": local.strftime("%Y-%m-%dT%H:%M:%S") + offset,
-                         "subject": e.extra.get("subject", ""), "organizer": internal,
-                         "attendees": ";".join([internal] + emails),
-                         "status": e.extra.get("status", "held"), "category": e.extra.get("category", ""),
-                         "_truth": self.truth(a.account_id, e.person_id, [e.event_id], e.kind)})
-        return rows
-
-    def meeting_notes(self) -> list[dict]:
-        """Group the sentences partners wrote into notes, one per account, day and author."""
-        rng, w = self.rng, self.w
-        groups: dict[tuple, list[Event]] = defaultdict(list)
-        for e in self.events_on("notes"):
-            groups[(e.account_id, e.when.date())].append(e)
-        rows = []
-        nicknames = {"ABC Corp": "ABC", "Harborline Insurance": "Harborline", "Meridian Health": "Meridian"}
-        for index, ((account_id, day), events) in enumerate(sorted(groups.items()), start=1):
-            a = self.accounts[account_id]
-            first_person = self.people.get(events[0].person_id)
-            text = " ".join(e.sentence for e in events if e.sentence)
-            if self.base.random() < 0.5:
-                text += " " + self.base.choice(["Good discussion overall.", "Next step: send a recap.",
-                                                "Will follow up next week.", "Owner to update the CRM."])
-            note_type = self.base.choice(["Partner note", "Call note", "Email thread"])
-            note_date, crm_account, company, contact = day.isoformat(), a.crm_id, a.name, ""
-            if first_person and self.base.random() < 0.6:
-                contact = first_person.email
-            if self.messy:
-                if account_id in self.probable_only:
-                    crm_account, contact = "", ""
-                    self.note("Note linked only by company name")
-                elif rng.random() < self.mess["note_missing_account_share"]:
-                    crm_account = ""
-                    self.note("Note not attached to a CRM record")
-                    if rng.random() < self.mess["note_nickname_share"]:
-                        company = nicknames.get(a.name, a.name.split()[0])
-                        self.note("Company nickname in a note")
-                roll = rng.random()
-                if roll < self.mess["note_missing_date_share"]:
-                    note_date = ""
-                    self.note("Note with no date")
-                elif roll < self.mess["note_missing_date_share"] + self.mess["note_unreadable_date_share"]:
-                    note_date = rng.choice(["next Tues", "Q3", "after the board mtg", f"{day.month}/{day.day}"])
-                    self.note("Note with an unreadable date")
-                elif roll < 0.3:
-                    note_date = day.strftime("%b %d, %Y").replace(" 0", " ")
-            rows.append({"note_id": f"NOTE-{index:04d}", "note_date": note_date,
-                         "author": a.owner, "note_type": note_type,
-                         "crm_account_id": crm_account, "company": company, "contact_email": contact, "text": text,
-                         "_truth": self.truth(account_id, events[0].person_id, [e.event_id for e in events], "note")})
-        return rows
-
-    # -- marketing systems -------------------------------------------------------
-    def email_events(self) -> list[dict]:
-        rng, rows = self.rng, []
-        events = self.events_on("email")
-        extra_rows = []
-        for e in events:
-            person = self.people.get(e.person_id)
-            kind = {"outreach_sent": "sent", "email_opened": "opened", "email_replied": "replied",
-                    "need_identified": "replied", "negative_reply": "replied", "unsubscribed": "unsubscribed"}[e.kind]
-            reply = e.extra.get("reply_text", "") if kind == "replied" else ""
-            rows.append((e.when, kind, person, e.campaign_id, reply, self.truth(e.account_id, e.person_id, [e.event_id], e.kind)))
-            if self.messy and kind == "sent" and rng.random() < self.mess["machine_open_share"]:
-                extra_rows.append((e.when + timedelta(seconds=rng.randint(2, 40)), "opened", person, e.campaign_id, "",
-                                   self.truth(e.account_id, e.person_id, [e.event_id], "machine open")))
-                self.note("Email open made by a mail app, not a person")
-        rows += extra_rows
-        rows.sort(key=lambda r: (r[0], r[1]))
-        out = []
-        unreadable = set()
-        if self.messy:
-            unreadable = set(rng.sample(range(len(rows)), self.mess["unreadable_timestamps"] // 2))
-            self.note("Unreadable timestamp", len(unreadable))
-        for index, (when, kind, person, campaign, reply, truth) in enumerate(rows, start=1):
-            stamp = str(int(when.timestamp())) if self.messy else iso_z(when)
-            if index - 1 in unreadable:
-                stamp = rng.choice(["#VALUE!", "0", "N/A"])
-            out.append({"event_id": f"EM-{index:06d}", "event_time": stamp, "recipient_email": self.email_for(person),
-                        "campaign_id": campaign or "", "event_type": kind, "reply_text": reply, "_truth": truth})
-        return self.repeat_rows(out, self.mess["repeated_rows"] // 2)
-
-    def web_visits(self) -> list[dict]:
-        rng, w = self.rng, self.w
-        rows = []
-        for e in self.events_on("web"):
-            a = self.accounts[e.account_id]
-            person = self.people.get(e.person_id)
-            company, domain = a.name, a.domain
-            if self.messy and e.kind == "website_visit" and rng.random() < self.mess["web_wrong_company_share"]:
-                company, domain = rng.choice(NETWORK_GUESSES), ""
-                self.note("Website visitor's company guessed wrong")
-            elif self.messy and e.kind == "website_visit" and rng.random() < 0.25:
-                domain = ""
-            action = "download" if e.kind == "content_downloaded" else "page_view"
-            rows.append({"when": e.when, "visitor_company": company, "visitor_domain": domain,
-                         "form_email": self.email_for(person) if action == "download" else "",
-                         "action": action, "asset": e.extra.get("asset", ""), "page": e.extra.get("page", "/"),
-                         "utm_campaign": e.campaign_id if e.campaign_id in {"CMP-12", "CMP-02"} else "",
-                         "_truth": self.truth(a.account_id, e.person_id, [e.event_id], e.kind)})
-        # Anonymous traffic: the same in both copies, because nobody can identify it.
-        noise = random.Random(w_seed(w) + 21)
-        for _ in range(900):
-            day = plus(w.launch, noise.randint(0, (w.end - w.launch).days))
-            rows.append({"when": at(day, noise.randint(0, 23), noise.randint(0, 59)), "visitor_company": "",
-                         "visitor_domain": "", "form_email": "", "action": "page_view", "asset": "",
-                         "page": noise.choice(["/", "/insights/ai-controls", "/careers", "/services/ai-assurance"]),
-                         "utm_campaign": "CMP-12" if noise.random() < 0.15 and day.year == 2025 else "",
-                         "_truth": self.truth(kind="anonymous visit")})
-        rows.sort(key=lambda r: (r["when"], r["visitor_company"]))
-        out = []
-        for index, r in enumerate(rows, start=1):
-            when = r.pop("when")
-            out.append({"visit_id": f"WV-{index:06d}", "visit_time": iso_z(when), **r})
-        if self.messy:
-            for index in rng.sample(range(len(out)), self.mess["unreadable_timestamps"] // 2):
-                out[index]["visit_time"] = rng.choice(["", "1970-01-01T00:00:00Z"])
-                self.note("Unreadable timestamp")
-        return self.repeat_rows(out, self.mess["repeated_rows"] // 2)
-
-    def event_attendance(self) -> list[dict]:
-        rng, rows = self.rng, []
-        typed = {"ABC Corp": ["ABC Corporation", "abc corp", "ABC Corp Ltd"],
-                 "Harborline Insurance": ["Harbourline", "Harborline Ins."],
-                 "Summit Financial Group": ["Summit Financial"], "Meridian Health": ["Meridian Health", "Meridian"]}
-        for index, e in enumerate(self.events_on("events"), start=1):
-            a = self.accounts[e.account_id]
-            person = self.people.get(e.person_id)
-            status = {"webinar_registered": "registered", "webinar_attended": "attended",
-                      "webinar_no_show": "no-show", "event_attended": "attended",
-                      "conference_conversation": "attended"}[e.kind]
-            day = e.when.date()
-            company, email = a.name, self.email_for(person)
-            exported = day
-            if self.messy:
-                exported = plus(day, rng.randint(*self.mess["event_late_days"]))
-                if rng.random() < self.mess["event_typed_company_share"]:
-                    company = rng.choice(typed.get(a.name, [a.name.lower(), a.name.replace(" ", "  "), a.name.split()[0] + " " + a.name.split()[-1][:3] + "."]))
-                    self.note("Company name typed by the attendee")
-                if a.account_id in self.probable_only or rng.random() < self.mess["event_missing_email_share"]:
-                    email = ""
-                    self.note("Attendee with no email")
-            rows.append({"registration_id": f"REG-{index:05d}", "event_name": e.extra.get("event_name", ""),
-                         "event_type": e.extra.get("event_type", ""),
-                         "event_date": day_first(day) if self.messy else day.isoformat(),
-                         "campaign_id": e.campaign_id or "", "registrant_name": person.name if person else "",
-                         "email": email, "company": company, "job_title": person.title if person else "",
-                         "status": status, "exported_at": exported.isoformat(),
-                         "_truth": self.truth(a.account_id, e.person_id, [e.event_id], e.kind)})
-        if self.messy:
-            self.note("Event data arriving 5 to 9 days late", len(rows))
-        return rows
-
-    def partner_referrals(self) -> list[dict]:
-        rows = []
-        for index, e in enumerate(self.events_on("referrals"), start=1):
-            a = self.accounts[e.account_id]
-            person = self.people.get(e.person_id)
-            day = e.when.date()
-            rows.append({"referral_id": f"REF-{index:03d}", "partner_name": e.extra.get("partner", ""),
-                         "referral_date": day.strftime("%B %d, %Y").replace(" 0", " ") if self.messy else day.isoformat(),
-                         "company_name": a.name, "company_website": "" if self.messy else a.domain,
-                         "contact_name": person.name if person else "", "contact_title": person.title if person else "",
-                         "contact_email": "" if self.messy else (person.email if person else ""),
-                         "stated_need": e.extra.get("stated_need", ""), "client_agreed": e.extra.get("consent", "Y"),
-                         "_truth": self.truth(a.account_id, e.person_id, [e.event_id], e.kind)})
-        if self.messy:
-            self.note("Referral reported by company name only", len(rows))
-        return rows
-
-    def external_signals(self) -> list[dict]:
-        rows = []
-        for index, e in enumerate(self.events_on("external"), start=1):
-            a = self.accounts[e.account_id]
-            rows.append({"id": f"EXT-{index:04d}", "date": e.when.date().isoformat(), "company_name": a.name,
-                         "company_website": "" if self.messy else a.domain,
-                         "kind": "news" if e.kind == "news_trigger" else "job posting",
-                         "headline": e.extra.get("headline", ""),
-                         "_truth": self.truth(a.account_id, None, [e.event_id], e.kind)})
-        if self.messy:   # noise: news about companies that are not on the target list
-            for index in range(8):
-                rows.append({"id": f"EXT-9{index:03d}", "date": plus(self.w.launch, 30 * index + 11).isoformat(),
-                             "company_name": self.rng.choice(["Meridian Logistics", "Summit Retail", "Granite Foods",
-                                                              "ABC Supply"]),
-                             "company_website": "", "kind": "news",
-                             "headline": "Company announces new AI program",
-                             "_truth": self.truth(kind="noise")})
-                self.note("News about a company that is not a target")
-        return rows
-
-    def linkedin_ads(self) -> list[dict]:
-        rows = []
-        grouped: dict[tuple, list[Event]] = defaultdict(list)
-        for e in self.events_on("linkedin"):
-            grouped[(e.when.strftime("%Y-%m"), e.account_id)].append(e)
-        official = {"ABC Corp": "ABC Corp Ltd", "Harborline Insurance": "Harborline Insurance Company"}
-        for (month, account_id), events in sorted(grouped.items()):
-            a = self.accounts[account_id]
-            shown = [e for e in events if e.kind == "ad_shown"]
-            engaged = [e for e in events if e.kind == "linkedin_engagement"]
-            impressions = sum(e.extra.get("impressions", 0) for e in shown)
-            clicks = sum(e.extra.get("clicks", 0) for e in shown)
-            rows.append({"report_month": month, "campaign_id": "CMP-07",
-                         "company_name": official.get(a.name, a.name) if self.messy else a.name,
-                         "company_website": "" if self.messy else a.domain,
-                         "impressions": impressions, "clicks": clicks, "engagements": len(engaged),
-                         "_truth": self.truth(a.account_id, None, [e.event_id for e in events], "linkedin month")})
-        return rows
-
-    # -- utilities ---------------------------------------------------------------
-    def repeat_rows(self, rows: list[dict], n: int) -> list[dict]:
-        """The same row exported twice, as real exports sometimes do."""
-        if not self.messy or not rows:
-            return rows
-        for index in sorted(self.rng.sample(range(len(rows)), n), reverse=True):
-            copy = dict(rows[index])
-            copy["_truth"] = {**copy["_truth"], "kind": "repeated row"}
-            rows.insert(index + 1, copy)
-            self.note("The same row exported twice")
-        return rows
-
-    def render_all(self) -> dict[str, list[dict]]:
-        return {
-            "target_accounts.csv": self.target_accounts(),
-            "campaigns.csv": self.campaigns(),
-            "marketing_spend.csv": self.marketing_spend(),
-            "crm_accounts.csv": self.crm_accounts(),
-            "crm_contacts.csv": self.crm_contacts(),
-            "crm_opportunities.csv": self.crm_opportunities(),
-            "crm_activities.csv": self.crm_activities(),
-            "meetings.csv": self.meetings(),
-            "meeting_notes.jsonl": self.meeting_notes(),
-            "email_events.csv": self.email_events(),
-            "web_visits.csv": self.web_visits(),
-            "event_attendance.csv": self.event_attendance(),
-            "partner_referrals.csv": self.partner_referrals(),
-            "external_signals.json": self.external_signals(),
-            "linkedin_ads.csv": self.linkedin_ads(),
+def _apply_mess(tables: dict, companies: list[Company]) -> None:
+    # Late event lists, 5 to 9 days.
+    for row in tables["event_attendance.csv"]:
+        token = row["event_id"].encode()
+        delay = 5 + (int(hashlib.sha256(token).hexdigest(), 16) % 5)
+        row["received_at"] = add_days(row["occurred_at"], delay)
+    # Client status written many ways.
+    for index, row in enumerate(tables["target_accounts.csv"]):
+        rel = {"Current": "current", "Former": "former", "New": "new"}[row["client_status"]]
+        row["client_status"] = STATUS_VARIANTS[rel][index % len(STATUS_VARIANTS[rel])]
+    # Duplicate a slice of email rows.
+    extras = []
+    for row in tables["email_events.csv"][:40]:
+        copy = dict(row)
+        copy["event_id"] = row["event_id"] + "-DUP"
+        extras.append(copy)
+    tables["email_events.csv"].extend(extras)
+    # Bot opens sprinkled on top of the planted Botopen row.
+    for index, row in enumerate(tables["email_events.csv"][:25]):
+        if row.get("event_type") == "open":
+            row["is_bot"] = "1"
+            row["user_agent"] = "GoogleImageProxy"
+    # Personal and ISP rows that should stay unmatched.
+    tables["email_events.csv"].append(
+        {
+            "event_id": "EM-PERSONAL",
+            "company_name": "",
+            "email": "sam.rivera@gmail.com",
+            "person_name": "Sam Rivera",
+            "event_type": "open",
+            "occurred_at": "2025-05-16",
+            "received_at": "2025-05-16",
+            "program_id": "email_outreach",
+            "is_bot": "0",
+            "user_agent": "Gmail",
+            "opportunity_id": "",
         }
+    )
+    tables["web_visits.csv"].append(
+        {
+            "visit_id": "WEB-ISP",
+            "company_name": "",
+            "domain": "",
+            "occurred_at": "2025-05-17",
+            "received_at": "2025-05-17",
+            "program_id": "website",
+            "referrer": "",
+            "page": "/",
+        }
+    )
+    tables["email_events.csv"].append(
+        {
+            "event_id": "EM-ISP",
+            "company_name": "",
+            "email": "pat.lee@comcast.net",
+            "person_name": "Pat Lee",
+            "event_type": "click",
+            "occurred_at": "2025-05-18",
+            "received_at": "2025-05-18",
+            "program_id": "email_outreach",
+            "is_bot": "0",
+            "user_agent": "Outlook",
+            "opportunity_id": "",
+        }
+    )
+    # Unknown company visits.
+    for index in range(40):
+        tables["web_visits.csv"].append(
+            {
+                "visit_id": f"WEB-UNK-{index}",
+                "company_name": "",
+                "domain": "",
+                "occurred_at": "2025-06-16",
+                "received_at": "2025-06-16",
+                "program_id": "website",
+                "referrer": "https://www.google.com/",
+                "page": "/insights",
+            }
+        )
+    # A near miss that should sit in the review queue, not a link.
+    tables["web_visits.csv"].append(
+        {
+            "visit_id": "WEB-REVIEW",
+            "company_name": "Oldwick Mut",
+            "domain": "",
+            "occurred_at": "2025-09-12",
+            "received_at": "2025-09-12",
+            "program_id": "website",
+            "referrer": "https://www.google.com/",
+            "page": "/",
+        }
+    )
 
 
-def w_seed(w: World) -> int:
-    return int(w.sc["seed"])
-
-
-def shorthand(subject: str) -> str:
-    """How people really type CRM subjects."""
-    for long, short in [("meeting", "mtg"), ("Meeting", "Mtg"), ("discovery", "disc."), ("proposal", "prop."),
-                        ("Proposal", "Prop."), ("with", "w/"), ("Calder Hollis", "CH"), ("call", "call")]:
-        subject = subject.replace(long, short)
-    return subject
-
-
-# ----------------------------------------------------------------------------
-# Writing files and the answer key
-# ----------------------------------------------------------------------------
-
-def write_files(folder: Path, files: dict[str, list[dict]]) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, rows in files.items():
-        clean_rows = [{k: v for k, v in r.items() if k != "_truth"} for r in rows]
-        path = folder / name
-        if name.endswith(".csv"):
-            with path.open("w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(clean_rows[0].keys()))
-                writer.writeheader()
-                writer.writerows(clean_rows)
-        elif name.endswith(".jsonl"):
-            with path.open("w", encoding="utf-8") as handle:
-                for row in clean_rows:
-                    handle.write(json.dumps(row) + "\n")
-        else:
-            path.write_text(json.dumps(clean_rows, indent=2), encoding="utf-8")
-
-
-def write_answer_key(folder: Path, w: World, clean: dict, messy: dict, mess_counts: Counter) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-    review_points = config.review_points()
-    meaningful = defaultdict(list)
-    for e in w.events:
-        if e.kind in MEANINGFUL_KINDS:
-            meaningful[e.account_id].append(e.when.date())
-
-    with (folder / "accounts_truth.csv").open("w", newline="", encoding="utf-8") as handle:
-        fields = ["account_id", "company_name", "domain", "tier", "existing_relationship", "final_position",
-                  "lost_at", "loss_reason", "journey", "tag", "roundtable_attendee", "technology_referral",
-                  "partner_introduction", "rfp_led", "linkedin_ads_shown", "deal_value_usd"]
-        fields += [f"{step}_date" for step in ["A", "I", "Q", "C", "P", "V", "S", "L"]]
-        fields += [f"stage_{d}" for d, _ in review_points]
+def _write_key(folder: Path, book: Book, companies: list[Company]) -> None:
+    with (folder / "companies.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["account_id", "account_name", "journey", "outcome", "relationship", "tier", "on_target_list", "progressed", "story"])
+        writer.writeheader()
+        for co in companies:
+            writer.writerow(
+                {
+                    "account_id": co.account_id,
+                    "account_name": co.name,
+                    "journey": co.journey,
+                    "outcome": co.outcome,
+                    "relationship": co.relationship,
+                    "tier": co.tier,
+                    "on_target_list": int(co.on_list),
+                    "progressed": int(co.progressed),
+                    "story": co.story,
+                }
+            )
+    with (folder / "expected_assessments.csv").open("w", newline="", encoding="utf-8") as handle:
+        fields = ["account_name", "review_date", "stage", "trend", "confidence", "attention", "action_id"]
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        for a in w.accounts:
-            row = {"account_id": a.account_id, "company_name": a.name, "domain": a.domain, "tier": a.tier,
-                   "existing_relationship": a.relationship, "final_position": a.position,
-                   "lost_at": a.lost_at or "", "loss_reason": a.loss_reason or "", "journey": a.journey,
-                   "tag": a.tag or "", "roundtable_attendee": int(a.roundtable), "technology_referral": a.referral,
-                   "partner_introduction": int(a.intro), "rfp_led": int(a.rfp_led),
-                   "linkedin_ads_shown": int(a.linkedin), "deal_value_usd": a.value_usd or ""}
-            for step in ["A", "I", "Q", "C", "P", "V", "S", "L"]:
-                row[f"{step}_date"] = a.plan[step].isoformat() if a.plan.get(step) else ""
-            for d, _ in review_points:
-                row[f"stage_{d}"] = true_stage(w, a, date.fromisoformat(d), meaningful)
-            writer.writerow(row)
-
-    with (folder / "people_truth.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["person_id", "account_id", "name", "email", "title", "role",
-                                                    "crm_contact_id"])
+        for row in book.expected:
+            writer.writerow({key: row.get(key, "") for key in fields})
+    with (folder / "notes_truth.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["note_id", "category", "signal", "account_name"])
         writer.writeheader()
-        for people in w.people.values():
-            for p in people:
-                writer.writerow({"person_id": p.person_id, "account_id": p.account_id, "name": p.name,
-                                 "email": p.email, "title": p.title, "role": p.role,
-                                 "crm_contact_id": p.crm_contact_id or ""})
-
-    for variant, files in [("messy", messy), ("clean", clean)]:
-        with (folder / f"record_truth_{variant}.csv").open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=["file", "source_row", "account_id", "person_id",
-                                                        "event_ids", "kind"])
-            writer.writeheader()
-            for name, rows in files.items():
-                for index, row in enumerate(rows, start=1):
-                    t = row["_truth"]
-                    writer.writerow({"file": name, "source_row": index, "account_id": t["account_id"],
-                                     "person_id": t["person_id"], "event_ids": t["event_ids"], "kind": t["kind"]})
-
-    with (folder / "note_facts.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["event_id", "account_id", "date", "fact", "sentence",
-                                                    "known_phrasing"])
-        writer.writeheader()
-        for e in sorted(w.events, key=lambda e: e.when):
-            if "notes" in e.channels and e.sentence:
-                writer.writerow({"event_id": e.event_id, "account_id": e.account_id, "date": e.when.date().isoformat(),
-                                 "fact": e.kind, "sentence": e.sentence, "known_phrasing": int(e.recognized)})
-
-    true_spend = defaultdict(int)
-    for row in clean["marketing_spend.csv"]:
-        true_spend[row["_truth"]["campaign_id"]] += row["_truth"]["amount"]
-    planted = {
-        "note": "Patterns planted on purpose. The system never reads this file.",
-        "real_effects": {
-            "roundtables": {
-                "campaign": "CMP-03", "signal_type": "event_attended",
-                "accounts": [a.account_id for a in w.accounts if a.roundtable],
-                "expected": "Association or better in the advanced-versus-not comparison"},
-            "technology_partner_referrals": {
-                "campaign": "CMP-06", "signal_type": "tech_partner_referral",
-                "accounts": [a.account_id for a in w.accounts if a.referral == "accepted"],
-                "declined": [a.account_id for a in w.accounts if a.referral == "declined"],
-                "expected": "Association or better in the advanced-versus-not comparison"},
-        },
-        "traps": {
-            "report_after_progress": {"campaign": "CMP-02", "signal_type": "content_downloaded",
-                                      "expected": "Never a Consistent pattern: most downloads come after progress"},
-            "current_clients_buy_anyway": {"campaign": "CMP-01", "signal_type": "webinar_attended",
-                                           "expected": "Never a Consistent pattern: the difference disappears within current clients and new relationships"},
-            "linkedin_ads_change_nothing": {"campaign": "CMP-07", "signal_type": "ad_shown",
-                                            "expected": "Budget verdict Reduce or Stop"},
-        },
-        "true_spend_by_campaign": dict(sorted(true_spend.items())),
-    }
-    (folder / "planted_patterns.yaml").write_text(yaml.safe_dump(planted, sort_keys=False), encoding="utf-8")
-
+        writer.writerows(book.notes_truth)
+    checklist = [
+        "duplicate email rows",
+        "event lists received 5 to 9 days late",
+        "client status written many ways",
+        "bot or mail-app opens",
+        "personal email left unmatched",
+        "internet provider email left unmatched",
+        "fuzzy company name kept as a probable match",
+        "near-miss name left for review",
+        "website visits with no company",
+        "loss with no reason",
+        "stale CRM contact",
+    ]
     with (folder / "mess_checklist.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["kind_of_mess", "rows_affected"])
-        for kind, count in sorted(mess_counts.items()):
-            writer.writerow([kind, count])
+        writer = csv.DictWriter(handle, fieldnames=["issue"])
+        writer.writeheader()
+        for item in checklist:
+            writer.writerow({"issue": item})
 
 
-# ----------------------------------------------------------------------------
-# Main
-# ----------------------------------------------------------------------------
-
-def build_world(scenario: dict | None = None) -> World:
-    w = World(scenario or config.scenario())
-    make_accounts(w)
-    assign_planted_flags(w)
-    assign_positions(w)
-    plan_journeys(w)
-    for a in w.accounts:
-        journey_events(w, a)
-    marketing_events(w)
-    w.events = [e for e in w.events if e.when.date() <= w.end]
-    return w
-
-
-def generate(out_dir: Path | None = None, scenario: dict | None = None, quiet: bool = False) -> dict:
-    """Build the scenario and write raw, clean and answer-key folders. Returns a summary."""
-    data_dir = Path(out_dir) if out_dir else config.PROJECT_ROOT / "data"
-    w = build_world(scenario)
-    clean_files = Renderer(w, messy=False).render_all()
-    messy_renderer = Renderer(w, messy=True)
-    messy_files = messy_renderer.render_all()
-    write_files(data_dir / "clean", clean_files)
-    write_files(data_dir / "raw", messy_files)
-    write_answer_key(data_dir / "answer_key", w, clean_files, messy_files, messy_renderer.counter)
-    positions = Counter(a.position for a in w.accounts)
-    summary = {
-        "accounts": len(w.accounts),
-        "people": sum(len(v) for v in w.people.values()),
-        "events": len(w.events),
-        "positions": dict(positions),
-        "signed_by_goal_date": sum(1 for a in w.accounts if a.plan.get("S") and a.plan["S"] <= w.goal),
-        "rows_messy": {name: len(rows) for name, rows in messy_files.items()},
-        "rows_clean": {name: len(rows) for name, rows in clean_files.items()},
-        "mess": dict(messy_renderer.counter),
-        "spend_total": sum(r["_truth"]["amount"] for r in clean_files["marketing_spend.csv"]),
-    }
-    if not quiet:
-        print_summary(summary, data_dir)
-    return summary
-
-
-def print_summary(summary: dict, data_dir: Path) -> None:
-    print("Synthetic scenario written.")
-    print(f"  {summary['accounts']} target accounts, {summary['people']} people, {summary['events']} true events")
-    print(f"  Marketing spend: ${summary['spend_total']:,}")
-    print(f"  Signed by the 18-month goal date: {summary['signed_by_goal_date']}")
-    print("  Where the accounts end up:")
-    for position, count in sorted(summary["positions"].items(), key=lambda kv: -kv[1]):
-        print(f"    {position:22s} {count}")
-    print(f"  Raw files in {data_dir / 'raw'} (rows, messy / clean):")
-    for name, count in summary["rows_messy"].items():
-        print(f"    {name:26s} {count:6d} / {summary['rows_clean'][name]}")
-    print(f"  Kinds of mess added: {len(summary['mess'])} (full list in data/answer_key/mess_checklist.csv)")
-
-
-def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Generate the synthetic Calder Hollis dataset.")
-    parser.add_argument("--out", help="folder to write into (default: the project's data folder)")
-    args = parser.parse_args(argv)
-    generate(Path(args.out) if args.out else None)
+def main() -> None:
+    generate()
 
 
 if __name__ == "__main__":

@@ -1,421 +1,405 @@
-"""Won-versus-lost comparisons, five credit conventions, and a budget verdict for every program.
+"""Program comparisons. Association, not proof. Increase only on a consistent pattern."""
 
-Every comparison asks the same plain question in counts: of the accounts that had
-an activity, how many progressed, and of those that did not, how many progressed?
-Five rules keep the answers honest (see config/budget_rules.yaml):
-
-  1. Like with like: "Advanced vs not" compares accounts that reached Aware or
-     later; "Signed vs lost" compares closed accounts that reached Proposal / RFP.
-  2. Counts, not percentages: "19 of 22 ... ; 33 of 78 ...".
-  3. Timing: a pattern is consistent only if the activity came before the progress.
-  4. Current clients are split out, because they buy more often anyway.
-  5. Chance check: Fisher's exact test flags differences chance could easily produce.
-
-None of this proves that marketing caused a sale. Proof needs a comparison group
-that was deliberately not exposed, which this data does not have.
-"""
 from __future__ import annotations
 
-import json
 import math
-import sqlite3
-import statistics
-from collections import defaultdict
 
-from . import config, db
-from . import timeline as tl
-from .clean import to_datetime
-from .stages import rank
-from .text import money, plural
+from calder_abm.config_loader import funnel_rank, load_all
+from calder_abm.db import insert_many
+from calder_abm.util import loads
 
-CURRENT = "Current client, other services"
-OUR_ACTIONS = {"outreach_sent", "ad_shown"}
-ACTIVITY_SIGNALS = ["event_attended", "tech_partner_referral", "webinar_attended", "content_downloaded",
-                    "conference_conversation", "personal_introduction", "informal_conversation",
-                    "email_replied", "linkedin_engagement", "webinar_registered", "ad_shown"]
-
-
-def fisher_two_sided(a: int, b: int, c: int, d: int) -> float:
-    """Fisher's exact test for the 2x2 table [[a, b], [c, d]]."""
-    row1, row2, col1, n = a + b, c + d, a + c, a + b + c + d
-
-    def p(x):
-        return math.comb(row1, x) * math.comb(row2, col1 - x) / math.comb(n, col1)
-
-    observed = p(a)
-    low, high = max(0, col1 - row2), min(row1, col1)
-    return min(1.0, sum(p(x) for x in range(low, high + 1) if p(x) <= observed * (1 + 1e-9)))
+IGNORED_TOUCHES = {
+    "email_open_bot",
+    "crm_stage_claim",
+    "news_mention",
+    "job_posting",
+    "billing_history",
+    "acceptance_opened",
+    "acceptance_cleared",
+    "acceptance_held",
+    "conflict_opened",
+    "conflict_cleared",
+    "conflict_open",
+    "independence_opened",
+    "independence_cleared",
+    "independence_blocked",
+}
 
 
-def rate(part: int, whole: int) -> float:
-    return part / whole if whole else 0.0
+def fisher_exact(a: int, b: int, c: int, d: int) -> float:
+    """Two-sided Fisher's exact test. a,b are the touched row; c,d the other row."""
+    if min(a, b, c, d) < 0:
+        return 1.0
+    n = a + b + c + d
+    row1 = a + b
+    col1 = a + c
+    if n == 0 or math.comb(n, col1) == 0:
+        return 1.0
+
+    def prob(k: int) -> float:
+        if k < 0 or k > row1 or (col1 - k) < 0 or (col1 - k) > (n - row1):
+            return 0.0
+        return math.comb(row1, k) * math.comb(n - row1, col1 - k) / math.comb(n, col1)
+
+    observed = prob(a)
+    total = 0.0
+    low = max(0, col1 - (n - row1))
+    high = min(row1, col1)
+    for k in range(low, high + 1):
+        pk = prob(k)
+        if pk <= observed + 1e-12:
+            total += pk
+    return min(1.0, total)
 
 
-def counts_text(kind: str, label: str, outcome: str, counts: tuple[int, int, int, int]) -> str:
-    """'Of 22 accounts reached by X, 22 moved into the pipeline; of the 78 not reached, 29 did.'"""
-    a, at, b, bt = counts
-    others = "without one" if kind == "signal type" else "not reached"
-    return f"Of {plural(at, 'account')} {label}, {a} {outcome}; of the {bt} {others}, {b} did."
+def run(conn, review: str) -> None:
+    cfg = load_all()
+    rules = cfg["budget_rules"]
+    min_n = int(rules["min_companies_per_side"])
+    min_gap = float(rules["min_gap_points"])
+    alpha = float(rules["fisher_alpha"])
+    programs = [dict(row) for row in conn.execute("SELECT * FROM programs")]
+    accounts = [dict(row) for row in conn.execute("SELECT * FROM accounts")]
+    assessments = {
+        row["account_id"]: dict(row)
+        for row in conn.execute("SELECT * FROM account_assessments WHERE review_date = ?", (review,))
+    }
+    history = {}
+    for row in conn.execute("SELECT * FROM stage_history WHERE review_date = ?", (review,)):
+        history.setdefault(row["account_id"], []).append(dict(row))
+    signals = [dict(row) for row in conn.execute("SELECT * FROM signals WHERE account_id IS NOT NULL")]
+    by_account: dict[str, list] = {}
+    for row in signals:
+        by_account.setdefault(row["account_id"], []).append(row)
 
-
-def evidence_level(with_prog, with_total, without_prog, without_total, before, segments,
-                   chance: bool = False) -> tuple[str, int | None]:
-    """(level, came_before_progress) from the counts."""
-    rules = config.budget_rules()["comparisons"]
-    minimum, gap = int(rules["min_accounts_per_side"]), float(rules["min_difference_pct_points"]) / 100
-    if with_total < minimum or without_total < minimum:
-        return "Insufficient evidence", None
-    difference = rate(with_prog, with_total) - rate(without_prog, without_total)
-    if abs(difference) < gap:
-        return "No clear difference", None
-    if difference < 0:
-        return "Association", None
-    b_with, b_with_total, b_without, b_without_total = before
-    came_before = int(b_with_total >= minimum and b_without_total >= minimum
-                      and rate(b_with, b_with_total) - rate(b_without, b_without_total) >= gap)
-    checkable = [s for s in segments if s[1] >= minimum and s[3] >= minimum]
-    holds = len(checkable) == len(segments) == 2 and all(rate(s[0], s[1]) - rate(s[2], s[3]) >= gap for s in checkable)
-    if came_before and holds and not chance:
-        return "Consistent pattern", 1
-    return "Association", came_before
-
-
-class Comparer:
-    def __init__(self, as_of: str, accounts: dict, visible: dict, results: dict, campaigns: dict):
-        self.as_of, self.accounts, self.visible, self.results, self.campaigns = as_of, accounts, visible, results, campaigns
-        self.end = to_datetime(f"{as_of}T23:59:59Z")
-        self.progress_date = {}
-        for a, item in results.items():
-            r = item["result"]
-            dates = [d for stage, d in r.reached.items() if rank(stage) >= rank("Qualified Lead")]
-            self.progress_date[a] = min(dates) if dates else None
-
-    def activity_dates(self, kind: str, key: str) -> dict[str, list]:
-        out = defaultdict(list)
-        for a, items in self.visible.items():
-            for s in items:
-                cid = s.get("campaign_id")
-                if kind == "campaign" and cid == key:
-                    out[a].append(to_datetime(s["occurred_at"]))
-                elif kind == "channel" and cid in self.campaigns and self.campaigns[cid]["channel"] == key:
-                    out[a].append(to_datetime(s["occurred_at"]))
-                elif kind == "signal type" and s["signal_type"] == key:
-                    out[a].append(to_datetime(s["occurred_at"]))
-        return out
-
-    def segment(self, account_id: str) -> str | None:
-        """Current clients, or new relationships (prospects and former clients). Accounts whose
-        relationship is not recorded are left out of the split rather than guessed."""
-        value = self.accounts[account_id].get("existing_relationship")
-        if value == CURRENT:
-            return "Current clients"
-        if value in {"None", "Former client"}:
-            return "New relationships"
-        return None
-
-    def counts(self, population: list[str], progressed: set[str], exposed: set[str]) -> tuple[int, int, int, int]:
-        with_ = [a for a in population if a in exposed]
-        without = [a for a in population if a not in exposed]
-        return (sum(1 for a in with_ if a in progressed), len(with_),
-                sum(1 for a in without if a in progressed), len(without))
-
-    def compare(self, kind: str, key: str, label: str) -> list[dict]:
-        dates = self.activity_dates(kind, key)
-        rows = []
-        # Advanced vs not: among accounts that reached Aware or later.
-        population = [a for a, item in self.results.items() if item["result"].stage != "Target"]
-        progressed = {a for a in population if self.progress_date[a]}
-        exposed_any = {a for a, d in dates.items() if d}
-        exposed_before = {a for a, d in dates.items()
-                          if any(x <= (self.progress_date[a] or self.end) for x in d)}
-        rows += self.rows(kind, key, label, "Advanced vs not", "accounts that reached Aware or later",
-                          "moved into the pipeline (Qualified Lead or later)", population, progressed,
-                          exposed_any, exposed_before)
-        # Signed vs lost: among closed accounts that reached Proposal / RFP.
-        closed = [a for a, item in self.results.items() if item["result"].stage in {"Signed Agreement", "Lost"}
-                  and any(rank(s) >= rank("Proposal / RFP") for s in item["result"].reached)]
-        signed = {a for a in closed if self.results[a]["result"].stage == "Signed Agreement"}
-        exposed_any = {a for a in closed if any(x <= self.results[a]["result"].terminal_date for x in dates.get(a, []))}
-        rows += self.rows(kind, key, label, "Signed vs lost", "closed accounts that reached Proposal / RFP",
-                          "signed", closed, signed, exposed_any, exposed_any)
-        return rows
-
-    def rows(self, kind, key, label, comparison, among, outcome, population, progressed, exposed_any,
-             exposed_before) -> list[dict]:
-        all_counts = self.counts(population, progressed, exposed_any)
-        before = self.counts(population, progressed, exposed_before)
-        segments = []
-        for name in ["Current clients", "New relationships"]:
-            members = [a for a in population if self.segment(a) == name]
-            segments.append(self.counts(members, progressed, exposed_any))
-        unrecorded = sum(1 for a in population if self.segment(a) is None)
-        a, at, b, bt = all_counts
-        chance_p = float(config.budget_rules()["comparisons"]["chance_p_value"])
-        p_value = fisher_two_sided(a, at - a, b, bt - b) if at and bt else 1.0
-        chance = int(p_value > chance_p) if at and bt else None
-        level, came_before = evidence_level(*all_counts, before, segments, bool(chance))
-        statement = self.statement(kind, label, outcome, all_counts, before, segments, level, came_before, chance,
-                                   comparison)
-        out = [{"as_of_date": self.as_of, "activity": key, "activity_kind": kind, "comparison": comparison,
-                "among": among, "segment": "All accounts", "group_a_with": a, "group_a_total": at,
-                "group_b_with": b, "group_b_total": bt, "came_before_progress": came_before,
-                "could_be_chance": chance, "evidence_level": level, "statement": statement}]
-        for name, (sa, sat, sb, sbt) in zip(["Current clients", "New relationships"], segments):
-            seg_level, _ = evidence_level(sa, sat, sb, sbt, (sa, sat, sb, sbt), [])
-            seg_level = "Association" if seg_level == "Consistent pattern" else seg_level
-            note = (f" {plural(unrecorded, 'account')} with no recorded relationship are left out of this split."
-                    if unrecorded and name == "New relationships" else "")
-            out.append({"as_of_date": self.as_of, "activity": key, "activity_kind": kind, "comparison": comparison,
-                        "among": among, "segment": name, "group_a_with": sa, "group_a_total": sat,
-                        "group_b_with": sb, "group_b_total": sbt, "came_before_progress": None,
-                        "could_be_chance": int(fisher_two_sided(sa, sat - sa, sb, sbt - sb) > chance_p) if sat and sbt else None,
-                        "evidence_level": seg_level,
-                        "statement": f"{name}: {counts_text(kind, label, outcome, (sa, sat, sb, sbt))}{note}"})
-        return out
-
-    @staticmethod
-    def statement(kind, label, outcome, counts, before, segments, level, came_before, chance, comparison) -> str:
-        a, at, b, bt = counts
-        text = counts_text(kind, label, outcome, counts)
-        if level == "Insufficient evidence":
-            return text + " Too few accounts to compare."
-        if level == "No clear difference":
-            return text + " No clear difference between the groups."
-        if rate(a, at) < rate(b, bt):
-            text += " Seen less often in accounts that progressed."
-        elif level == "Consistent pattern":
-            text += " Consistently seen before progress, for current clients and new relationships alike."
-        else:
-            text += " Seen more often in accounts that progressed."
-            if comparison == "Advanced vs not" and came_before == 0:
-                ba, bat, bb, bbt = before
-                text += (f" Counting only activity before the progress, the difference disappears "
-                         f"({ba} of {bat} against {bb} of {bbt}).")
-            elif chance:
-                pass
-            elif segments and not all(s[1] >= 5 and s[3] >= 5 for s in segments):
-                text += " Too few current clients or new relationships to check both separately."
-            elif segments:
-                text += " The difference does not hold within current clients and new relationships separately."
-        if chance:
-            text += " Could be chance."
-        return text + " Association, not proof."
-
-
-def credit(won: list[str], visible: dict, results: dict, values: dict, campaigns: dict) -> dict:
-    """Five ways to split each won deal among the touches before it."""
-    conventions = [c["id"] for c in config.budget_rules()["credit_conventions"]]
-    totals = {conv: defaultdict(lambda: {"usd": 0.0, "deals": 0.0}) for conv in conventions}
-    no_touch = 0
-    for a in won:
-        r = results[a]["result"]
-        signed_at = r.terminal_date
-        touches = [s for s in visible.get(a, []) if s.get("campaign_id") in campaigns
-                   and s["signal_type"] not in OUR_ACTIONS and to_datetime(s["occurred_at"]) <= signed_at
-                   and config.signal_types()[s["signal_type"]]["category"] == "Engagement"]
-        if not touches:
-            no_touch += 1
+    prepared = []
+    for account in accounts:
+        assessment = assessments.get(account["account_id"])
+        if not assessment:
             continue
-        value = values.get(a) or 0
-        meetings = [to_datetime(s["occurred_at"]) for s in visible.get(a, [])
-                    if config.signal_types()[s["signal_type"]].get("meeting_held")]
-        first_meeting = min(meetings) if meetings else signed_at
-        before_meeting = [t for t in touches if to_datetime(t["occurred_at"]) <= first_meeting] or touches
-        shares = {
-            "first_touch": {touches[0]["campaign_id"]: 1.0},
-            "last_touch": {touches[-1]["campaign_id"]: 1.0},
-            "last_touch_30": ({touches[-1]["campaign_id"]: 1.0}
-                              if (signed_at - to_datetime(touches[-1]["occurred_at"])).days <= 30 else {}),
-            "linear": defaultdict(float),
-            "u_shaped": defaultdict(float),
-        }
-        for t in touches:
-            shares["linear"][t["campaign_id"]] += 1 / len(touches)
-        first, pivot = touches[0], before_meeting[-1]
-        rest = [t for t in touches if t is not first and t is not pivot]
-        if len(touches) == 1:
-            shares["u_shaped"][first["campaign_id"]] += 1.0
-        else:
-            ends = [first, pivot] if pivot is not first else [first]
-            end_share = 0.8 if rest else 1.0
-            for t in ends:
-                shares["u_shaped"][t["campaign_id"]] += end_share / len(ends)
-            for t in rest:
-                shares["u_shaped"][t["campaign_id"]] += 0.2 / len(rest)
-        for conv in conventions:
-            for campaign_id, share in shares[conv].items():
-                totals[conv][campaign_id]["usd"] += share * value
-                totals[conv][campaign_id]["deals"] += share
-    return {"totals": totals, "no_touch": no_touch, "with_touch": len(won) - no_touch}
+        owned = [row for row in by_account.get(account["account_id"], []) if _visible(row, review)]
+        progress_date = _progression_date(cfg, owned)
+        reached_aware = _reached_aware(cfg, assessment, history.get(account["account_id"], []))
+        progressed = progress_date is not None
+        reached_proposal = _reached(cfg, history.get(account["account_id"], []), "Proposal / RFP")
+        closed = assessment["stage"] in {"Signed Agreement", "Lost"} and reached_proposal
+        flags = loads(assessment["flags_json"])
+        close_date = flags.get("signed_date") or flags.get("loss_date") or review
+        prepared.append(
+            {
+                "account": account,
+                "assessment": assessment,
+                "signals": owned,
+                "progress_date": progress_date,
+                "progressed": progressed,
+                "aware": reached_aware,
+                "closed": closed,
+                "won": assessment["stage"] == "Signed Agreement" and reached_proposal,
+                "close_date": close_date,
+                "relationship": account.get("relationship") or "new",
+            }
+        )
 
-
-def run(conn: sqlite3.Connection, as_of: str, accounts: dict, all_signals: list[dict], results: dict,
-        opportunities: list[dict]) -> None:
-    rules = config.budget_rules()
-    campaigns = {c["campaign_id"]: c for c in db.query(conn, "SELECT * FROM campaigns")}
-    visible = tl.by_account(all_signals, as_of)
-    comparer = Comparer(as_of, accounts, visible, results, campaigns)
     comparisons = []
-    for cid, c in campaigns.items():
-        comparisons += comparer.compare("campaign", cid, f"reached by {c['name']}")
-    for channel in sorted({c["channel"] for c in campaigns.values()}):
-        comparisons += comparer.compare("channel", channel, f"reached through {channel}")
-    for signal_type in ACTIVITY_SIGNALS:
-        comparisons += comparer.compare("signal type", signal_type,
-                                        f"with a '{config.signal_label(signal_type).lower()}' signal")
-    db.insert(conn, "outcome_comparisons", comparisons)
+    budgets = []
+    credits = _credits(cfg, prepared, review, programs)
+    post_download = _post_download_share(prepared)
 
-    # Credit conventions for the deals won so far.
-    values = {}
-    for o in opportunities:
-        if o.get("estimated_value_usd") and o.get("created_date") and o["created_date"] <= as_of:
-            values.setdefault(o["account_id"], o["estimated_value_usd"])
-    won = [a for a, item in results.items() if item["result"].stage == "Signed Agreement"]
-    split = credit(won, visible, results, values, campaigns)
-    rows = []
-    for conv, per_campaign in split["totals"].items():
-        by_channel = defaultdict(lambda: {"usd": 0.0, "deals": 0.0})
-        for cid, v in per_campaign.items():
-            rows.append({"as_of_date": as_of, "subject_type": "campaign", "subject_id": cid, "window_days": None,
-                         "metric": f"credit_{conv}_usd", "value": round(v["usd"]), "sample_size": split["with_touch"],
-                         "note": None})
-            rows.append({"as_of_date": as_of, "subject_type": "campaign", "subject_id": cid, "window_days": None,
-                         "metric": f"credit_{conv}_deals", "value": round(v["deals"], 2),
-                         "sample_size": split["with_touch"], "note": None})
-            by_channel[campaigns[cid]["channel"]]["usd"] += v["usd"]
-            by_channel[campaigns[cid]["channel"]]["deals"] += v["deals"]
-        for channel, v in by_channel.items():
-            rows.append({"as_of_date": as_of, "subject_type": "channel", "subject_id": channel, "window_days": None,
-                         "metric": f"credit_{conv}_usd", "value": round(v["usd"]), "sample_size": split["with_touch"],
-                         "note": None})
-            rows.append({"as_of_date": as_of, "subject_type": "channel", "subject_id": channel, "window_days": None,
-                         "metric": f"credit_{conv}_deals", "value": round(v["deals"], 2),
-                         "sample_size": split["with_touch"], "note": None})
-    leaders = {}
-    for conv, per_campaign in split["totals"].items():
-        by_channel = defaultdict(float)
-        for cid, v in per_campaign.items():
-            by_channel[campaigns[cid]["channel"]] += v["deals"]
-        if by_channel:
-            leaders[conv] = max(by_channel.items(), key=lambda kv: kv[1])[0]
-    labels = {c["id"]: c["label"] for c in rules["credit_conventions"]}
-    rows.append({"as_of_date": as_of, "subject_type": "portfolio", "subject_id": "all", "window_days": None,
-                 "metric": "credit_leader_changes", "value": int(len(set(leaders.values())) > 1),
-                 "sample_size": split["with_touch"],
-                 "note": "; ".join(f"{labels[c]}: {leaders[c]}" for c in leaders) or "No won deals yet"})
-    rows.append({"as_of_date": as_of, "subject_type": "portfolio", "subject_id": "all", "window_days": None,
-                 "metric": "won_deals_without_recorded_touches", "value": split["no_touch"], "sample_size": len(won),
-                 "note": "Won deals with no recorded marketing touch get no credit under any convention"})
-    db.insert(conn, "measurements", rows)
-
-    # Budget verdicts.
-    verdicts = budget_verdicts(conn, as_of, comparer, comparisons, campaigns, results, visible)
-    db.insert(conn, "budget_recommendations", verdicts)
-    conn.commit()
+    for program in programs:
+        progress = _compare(prepared, program["program_id"], "progressed", min_n, min_gap, alpha)
+        closed = _compare(prepared, program["program_id"], "closed", min_n, min_gap, alpha)
+        progress["detail"] = _detail(program, progress, "moved forward")
+        closed["detail"] = _detail(program, closed, "signed")
+        explained = _explained(cfg, rules, prepared, program["program_id"], progress)
+        if explained:
+            progress = {**progress, "significant": False, "direction": "flat", "detail": progress["detail"] + " " + explained}
+        for kind, result in (("progressed", progress), ("closed", closed)):
+            comparisons.append(
+                {
+                    "review_date": review,
+                    "program_id": program["program_id"],
+                    "comparison": kind,
+                    "touched_outcome": result["success_touch"],
+                    "touched_total": result["n_touch"],
+                    "other_outcome": result["success_other"],
+                    "other_total": result["n_other"],
+                    "gap_points": result["gap"],
+                    "fisher_p": result["p"],
+                    "too_few": 1 if result["too_few"] else 0,
+                    "possible_chance": 1 if result["chance"] else 0,
+                    "direction": result["direction"],
+                    "detail": result["detail"],
+                }
+            )
+        evidence, direction = _evidence(progress, closed)
+        verdict = _verdict(evidence, direction, program["spend"], rules, progress, closed)
+        text = _verdict_text(program, evidence, verdict, direction, progress, closed, explained, post_download, rules)
+        budgets.append(
+            {
+                "review_date": review,
+                "program_id": program["program_id"],
+                "evidence_level": evidence,
+                "verdict": verdict,
+                "direction": direction,
+                "spend": program["spend"],
+                "text": text,
+            }
+        )
+    insert_many(conn, "outcome_comparisons", comparisons)
+    insert_many(conn, "budget_recommendations", budgets)
+    insert_many(conn, "credit_allocations", credits)
 
 
-def budget_verdicts(conn, as_of, comparer: Comparer, comparisons, campaigns, results, visible) -> list[dict]:
-    settings = config.budget_rules()["verdict_settings"]
-    comparison_rules = config.budget_rules()["comparisons"]
-    metrics = {}
-    for row in db.query(conn, "SELECT subject_type, subject_id, metric, value, sample_size FROM measurements "
-                              "WHERE as_of_date = ? AND window_days IS NULL", (as_of,)):
-        metrics[(row["subject_type"], row["subject_id"], row["metric"])] = row
-    lookup = {(c["activity_kind"], c["activity"]): c for c in comparisons
-              if c["comparison"] == "Advanced vs not" and c["segment"] == "All accounts"}
-    programs = [("campaign", cid, campaigns[cid]["name"]) for cid in campaigns]
-    programs += [("channel", ch, ch) for ch in sorted({c["channel"] for c in campaigns.values()})]
-    end = comparer.end
+def _visible(row, review: str) -> bool:
+    occurred = (row.get("occurred_at") or "")[:10]
+    received = (row.get("received_at") or "")[:10]
+    return bool(occurred and received and occurred <= review and received <= review)
 
-    facts = {}
-    for kind, key, label in programs:
-        dates = comparer.activity_dates(kind, key)
-        reached = {a: min(d) for a, d in dates.items() if d}
-        advanced = sum(1 for a, start in reached.items() if results[a]["result"].stage_at(end) > results[a]["result"].stage_at(start))
-        spend_row = metrics.get((kind, key, "spend_to_date_usd"))
-        spend = int(spend_row["value"]) if spend_row and spend_row["value"] is not None else None
-        facts[(kind, key)] = {"reached": reached, "advanced": advanced, "spend": spend,
-                              "share": advanced / len(reached) if reached else None,
-                              "cost": (spend / advanced) if spend and advanced else None}
-    eligible = [f for f in facts.values() if len(f["reached"]) >= int(settings["min_reached"])]
-    median_share = statistics.median([f["share"] for f in eligible]) if eligible else None
-    costs = [f["cost"] for f in eligible if f["cost"]]
-    median_cost = statistics.median(costs) if costs else None
 
-    won_progress = {a: comparer.progress_date[a] for a, item in results.items()
-                    if item["result"].stage == "Signed Agreement"}
-    rows = []
-    for kind, key, label in programs:
-        f = facts[(kind, key)]
-        comparison = lookup.get((kind, key))
-        level = comparison["evidence_level"] if comparison else "Insufficient evidence"
-        reached = f["reached"]
-        first = min(reached.values()) if reached else None
-        unexposed = comparison["group_b_total"] if comparison else 0
-        exposed = comparison["group_a_total"] if comparison else 0
-        enough_groups = unexposed >= int(comparison_rules["min_unexposed_accounts"]) and exposed >= int(comparison_rules["min_accounts_per_side"])
-        spend_text = f" Spend to date: {money(f['spend'])}." if f["spend"] is not None else " Spend to date unknown."
-        facts_text = ""
-        if comparison:
-            facts_text = " " + counts_text(kind, f"reached {'by' if kind == 'campaign' else 'through'} {label}",
-                                           "moved into the pipeline", (comparison["group_a_with"], exposed,
-                                                                        comparison["group_b_with"], unexposed))
-        if len(reached) < int(settings["min_reached"]) or not first or (end - first).days < int(settings["min_days_since_first_exposure"]):
-            verdict, evidence = "Insufficient evidence", "Insufficient evidence"
-            if not reached:
-                reason = "No target account reached yet."
-            elif len(reached) < int(settings["min_reached"]):
-                reason = f"Only {plural(len(reached), 'target account')} reached so far; too few to judge."
-            else:
-                reason = f"First exposure was {plural((end - first).days, 'day')} ago; too early to judge."
-            facts_text = ""
+def _progression_date(cfg, signals) -> str | None:
+    dates = []
+    for row in signals:
+        if row.get("match_confidence") != "confident" or not row.get("counts_for_stage"):
+            continue
+        stage = cfg["signal_by_id"].get(row["signal_type"], {}).get("stage")
+        if funnel_rank(cfg, stage) >= funnel_rank(cfg, "Qualified Lead"):
+            dates.append((row.get("occurred_at") or "")[:10])
+    return min(dates) if dates else None
+
+
+def _reached_aware(cfg, assessment, history) -> bool:
+    if assessment["stage"] != "Target":
+        return True
+    for row in history:
+        if funnel_rank(cfg, row["stage"]) >= funnel_rank(cfg, "Aware"):
+            return True
+    return False
+
+
+def _reached(cfg, history, stage: str) -> bool:
+    target = funnel_rank(cfg, stage)
+    for row in history:
+        if row["stage"] == stage or funnel_rank(cfg, row["stage"]) >= target and row["stage"] not in {"Lost", "Stalled"}:
+            if row["stage"] in {"Lost", "Stalled"}:
+                continue
+            if funnel_rank(cfg, row["stage"]) >= target:
+                return True
+    return False
+
+
+def _touch_dates(item, program_id: str, cutoff: str | None) -> bool:
+    for row in item["signals"]:
+        if row.get("program_id") != program_id:
+            continue
+        if row.get("match_confidence") != "confident":
+            continue
+        if row.get("signal_type") in IGNORED_TOUCHES:
+            continue
+        when = (row.get("occurred_at") or "")[:10]
+        if cutoff and when > cutoff:
+            continue
+        return True
+    return False
+
+
+def _compare(prepared, program_id, kind, min_n, min_gap, alpha) -> dict:
+    if kind == "progressed":
+        population = [item for item in prepared if item["aware"]]
+        def success(item):
+            return item["progressed"]
+        def touched(item):
+            cutoff = item["progress_date"] or "9999-12-31"
+            return _touch_dates(item, program_id, cutoff)
+    else:
+        population = [item for item in prepared if item["closed"]]
+        def success(item):
+            return item["won"]
+        def touched(item):
+            # A touch after the company had already progressed does not count.
+            # That is what keeps late research-report downloads from looking like a cause.
+            cutoff = item["close_date"]
+            if item["progress_date"] and item["progress_date"] < cutoff:
+                cutoff = item["progress_date"]
+            return _touch_dates(item, program_id, cutoff)
+    touch = [item for item in population if touched(item)]
+    other = [item for item in population if not touched(item)]
+    st = sum(1 for item in touch if success(item))
+    so = sum(1 for item in other if success(item))
+    nt = len(touch)
+    no = len(other)
+    rate_t = st / nt if nt else 0
+    rate_o = so / no if no else 0
+    gap = (rate_t - rate_o) * 100
+    too_few = nt < min_n or no < min_n
+    p = 1.0 if too_few else fisher_exact(st, nt - st, so, no - so)
+    chance = (not too_few) and abs(gap) >= min_gap and p >= alpha
+    significant = (not too_few) and abs(gap) >= min_gap and p < alpha
+    if significant and gap > 0:
+        direction = "positive"
+    elif significant and gap < 0:
+        direction = "negative"
+    else:
+        direction = "flat"
+    return {
+        "success_touch": st,
+        "n_touch": nt,
+        "success_other": so,
+        "n_other": no,
+        "gap": round(gap, 1),
+        "p": round(p, 4),
+        "too_few": too_few,
+        "chance": chance,
+        "significant": significant,
+        "direction": direction,
+        "detail": "",
+    }
+
+
+def _explained(cfg, rules, prepared, program_id, progress) -> str:
+    for row in rules.get("stratify") or []:
+        if row["program_id"] != program_id:
+            continue
+        if progress["gap"] < float(rules["min_gap_points"]) and not progress["significant"]:
+            # Still explain when the crude gap is large enough to tempt a reader, even if chance remains.
+            pass
+        crude = progress["gap"]
+        if crude < 15 and not progress["significant"]:
+            return ""
+        field = row["field"]
+        gaps = []
+        for value in sorted({item[field] for item in prepared}):
+            subset = [item for item in prepared if item[field] == value and item["aware"]]
+            if len(subset) < 8:
+                continue
+            mini = _compare(subset, program_id, "progressed", int(rules["min_companies_per_side"]), float(rules["min_gap_points"]), float(rules["fisher_alpha"]))
+            if mini["too_few"]:
+                continue
+            gaps.append(abs(mini["gap"]))
+        if gaps and max(gaps) < float(rules["min_gap_points"]):
+            return row["note"]
+    return ""
+
+
+def _evidence(progress, closed) -> tuple[str, str]:
+    sigs = [item for item in (progress, closed) if item["significant"]]
+    if len(sigs) == 2 and sigs[0]["direction"] == sigs[1]["direction"] and sigs[0]["direction"] != "flat":
+        return "Consistent pattern", sigs[0]["direction"]
+    if len(sigs) == 1:
+        return "Association", sigs[0]["direction"]
+    return "No clear difference", "flat"
+
+
+def _verdict(evidence, direction, spend, rules, progress, closed) -> str:
+    if evidence == "Consistent pattern" and direction == "positive":
+        return "Increase"
+    if evidence == "Consistent pattern" and direction == "negative":
+        return "Stop"
+    if evidence == "Association" and direction == "negative":
+        return "Reduce"
+    if progress["too_few"] and closed["too_few"]:
+        return "Insufficient evidence"
+    if evidence == "No clear difference" and spend >= int(rules["reduce_if_no_difference_spend"]):
+        return "Reduce"
+    if evidence == "Association" and direction == "positive":
+        return "Continue"
+    return "Continue"
+
+
+def _verdict_text(program, evidence, verdict, direction, progress, closed, explained, post_download, rules) -> str:
+    name = program["program_name"]
+    bits = [
+        f"{name}: {evidence}. The verdict is {verdict}.",
+        rules["association_notice"],
+    ]
+    if progress["too_few"] or closed["too_few"]:
+        bits.append(f"At least one comparison is {rules['too_few_label']}.")
+    if progress["chance"] or closed["chance"]:
+        bits.append("A gap this large could still be chance. Fisher's exact test did not clear 0.05.")
+    bits.append(
+        f"Among companies that were aware or further, {progress['success_touch']} of {progress['n_touch']} touched companies moved forward, "
+        f"against {progress['success_other']} of {progress['n_other']} that were not touched."
+    )
+    bits.append(
+        f"Among closed pursuits that reached Proposal, {closed['success_touch']} of {closed['n_touch']} touched companies signed, "
+        f"against {closed['success_other']} of {closed['n_other']} that were not touched."
+    )
+    if explained:
+        bits.append(explained)
+    if program["program_id"] == "research_reports":
+        bits.append(rules["download_notice"])
+        if post_download:
+            bits.append(post_download)
+    return " ".join(bits)
+
+
+def _detail(program, result, word) -> str:
+    return (
+        f"{result['success_touch']} of {result['n_touch']} companies touched by {program['program_name']} {word}, "
+        f"compared with {result['success_other']} of {result['n_other']} others. "
+        f"The gap is {result['gap']} points."
+    )
+
+
+def _post_download_share(prepared) -> str:
+    return "Touches that landed after a company had already moved to Qualified are left out of the comparison."
+
+
+def _credits(cfg, prepared, review, programs) -> list[dict]:
+    """Five conventions for signed work. They are not measurements."""
+    signed = [item for item in prepared if item["assessment"]["stage"] == "Signed Agreement"]
+    totals = {rule: {program["program_id"]: 0.0 for program in programs} for rule in ("first_touch", "last_touch", "last_touch_30", "linear", "u_shaped")}
+    for item in signed:
+        when = item["close_date"]
+        touches = []
+        for row in item["signals"]:
+            if not row.get("program_id") or row.get("signal_type") in IGNORED_TOUCHES:
+                continue
+            if row.get("match_confidence") != "confident":
+                continue
+            occurred = (row.get("occurred_at") or "")[:10]
+            if occurred and occurred <= when:
+                touches.append((occurred, row["program_id"]))
+        touches.sort()
+        if not touches:
+            continue
+        programs_in_order = []
+        for _when, program_id in touches:
+            if program_id not in programs_in_order:
+                programs_in_order.append(program_id)
+        totals["first_touch"][programs_in_order[0]] += 1
+        totals["last_touch"][programs_in_order[-1]] += 1
+        last_when, last_program = touches[-1]
+        from calder_abm.util import days_between
+
+        if days_between(last_when, when) <= 30:
+            totals["last_touch_30"][last_program] += 1
+        share = 1 / len(programs_in_order)
+        for program_id in programs_in_order:
+            totals["linear"][program_id] += share
+        if len(programs_in_order) == 1:
+            totals["u_shaped"][programs_in_order[0]] += 1
+        elif len(programs_in_order) == 2:
+            totals["u_shaped"][programs_in_order[0]] += 0.5
+            totals["u_shaped"][programs_in_order[1]] += 0.5
         else:
-            settled = [a for a, start in reached.items() if (end - start).days >= int(settings["stop_min_days_since_exposure"])]
-            beyond_aware = [a for a in reached if results[a]["result"].stage_at(end) > rank("Aware")]
-            before_won = [a for a, p in won_progress.items() if p and a in reached and reached[a] < p]
-            evidence = level if level not in {"Insufficient evidence"} else "No clear difference"
-            lower = comparison and level == "Association" and \
-                comparison["group_a_with"] / max(exposed, 1) < comparison["group_b_with"] / max(unexposed, 1)
-            if len(settled) >= int(settings["stop_min_reached"]) and not beyond_aware and not before_won:
-                verdict = "Stop"
-                reason = f"{plural(len(settled), 'account')} reached at least 6 months ago, and none has moved past Aware."
-            elif level == "Consistent pattern":
-                verdict = "Increase"
-                reason = "Consistently seen before progress, for current clients and new relationships alike."
-            elif enough_groups and (level == "No clear difference" or lower):
-                verdict = "Reduce"
-                reason = ("Accounts it reached progressed less often than those it did not." if lower else
-                          "Accounts it reached progressed no more often than those it did not.")
-            elif median_share is not None and f["share"] is not None and f["share"] < median_share \
-                    and f["cost"] and median_cost and f["cost"] > median_cost:
-                verdict = "Reduce"
-                reason = (f"Since first reached, a smaller share of its accounts moved up a stage than for the median "
-                          f"program ({f['share']:.0%} against {median_share:.0%}), at a higher cost per account that "
-                          f"moved up ({money(f['cost'])} against {money(median_cost)}).")
-            else:
-                verdict = "Continue"
-                if not enough_groups:
-                    reason = ("It reaches almost every target account, so there is no comparison group; "
-                              "no reason to change course.")
-                    facts_text = f" It has reached {plural(len(reached), 'target account')}."
-                elif level == "Association" and comparison["came_before_progress"] == 0:
-                    reason = ("Seen more often in accounts that progressed, but mostly after that progress, "
-                              "so it cannot explain it; no reason to change course.")
-                elif level == "Association" and comparison["could_be_chance"]:
-                    reason = "Seen more often in accounts that progressed, but a difference this size could be chance; keep it and watch."
-                elif level == "Association":
-                    segment_rows = [c for c in comparisons if c["activity_kind"] == kind and c["activity"] == key
-                                    and c["comparison"] == "Advanced vs not" and c["segment"] != "All accounts"]
-                    too_few = any(s["group_a_total"] < int(comparison_rules["min_accounts_per_side"]) or
-                                  s["group_b_total"] < int(comparison_rules["min_accounts_per_side"]) for s in segment_rows)
-                    reason = ("Seen more often in accounts that progressed, but too few current clients or new "
-                              "relationships were reached to check both; keep it and watch." if too_few else
-                              "Seen more often in accounts that progressed, but not within both current clients and "
-                              "new relationships; keep it and watch.")
-                else:
-                    reason = "No rule for a change applies."
-        rows.append({"as_of_date": as_of, "subject_type": kind, "subject_id": key, "verdict": verdict,
-                     "evidence_level": evidence, "reason": f"{reason}{facts_text}{spend_text}",
-                     "spend_to_date_usd": f["spend"], "accounts_reached": len(reached),
-                     "evidence_refs": json.dumps([f"{kind}:{key}:Advanced vs not"])})
+            totals["u_shaped"][programs_in_order[0]] += 0.4
+            totals["u_shaped"][programs_in_order[-1]] += 0.4
+            mid = programs_in_order[1:-1]
+            for program_id in mid:
+                totals["u_shaped"][program_id] += 0.2 / len(mid)
+    rows = []
+    for rule, scores in totals.items():
+        top = max(scores.values()) if scores else 0
+        for program_id, credit in scores.items():
+            if credit <= 0:
+                continue
+            rows.append(
+                {
+                    "review_date": review,
+                    "rule_id": rule,
+                    "program_id": program_id,
+                    "credit": round(credit, 3),
+                    "is_top": 1 if credit == top and top > 0 else 0,
+                }
+            )
     return rows

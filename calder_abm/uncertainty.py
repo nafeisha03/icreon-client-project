@@ -1,128 +1,216 @@
-"""Confidence checks, and what we know, infer and do not know.
+"""Confidence is already on the assessment. This step writes Known, Inferred, and Unknown lines."""
 
-Confidence starts at High and drops one level, down to Low, for each check that
-fails. Two situations force "Insufficient evidence" whatever the checks say:
-sources that contradict each other about the stage, and a pipeline stage that
-rests only on probable company matches. Every drop comes with its reason.
-
-Statements are labelled:
-  KNOWN     a recorded fact, with the signal it comes from
-  INFERRED  a conclusion, with the rule that produced it
-  UNKNOWN   a question the data cannot answer yet
-"""
 from __future__ import annotations
 
-from datetime import datetime
-
-from . import config
-from .clean import to_datetime
-from .stages import StageResult, rank
-from .text import day, plural
-
-LEVELS = ["High", "Medium", "Low"]
-DECIDERS = {"Decision Maker", "Executive Sponsor"}
+from calder_abm.config_loader import funnel_rank, load_all
+from calder_abm.db import insert_many
+from calder_abm.stages import is_decider
+from calder_abm.text import ai_read_sentence, inferred_sentence, known_sentence, stage_label, unknown_sentence
+from calder_abm.util import loads, long_date
 
 
-def confidence(r: StageResult, people_roles: set[str], as_of: str) -> tuple[str, list[str], list[str]]:
-    """(level, reasons, ids of failed checks)."""
-    if r.conflicts:
-        return "Insufficient evidence", list(r.conflicts), ["INS-CONFLICT"]
-    if r.probable_only():
-        return ("Insufficient evidence",
-                [f"Every signal behind {r.active_stage} came through a probable company match, so we cannot be "
-                 "sure the activity came from this company."], ["INS-PROBABLE"])
-    if r.stage == "Target":
-        if not r.signals:
-            return "Medium", ["nothing is recorded, and an empty record is weak evidence: contact may simply not "
-                              "be logged"], []
-        return "Medium", ["only our own emails, ads or outside news are recorded; no response yet, though a "
-                          "conversation may simply not be logged"], []
-    end = to_datetime(f"{as_of}T23:59:59Z")
-    limits = config.thresholds()
-    failed, reasons = [], []
-    key = r.key_signal
-    closed = r.stage in {"Signed Agreement", "Lost"}
-    if key and not closed:
-        age = (end - to_datetime(key["occurred_at"])).days
-        if age > int(limits["recent_signal_days"]):
-            failed.append("CONF-RECENT")
-            reasons.append(f"the key signal is {plural(age, 'day')} old")
-    if r.evidence and not closed:
-        sources = {s["source"] for s in r.evidence}
-        people = {s.get("contact_id") or "company" for s in r.evidence}
-        if len(sources) == 1 and len(people) == 1:
-            failed.append("CONF-CORROBORATED")
-            reasons.append("the key fact comes from one source and one person only")
-    if key and key.get("match_confidence") == "Medium":
-        failed.append("CONF-IDENTITY")
-        reasons.append("the key signal was linked through a probable company match")
-    if key and key.get("extraction_method") != "Structured field":
-        failed.append("CONF-STRUCTURED")
-        reasons.append("the key signal was read from free text, not a structured field")
-    if r.gaps:
-        failed.append("CONF-GAPS")
-        reasons.append(f"a step is missing: {r.gaps[0]}")
-    if not closed and rank(r.active_stage) >= rank("Active Conversation") and not (people_roles & DECIDERS):
-        failed.append("CONF-DECIDER")
-        reasons.append("no decision maker or executive sponsor has appeared in any interaction")
-    level = LEVELS[min(len(failed), 2)]
-    if not reasons:
-        reasons = ["recent, corroborated, structured evidence from confidently matched records"]
-    return level, reasons, failed
+def run(conn, review: str) -> None:
+    cfg = load_all()
+    model = cfg["signal_by_id"]
+    assessments = [dict(row) for row in conn.execute("SELECT * FROM account_assessments WHERE review_date = ?", (review,))]
+    signals = [dict(row) for row in conn.execute("SELECT * FROM signals WHERE account_id IS NOT NULL")]
+    findings = [dict(row) for row in conn.execute("SELECT * FROM notes_findings")]
+    by_account: dict[str, list] = {}
+    for row in signals:
+        by_account.setdefault(row["account_id"], []).append(row)
+    # A note finding is shown only when its note had happened and had arrived by the review date.
+    received = {
+        row["record_id"]: row["received_at"]
+        for row in conn.execute("SELECT record_id, received_at FROM records WHERE record_type = 'note'")
+    }
+    hedges: dict[str, list] = {}
+    denials: dict[str, list] = {}
+    for row in findings:
+        row["received_at"] = received.get(row["record_id"]) or row.get("occurred_at")
+        if row["category"] == "hedged":
+            hedges.setdefault(row["account_id"], []).append(row)
+        elif row["category"] in ("denied", "conditional"):
+            denials.setdefault(row["account_id"], []).append(row)
+    held_questions = {row["id"]: row["question"] for row in cfg["stage_rules"]["unknowns"]}
+    accounts = {row["account_id"]: dict(row) for row in conn.execute("SELECT * FROM accounts")}
+    statements = []
+    for assessment in assessments:
+        account = accounts[assessment["account_id"]]
+        rows = [row for row in by_account.get(assessment["account_id"], []) if _visible(row, review)]
+        flags = loads(assessment["flags_json"])
+        for row in rows:
+            meta = model.get(row["signal_type"], {})
+            template = meta.get("known") or "{date}: {label}."
+            extra = loads(row.get("attributes_json"))
+            extra["label"] = meta.get("label") or row["signal_type"]
+            if extra.get("read_by") == "ai":
+                text = ai_read_sentence(row.get("occurred_at"), extra.get("quote") or "", extra["label"])
+                statements.append(_stmt(assessment, "INFERRED", "AI-READ", text, f"signal {row['signal_id']}"))
+                continue
+            if row["signal_type"] == "crm_stage_claim" and not (extra.get("crm_stage") or "").strip():
+                text = unknown_sentence(
+                    "UNK-CRM-STAGE",
+                    f"The CRM has a deal record on {long_date(row.get('occurred_at'))} with no stage.",
+                )
+                statements.append(_stmt(assessment, "UNKNOWN", "UNK-CRM-STAGE", text, f"signal {row['signal_id']}"))
+                continue
+            text = known_sentence(template, row.get("occurred_at"), extra)
+            statements.append(_stmt(assessment, "KNOWN", row["signal_type"], text, f"signal {row['signal_id']}"))
+        stage_text = _stage_text(cfg, assessment, flags)
+        statements.append(_stmt(assessment, "INFERRED", assessment["stage_rule"], inferred_sentence(assessment["stage_rule"], stage_text), assessment["stage_rule"]))
+        trend_text = _trend_text(cfg, assessment["trend_rule"])
+        statements.append(_stmt(assessment, "INFERRED", assessment["trend_rule"], inferred_sentence(assessment["trend_rule"], trend_text), assessment["trend_rule"]))
+        conf_rules = loads(assessment["confidence_rules"]) if assessment["confidence_rules"] else []
+        if isinstance(assessment["confidence_rules"], str):
+            conf_rules = loads(assessment["confidence_rules"])
+        if assessment["confidence"] == cfg["stage_rules"]["insufficient_label"]:
+            for rule_id in conf_rules:
+                if rule_id.startswith("INS-"):
+                    text = _ins_text(cfg, rule_id)
+                    statements.append(_stmt(assessment, "INFERRED", rule_id, inferred_sentence(rule_id, text), rule_id))
+        else:
+            statements.append(
+                _stmt(
+                    assessment,
+                    "INFERRED",
+                    "CONFIDENCE",
+                    inferred_sentence("CONFIDENCE", f"Confidence is {assessment['confidence']}."),
+                    "CONFIDENCE",
+                )
+            )
+        for rule_id in conf_rules:
+            if rule_id.startswith("CONF-"):
+                text = _conf_text(cfg, rule_id)
+                statements.append(_stmt(assessment, "INFERRED", rule_id, inferred_sentence(rule_id, text), rule_id))
+        for unknown in cfg["stage_rules"]["unknowns"]:
+            if unknown["id"] in ("UNK-HEDGED", "UNK-DENIED"):
+                continue
+            if _unknown_open(cfg, unknown, assessment, flags, rows, account):
+                statements.append(
+                    _stmt(
+                        assessment,
+                        "UNKNOWN",
+                        unknown["id"],
+                        unknown_sentence(unknown["id"], unknown["question"]),
+                        unknown["id"],
+                    )
+                )
+        for rule_id, held in (("UNK-HEDGED", hedges), ("UNK-DENIED", denials)):
+            if any(_visible(row, review) for row in held.get(assessment["account_id"], [])):
+                statements.append(
+                    _stmt(
+                        assessment,
+                        "UNKNOWN",
+                        rule_id,
+                        unknown_sentence(rule_id, held_questions[rule_id]),
+                        rule_id,
+                    )
+                )
+    insert_many(conn, "statements", statements)
 
 
-def unknowns(r: StageResult, all_signals: list[dict], people_roles: set[str], opportunity: dict | None,
-             open_questions: list[dict], as_of: str) -> list[dict]:
-    """Questions that stay UNKNOWN until a recorded fact answers them."""
-    if r.stage in {"Signed Agreement", "Lost"}:
-        return []
-    stage = r.active_stage
-    end = to_datetime(f"{as_of}T23:59:59Z")
-    types_seen = {s["signal_type"] for s in all_signals}
-    out = []
-    for q in config.stage_rules()["unknowns"]:
-        if rank(stage) < rank(q["from_stage"]):
+def _visible(row, review: str) -> bool:
+    occurred = (row.get("occurred_at") or "")[:10]
+    received = (row.get("received_at") or "")[:10]
+    return bool(occurred and received and occurred <= review and received <= review)
+
+
+def _unknown_open(cfg, unknown, assessment, flags, rows, account) -> bool:
+    stage = assessment["stage"]
+    funnel = flags.get("funnel_stage") or stage
+    rank = max(funnel_rank(cfg, stage if stage not in ("Stalled", "Lost") else funnel), funnel_rank(cfg, funnel))
+    applies = unknown["applies"]
+    if applies == "from_interested" and rank < funnel_rank(cfg, "Interested"):
+        return False
+    if applies == "from_qualified" and rank < funnel_rank(cfg, "Qualified Lead"):
+        return False
+    if applies == "from_proposal" and rank < funnel_rank(cfg, "Proposal / RFP") and stage != "Proposal / RFP":
+        return False
+    if applies == "from_verbal" and stage != "Verbal Commitment" and rank < funnel_rank(cfg, "Verbal Commitment"):
+        return False
+    if applies == "from_discovery" and rank < funnel_rank(cfg, "Active Conversation") and stage not in ("Active Conversation", "Proposal / RFP", "Verbal Commitment"):
+        return False
+    if applies == "current_client_or_open_independence":
+        if account.get("relationship") != "current" and not flags.get("independence_open") and not flags.get("independence_blocked"):
+            return False
+    if applies == "relationship_unknown" and account.get("relationship") != "unknown":
+        return False
+    if applies == "high_fee_proposal" and not flags.get("second_quote_open"):
+        # The flag is already the open question. If the flag is false, either it doesn't apply or it was answered.
+        if not (int(flags.get("fee") or 0) >= int(cfg["stage_rules"]["second_quote_fee"]) and rank >= funnel_rank(cfg, "Proposal / RFP") and stage in ("Proposal / RFP", "Verbal Commitment")):
+            return False
+    if applies == "hedged_note":
+        return False
+    if _closed(cfg, unknown, rows):
+        return False
+    if unknown["id"] == "UNK-DECIDER" and any(is_decider(row.get("role"), cfg) for row in rows if row.get("match_confidence") == "confident"):
+        return False
+    if unknown["id"] == "UNK-INDEPENDENCE" and (flags.get("independence_blocked") or _has(rows, "independence_cleared")):
+        return False
+    if unknown["id"] == "UNK-SECOND-QUOTE" and not flags.get("second_quote_open"):
+        return False
+    if stage in ("Signed Agreement", "Lost") and unknown["id"] in {"UNK-SIGNATURE", "UNK-SECOND-QUOTE", "UNK-REVIEW"}:
+        if unknown["id"] == "UNK-SIGNATURE" and stage == "Signed Agreement":
+            return False
+    return True
+
+
+def _closed(cfg, unknown, rows) -> bool:
+    closers = set(unknown.get("closes_on") or [])
+    if not closers:
+        return False
+    for row in rows:
+        if row.get("match_confidence") != "confident":
             continue
-        if q.get("only_if_signals") and not (types_seen & set(q["only_if_signals"])):
-            continue
-        answers = [s for s in all_signals if s["signal_type"] in set(q.get("answered_by_signals", []))]
-        if q.get("answered_within_days"):
-            answers = [s for s in answers if (end - to_datetime(s["occurred_at"])).days <= int(q["answered_within_days"])]
-        answered = bool(answers) or bool(people_roles & set(q.get("answered_by_roles", [])))
-        if q.get("answered_by_crm") == "expected_close_date" and opportunity and opportunity.get("expected_close_date"):
-            answered = True
-        if not answered:
-            out.append({"id": q["id"], "statement": q["question"]})
-    for item in open_questions:
-        out.append({"id": "UNK-HEDGED", "statement": f"Unconfirmed: a note on {day(item['occurred_at'])} says "
-                                                     f"\"{item['sentence']}\""})
-    return out
+        if row.get("signal_type") in closers:
+            return True
+    return False
 
 
-def known_facts(r: StageResult, account_name: str, contacts: dict, as_of: str, limit: int = 5) -> list[dict]:
-    """The recorded facts that matter most for the current position, each with its evidence."""
-    model = config.signal_types()
-    picked: list[dict] = []
-    seen = set()
-    candidates = list(r.evidence[-2:])
-    candidates += [s for s in r.signals if model[s["signal_type"]]["category"] in {"Deal fact", "Negative"}
-                   and s["signal_type"] != "no_response_45d"][-3:]
-    if r.signals:
-        candidates.append(r.signals[-1])
-    for s in candidates:
-        if s["signal_id"] in seen:
-            continue
-        seen.add(s["signal_id"])
-        person = contacts.get(s.get("contact_id") or "", {}).get("name")
-        who = person or f"Someone at {account_name}"
-        label = model[s["signal_type"]]["label"].lower()
-        source = {"crm": "CRM", "meetings": "calendar", "notes": "partner note", "email": "email platform",
-                  "events": "events platform", "website": "website analytics", "partners": "partner referral report",
-                  "external": "news feed", "marketing": "LinkedIn report", "system": "system check"}.get(s["source"], s["source"])
-        text = f"{who}: {label} on {day(s['occurred_at'])} ({source})"
-        if s.get("evidence_quote"):
-            text += f": \"{s['evidence_quote']}\""
-        if s.get("match_confidence") == "Medium":
-            text += " [probable company match]"
-        picked.append({"statement": text, "evidence": [s["signal_id"]]})
-    return picked[:limit]
+def _has(rows, signal_type: str) -> bool:
+    return any(row.get("signal_type") == signal_type and row.get("match_confidence") == "confident" for row in rows)
+
+
+def _stage_text(cfg, assessment, flags) -> str:
+    label = stage_label(assessment["stage"])
+    for row in cfg["stage_rules"]["stage_rules"]:
+        if row["id"] == assessment["stage_rule"]:
+            text = row["text"]
+            break
+    else:
+        text = f"The stage is {label}."
+    if flags.get("signed_note"):
+        text = f"{text} {flags['signed_note']}"
+    return text
+
+
+def _trend_text(cfg, rule_id: str) -> str:
+    for row in cfg["stage_rules"]["trend_rules"]:
+        if row["id"] == rule_id:
+            return row["text"]
+    return "The trend comes from the pace of the record."
+
+
+def _conf_text(cfg, rule_id: str) -> str:
+    for row in cfg["stage_rules"]["confidence_checks"]:
+        if row["id"] == rule_id:
+            return row["text"]
+    return rule_id
+
+
+def _ins_text(cfg, rule_id: str) -> str:
+    for row in cfg["stage_rules"]["insufficient"]:
+        if row["id"] == rule_id:
+            return row["text"]
+    return rule_id
+
+
+def _stmt(assessment, kind, rule_id, text, citation) -> dict:
+    return {
+        "account_id": assessment["account_id"],
+        "review_date": assessment["review_date"],
+        "kind": kind,
+        "rule_id": rule_id,
+        "text": text,
+        "citation": citation,
+    }

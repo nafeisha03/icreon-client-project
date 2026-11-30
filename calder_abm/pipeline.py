@@ -1,230 +1,192 @@
-"""Runs every step in order, for both datasets and every review point.
+"""Run the Calder Hollis pipeline. Steps 5 to 10 repeat for each review date."""
 
-    python -m calder_abm.pipeline            # messy data, clean twin, then the evaluation
-    python -m calder_abm.pipeline --messy    # only the messy data (what the dashboard shows)
-
-For each dataset it builds a fresh database:
-    ingest -> clean -> identity -> notes and signals
-and then, for each review point, using only records that had arrived by then:
-    stages -> confidence -> next action -> attention tier -> measurement
-    -> won-versus-lost comparisons and budget verdicts -> executive summary
-Finally the evaluation compares both databases with the answer key.
-"""
 from __future__ import annotations
 
 import argparse
-import json
-import sqlite3
-import time
 from datetime import datetime, timezone
-from pathlib import Path
 
-from . import attribution, clean, config, db, identity, ingest, measurement, signals, summary
-from . import timeline as tl
-from .prioritize import attention_tier
-from .recommend import Facts, recommend
-from .stages import assess
-from .uncertainty import confidence, known_facts, unknowns
-
-
-OPEN_DEAL_STAGES = {"Qualified Lead", "Active Conversation", "Proposal / RFP", "Verbal Commitment"}
-
-
-def now_utc() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def assess_review_point(conn: sqlite3.Connection, as_of: str, accounts: dict, contacts: dict,
-                        opportunities: list[dict], all_signals: list[dict], open_questions: list[dict],
-                        is_latest: bool) -> dict:
-    """Stage, confidence, tier and next action for every account at one review point."""
-    visible = tl.by_account(all_signals, as_of)
-    visible_all = tl.by_account(all_signals, as_of, include_duplicates=True)
-    open_opps = {}
-    for o in opportunities:
-        if o["status"] == "Open" or (o.get("closed_date") and o["closed_date"] > as_of):
-            if o.get("created_date") and o["created_date"] <= as_of:
-                open_opps.setdefault(o["account_id"], o)
-    results, assessment_rows, recommendation_rows, statement_rows = {}, [], [], []
-    created = now_utc()
-    for account_id, account in accounts.items():
-        sigs = visible.get(account_id, [])
-        opp = open_opps.get(account_id)
-        crm_stage = opp.get("crm_stage") if (opp and is_latest) else None
-        r = assess(sigs, as_of, crm_stage=crm_stage)
-        f = Facts(account, r, "", sigs, visible_all.get(account_id, []), contacts, as_of, opp)
-        level, reasons, failed = confidence(r, f.roles_seen, as_of)
-        f.confidence = level
-        if level == "Insufficient evidence":
-            r.trend, r.trend_rule = "Unclear", "TRD-UNCLEAR"
-            r.trend_reason = "Confidence is Insufficient evidence, so the trend cannot be judged"
-        rec = recommend(f)
-        tier, tier_reason = attention_tier(f, rec["rule_id"])
-        questions = [q for q in open_questions if q["account_id"] == account_id
-                     and tl.visible({"occurred_at": q["occurred_at"], "received_at": q["received_at"]}, as_of)]
-        unknown = unknowns(r, visible_all.get(account_id, []), f.roles_seen, opp, questions, as_of)
-        if level == "Insufficient evidence":
-            unknown.insert(0, {"id": "UNK-STATUS", "statement": (
-                f"Did this activity really come from {account['company_name']}? Confirm before acting on it."
-                if "INS-PROBABLE" in failed else "What is the real status? The sources disagree; ask the account owner.")})
-        if rec["missing"]:
-            unknown.append({"id": "UNK-CONTACT", "statement": rec["missing"]})
-        if not unknown and r.stage in OPEN_DEAL_STAGES:
-            unknown.append({"id": "UNK-OUTCOME", "statement": "Whether they will go ahead: every question on the "
-                                                              "checklist is answered, but nothing yet guarantees a signature."})
-        known = known_facts(r, account["company_name"], contacts, as_of)
-        value = None
-        if opp and opp.get("estimated_value_usd"):
-            value = opp["estimated_value_usd"]
-        positives = [s for s in sigs if s["sentiment"] == "Positive"]
-        negatives = [s for s in sigs if s["sentiment"] == "Negative"]
-        last_important = next((s for s in reversed(sigs) if s["signal_type"] not in {"ad_shown", "outreach_sent"}), None)
-        results[account_id] = {"result": r, "facts": f, "confidence": level, "reasons": reasons, "tier": tier,
-                               "recommendation": rec, "unknowns": unknown, "known": known}
-        assessment_rows.append({
-            "account_id": account_id, "as_of_date": as_of, "current_stage": r.stage, "stage_note": r.stage_note,
-            "last_active_stage": r.last_active_stage, "trend": r.trend, "trend_reason": r.trend_reason,
-            "confidence": level, "confidence_reasons": json.dumps(reasons), "attention_tier": tier,
-            "last_important_signal_id": last_important["signal_id"] if last_important else None,
-            "days_since_meaningful_activity": r.quiet_days if r.last_meaningful else None,
-            "usable_signal_count": len(sigs), "open_opportunity_value_usd": value,
-            "positive_summary": summarize(positives), "negative_summary": summarize(negatives)})
-        rec_id = f"REC-{as_of}-{account_id}"
-        recommendation_rows.append({
-            "recommendation_id": rec_id, "account_id": account_id, "as_of_date": as_of, "rule_id": rec["rule_id"],
-            "target_contact_id": rec["target_contact_id"], "target_role": rec["target_role"],
-            "action": rec["action"], "channel": rec["channel"], "reason": rec["reason"], "confidence": level,
-            "priority_rank": None, "created_at": created})
-        order = 0
-        for item in known:
-            order += 1
-            statement_rows.append({"recommendation_id": rec_id, "kind": "KNOWN", "statement": item["statement"],
-                                   "evidence_refs": json.dumps(item["evidence"]), "rule_id": None, "sort_order": order})
-        stage_text = r.stage + (f" ({r.stage_note})" if r.stage_note else "")
-        inferred = [(f"{account['company_name']} is at {stage_text}.", r.rule_id),
-                    (f"Trend: {r.trend}. {r.trend_reason}.", r.trend_rule),
-                    (f"Confidence: {level}, because {'; '.join(soften(x) for x in reasons)}.",
-                     "CONF-" + ("CHECKS" if level != "Insufficient evidence" else "INSUFFICIENT")),
-                    (f"Attention tier: {tier}. {tier_reason}", "TIER-" + tier.upper().replace(" ", "-"))]
-        for text_, rule in inferred:
-            order += 1
-            statement_rows.append({"recommendation_id": rec_id, "kind": "INFERRED", "statement": text_,
-                                   "evidence_refs": None, "rule_id": rule, "sort_order": order})
-        for item in unknown:
-            order += 1
-            statement_rows.append({"recommendation_id": rec_id, "kind": "UNKNOWN", "statement": item["statement"],
-                                   "evidence_refs": None, "rule_id": None, "sort_order": order})
-
-    # Priority order on the dashboard: tier, then known value, then target tier.
-    tier_rank = {t: i for i, t in enumerate(["Act now", "Find out", "Push", "Nurture", "Reduce spend", "Won"])}
-    ordered = sorted(assessment_rows, key=lambda a: (tier_rank[a["attention_tier"]],
-                                                    -(a["open_opportunity_value_usd"] or 0),
-                                                    accounts[a["account_id"]].get("target_tier") or 9))
-    rank_of = {a["account_id"]: i for i, a in enumerate(ordered, start=1)}
-    for rec in recommendation_rows:
-        rec["priority_rank"] = rank_of[rec["account_id"]]
-    db.insert(conn, "account_assessments", assessment_rows)
-    db.insert(conn, "recommendations", recommendation_rows)
-    db.insert(conn, "recommendation_statements", statement_rows)
-    conn.commit()
-    return results
+from calder_abm import (
+    attribution,
+    clean,
+    evaluate,
+    failures,
+    identity,
+    ingest,
+    marketing_measures,
+    measurement,
+    notes,
+    prioritize,
+    priority,
+    recommend,
+    signals,
+    stages,
+    summary,
+    tone,
+    uncertainty,
+)
+from calder_abm.config_loader import load_all
+from calder_abm.db import init_db, insert_many
+from calder_abm.paths import data_root
+from calder_abm.util import dumps
 
 
-def soften(reason: str) -> str:
-    """A reason written as a sentence, made to fit after 'because': no capital, no full stop."""
-    reason = reason.strip().rstrip(".")
-    return reason[0].lower() + reason[1:] if len(reason) > 1 and reason[1].islower() else reason
+def run_pipeline(
+    messy: bool = True,
+    clean_twin: bool = True,
+    do_evaluate: bool = True,
+    write_partner: bool = True,
+    write_docs: bool = True,
+    yes: bool = False,
+    ask=input,
+) -> None:
+    """Build the books. In live mode the run prints a cost estimate and waits for yes before the first model call;
+    yes=True (the --yes flag) skips the question. Anything else stops before any call and the AI steps run as saved mode."""
+    root = data_root()
+    raw = root / "raw" / "target_accounts.csv"
+    if not raw.exists():
+        from calder_abm.generate_data import generate
+
+        generate()
+    cfg = load_all()
+    reviews = cfg["scenario"]["review_dates"]
+    spend = {"asked": False, "yes": yes, "ask": ask, "builds": int(bool(messy)) + int(bool(clean_twin))}
+    messy_db = None
+    if messy:
+        messy_db = root / "calder_abm.db"
+        _build(root / "raw", messy_db, "messy", reviews, cfg, spend)
+    if clean_twin:
+        _build(root / "clean", root / "calder_abm_clean.db", "clean", reviews, cfg, spend)
+    if do_evaluate and messy_db is not None:
+        from calder_abm.db import connect
+
+        conn = connect(messy_db)
+        result = evaluate.run(conn)
+        conn.commit()
+        conn.close()
+        if result.get("skipped"):
+            print("No answer key. Evaluation skipped.")
+        else:
+            print(f"Evaluation: {result['matched']} of {result['total']} checks matched.")
+    if write_docs and messy_db is not None:
+        from calder_abm.db import connect
+
+        conn = connect(messy_db)
+        failures.write_doc(conn, reviews[-1])
+        conn.close()
+    if write_partner and messy_db is not None:
+        from calder_abm.partner_view import write_partner_view
+
+        write_partner_view(messy_db)
+    _digest(messy_db, reviews[-1] if reviews else None)
 
 
-def summarize(items: list[dict], limit: int = 4) -> str | None:
-    if not items:
-        return None
-    labels = {}
-    for s in items:
-        labels[config.signal_label(s["signal_type"])] = labels.get(config.signal_label(s["signal_type"]), 0) + 1
-    top = sorted(labels.items(), key=lambda kv: -kv[1])[:limit]
-    return "; ".join(f"{label} x{n}" if n > 1 else label for label, n in top)
+def _build(source, db_path, variant: str, reviews: list[str], cfg: dict, spend: dict | None = None, extra_issues: list[dict] | None = None) -> None:
+    """extra_issues: data problems found before the files were read (the one account list logs renamed ids here)."""
+    print(f"Building {variant} database from {source}")
+    conn = init_db(db_path)
+    insert_many(
+        conn,
+        "programs",
+        [
+            {"program_id": row["id"], "program_name": row["name"], "spend": int(row["spend"])}
+            for row in cfg["scenario"]["programs"]
+        ],
+    )
+    conn.execute(
+        "INSERT INTO pipeline_runs (variant, started_at, review_dates) VALUES (?, ?, ?)",
+        (variant, datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), dumps(reviews)),
+    )
+    ingest.run(conn, source)
+    clean.run(conn)
+    if extra_issues:
+        insert_many(conn, "data_quality_issues", extra_issues)
+    identity.run(conn)
+    signals.run(conn)
+    notes.run(conn)
+    from calder_abm.ai_mode import mode as ai_mode
 
+    if ai_mode() == "live" and spend is not None and not spend["asked"]:
+        from calder_abm import ai_spend
 
-def save_stage_history(conn: sqlite3.Connection, results: dict) -> None:
-    rows = []
-    for account_id, item in results.items():
-        r = item["result"]
-        for h in r.history:
-            rows.append({"account_id": account_id, "from_stage": h["from_stage"], "to_stage": h["to_stage"],
-                         "effective_at": h["effective_at"], "learned_at": h["learned_at"], "rule_id": h["rule_id"],
-                         "evidence_signal_ids": json.dumps(h["evidence_signal_ids"]),
-                         "confidence": item["confidence"]})
-    db.insert(conn, "stage_history", rows)
-    for account_id, item in results.items():
-        conn.execute("UPDATE accounts SET current_stage = ? WHERE account_id = ?", (item["result"].stage, account_id))
-    conn.commit()
+        spend["asked"] = True
+        if not ai_spend.confirm(conn, cfg, builds=spend["builds"], skip=spend["yes"], ask=spend["ask"]):
+            ai_spend.stop()
+    if ai_mode() != "off":
+        from calder_abm.ai_reader import run as read_ai_notes
 
+        read_ai_notes(conn)
+    tone.read(conn)
+    for review in reviews:
+        stages.run(conn, review)
+        uncertainty.run(conn, review)
+        recommend.run(conn, review)
+        prioritize.run(conn, review)
+        measurement.run(conn, review)
+        marketing_measures.run(conn, review)
+        priority.run(conn, review)
+        attribution.run(conn, review)
+        summary.run(conn, review)
+        failures.run(conn, review)
+        tone.run(conn, review)  # last: a reading only, no rule above reads it
+        if ai_mode() != "off":
+            from calder_abm.ai_adviser import run as draft_next_steps
 
-def run_dataset(variant: str, data_dir: Path, db_path: Path, quiet: bool = False) -> dict:
-    """Build one complete database. Returns a short report."""
-    started = time.time()
-    conn = db.create_database(db_path)
-    conn.execute("INSERT INTO pipeline_runs (dataset_variant, started_at) VALUES (?, ?)", (variant, now_utc()))
-    raw = ingest.ingest_all(conn, data_dir)
-    cleaner = clean.Cleaner()
-    records = cleaner.clean_all(raw)
-    cleaner.save(conn)
-    clean.save_reference_rows(conn, records)
-    resolved = identity.resolve_all(conn, records)
-    built = signals.build_signals(conn, records, resolved, config.latest_review_point())
-    accounts = resolved["accounts"]
-    contacts = resolved["contacts"]
-    opportunities = resolved["opportunities"]
-    all_signals = built["signals"]
-    by_point = {}
-    points = config.review_points()
-    for as_of, label in points:
-        is_latest = as_of == points[-1][0]
-        results = assess_review_point(conn, as_of, accounts, contacts, opportunities, all_signals,
-                                      built["open_questions"], is_latest)
-        by_point[as_of] = results
-        measurement.run(conn, as_of, accounts, all_signals, results, opportunities)
-        attribution.run(conn, as_of, accounts, all_signals, results, opportunities)
-        summary.run(conn, as_of, label, accounts, results, opportunities)
-    save_stage_history(conn, by_point[points[-1][0]])
-    report = {
-        "variant": variant, "raw_rows": len(raw), "accounts": len(accounts), "contacts": len(contacts),
-        "signals": len(all_signals), "issues": conn.execute("SELECT COUNT(*) FROM data_quality_issues").fetchone()[0],
-        "review_queue": conn.execute("SELECT COUNT(*) FROM identity_matches WHERE decision = 'Needs review'").fetchone()[0],
-        "seconds": round(time.time() - started, 1)}
-    conn.execute("UPDATE pipeline_runs SET finished_at = ?, status = 'Succeeded', summary = ?",
-                 (now_utc(), json.dumps(report)))
+            draft_next_steps(conn, review)
     conn.commit()
     conn.close()
-    if not quiet:
-        latest = by_point[points[-1][0]]
-        stages = {}
-        for item in latest.values():
-            stages[item["result"].stage] = stages.get(item["result"].stage, 0) + 1
-        print(f"  {variant}: {report['raw_rows']} raw rows -> {report['signals']} signals, "
-              f"{report['issues']} data quality notes, {report['review_queue']} records waiting for review "
-              f"({report['seconds']}s)")
-        print("    stages at the latest review point: " +
-              ", ".join(f"{k} {v}" for k, v in sorted(stages.items(), key=lambda kv: -kv[1])))
-    return report
 
 
-def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Build the Calder Hollis databases from the raw files.")
-    parser.add_argument("--messy", action="store_true", help="only the messy data (skip the clean twin and evaluation)")
-    args = parser.parse_args(argv)
-    raw_dir, clean_dir = config.project_path("raw_dir"), config.project_path("clean_dir")
-    if not (raw_dir / "target_accounts.csv").exists():
-        raise SystemExit("No data found. Run  python -m calder_abm.generate_data  first.")
-    print("Building the databases...")
-    run_dataset("messy", raw_dir, config.project_path("messy_db"))
-    if args.messy:
+def _digest(db_path, review: str | None) -> None:
+    if db_path is None or review is None or not db_path.exists():
         return
-    run_dataset("clean", clean_dir, config.project_path("clean_db"))
-    from . import evaluate
-    evaluate.run(config.project_path("messy_db"), config.project_path("clean_db"),
-                 config.project_path("answer_key_dir"))
+    from calder_abm.db import connect
+
+    conn = connect(db_path)
+    print(f"Month-24 snapshot ({review})")
+    rows = conn.execute(
+        """
+        SELECT a.account_name, s.stage, s.trend, s.confidence, s.attention, r.action_id
+        FROM account_assessments s
+        JOIN accounts a ON a.account_id = s.account_id
+        LEFT JOIN recommendations r ON r.account_id = s.account_id AND r.review_date = s.review_date
+        WHERE s.review_date = ?
+          AND a.account_name IN (
+            'ABC Corp', 'Ivenbrook Energy', 'Alcott Insurance', 'Pellam Industries',
+            'Hart & Voss Logistics', 'Sable Harbor Bank', 'Quarry Health System',
+            'Redcedar Municipal', 'Brightspan Utilities', 'Marrow Street Holdings',
+            'Oldwick Mutual', 'Lantern & Coe', 'Fenwick Goods', 'Greycote Mutual',
+            'Vesper Analytics', 'Ostler Packaging', 'Nimblepath Software'
+          )
+        ORDER BY a.account_name
+        """,
+        (review,),
+    ).fetchall()
+    for row in rows:
+        print(f"  {row['account_name']}: {row['stage']} | {row['trend']} | {row['confidence']} | {row['attention']} | {row['action_id']}")
+    print("Marketing verdicts:")
+    for row in conn.execute(
+        """
+        SELECT p.program_name, b.evidence_level, b.verdict
+        FROM budget_recommendations b
+        JOIN programs p ON p.program_id = b.program_id
+        WHERE b.review_date = ?
+        ORDER BY p.program_name
+        """,
+        (review,),
+    ):
+        print(f"  {row['program_name']}: {row['evidence_level']} → {row['verdict']}")
+    conn.close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build the Calder Hollis databases.")
+    parser.add_argument("--messy", action="store_true", help="Messy data only: no clean twin and no evaluation.")
+    parser.add_argument("--yes", action="store_true", help="Live mode: print the cost estimate and start without asking.")
+    args = parser.parse_args()
+    if args.messy:
+        run_pipeline(messy=True, clean_twin=False, do_evaluate=False, yes=args.yes)
+    else:
+        run_pipeline(yes=args.yes)
 
 
 if __name__ == "__main__":
